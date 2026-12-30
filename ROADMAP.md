@@ -277,8 +277,10 @@ Dimension-aware Arrhenius wrappers are in
 explicit `stepRateLaw` adapter and proves that its vector field agrees with
 the legacy `speciesRate`. Balanced legacy steps also produce a microkinetic
 `IsConserved` weight through this adapter. The adapter deliberately ignores
-the state argument, so state-dependent laws, ODE existence, and positivity
-remain separate follow-up work.
+the state argument. `Microkinetics.lean` now also provides a nonnegative-state
+predicate, an explicit Euler adapter, and a decay-bound theorem that preserves
+nonnegativity under a step-size condition. ODE existence, continuous-time
+positivity, and state-dependent paper laws remain follow-up work.
 
 ## Phase 5 — Paper adapters and formal case studies
 
@@ -427,7 +429,8 @@ The first paper formalization is complete when:
    defects share the validated graph-based occupancy transitions without
    breaking their legacy path APIs.
 4. Separate the remaining discrete extent-based rate examples from the
-   state-dependent rate laws and continuous-time vector fields.
+   state-dependent rate laws and continuous-time vector fields, building on
+   the discrete positivity bridge already in `Microkinetics.lean`.
 5. Expand the assumption ledger and review the axiom audit for each paper
    adapter.
 6. Define the first characterization and spectroscopy evidence records,

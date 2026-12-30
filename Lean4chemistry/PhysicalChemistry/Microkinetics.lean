@@ -24,6 +24,41 @@ structure RateLaw (n m : ℕ) where
 def vectorField (R : RateLaw n m) (c : Concentration n) (i : Fin n) : ℝ :=
   ∑ j, (R.stoich j i : ℝ) * R.rate c j
 
+/-- Componentwise nonnegativity of a concentration or coverage state. -/
+def NonnegativeState (c : Concentration n) : Prop :=
+  ∀ i, 0 ≤ c i
+
+/-- An explicit Euler step for a vector field.
+
+This is a discrete adapter. It does not assert existence or uniqueness of an
+ODE solution.
+-/
+def eulerStep (R : RateLaw n m) (dt : ℝ) (c : Concentration n) :
+    Concentration n :=
+  fun i => c i + dt * vectorField R c i
+
+/-- A linear lower bound on every component of a vector field. -/
+def DecayBound (R : RateLaw n m) (bound : ℝ) : Prop :=
+  ∀ c i, -bound * c i ≤ vectorField R c i
+
+theorem eulerStep_nonnegative_of_decayBound
+    (R : RateLaw n m) (c : Concentration n) (dt bound : ℝ)
+    (hc : NonnegativeState c) (hdt : 0 ≤ dt)
+    (hstep : dt * bound ≤ 1) (hdecay : DecayBound R bound) :
+    NonnegativeState (eulerStep R dt c) := by
+  intro i
+  have hcoef : 0 ≤ 1 - dt * bound := by linarith
+  have hprod : 0 ≤ (1 - dt * bound) * c i :=
+    mul_nonneg hcoef (hc i)
+  have hmul : dt * (-bound * c i) ≤ dt * vectorField R c i :=
+    mul_le_mul_of_nonneg_left (hdecay c i) hdt
+  unfold eulerStep
+  calc
+    0 ≤ (1 - dt * bound) * c i := hprod
+    _ = c i + dt * (-bound * c i) := by ring
+    _ ≤ c i + dt * vectorField R c i := by
+      simpa [add_comm] using add_le_add_left hmul (c i)
+
 def zeroRateState (R : RateLaw n m) (c : Concentration n) : Prop :=
   ∀ j, R.rate c j = 0
 

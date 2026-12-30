@@ -261,6 +261,13 @@ example {E nS : ℕ} (comp : SpeciesSet E nS)
     IsConserved (stepRateLaw steps rate) (fun s => (comp s e : ℝ)) := by
   exact stepRateLaw_isConserved comp steps rate e hbal hcomp
 
+example {n m : ℕ} (R : RateLaw n m) (c : Concentration n)
+    (dt bound : ℝ) (hc : NonnegativeState c)
+    (hdt : 0 ≤ dt) (hstep : dt * bound ≤ 1)
+    (hdecay : DecayBound R bound) :
+    NonnegativeState (eulerStep R dt c) := by
+  exact eulerStep_nonnegative_of_decayBound R c dt bound hc hdt hstep hdecay
+
 example (A Rgas T : ℝ)
     (h : AssumptionLedger.Satisfies (rateAssumptions A Rgas T)) :
     0 ≤ A ∧ 0 < Rgas ∧ 0 < T := by
