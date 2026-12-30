@@ -1,5 +1,6 @@
 import Lean4chemistry.Catalysis.MultiOccupancy
 import Lean4chemistry.Foundations.ChemistryTypes
+import Lean4chemistry.Foundations.Graphs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic
@@ -15,6 +16,7 @@ an explicit donor or surface-occupancy precondition.
 namespace Lean4Chemistry.Catalysis.PhaseState
 
 open Lean4Chemistry.Catalysis.MultiOccupancy
+open Lean4Chemistry.Foundations.Graphs
 open Lean4Chemistry.Foundations.ChemistryTypes
 
 variable {V A : Type} [Fintype V] [DecidableEq V]
@@ -233,6 +235,31 @@ theorem desorb_conserves (s : SurfaceState (V := V) (A := A))
     omega
   simp only [hsurface]
   omega
+
+/- Graph diffusion reuses the same legal species-move predicate as spillover. -/
+def canDiffuse {T : Type} (G : SiteGraph V T)
+    (s : SurfaceState (V := V) (A := A)) (u v : V) (a : A) : Prop :=
+  LegalSpeciesMove G s.capacity s.surface u v a
+
+def diffuse (s : SurfaceState (V := V) (A := A)) (u v : V) (a : A) :
+    SurfaceState (V := V) (A := A) :=
+  { s with surface := moveSpecies s.surface u v a }
+
+theorem diffuse_conserves {T : Type} (G : SiteGraph V T)
+    (s : SurfaceState (V := V) (A := A)) (u v : V) (a : A)
+    (hlegal : canDiffuse G s u v a) :
+    totalMaterial (diffuse s u v a) = totalMaterial s := by
+  unfold totalMaterial diffuse canDiffuse at *
+  change totalGas s + totalSpecies (moveSpecies s.surface u v a) =
+    totalGas s + totalSpecies s.surface
+  rw [legal_moveSpecies_total G s.capacity s.surface u v a hlegal]
+
+theorem diffuse_destination_capacity {T : Type} (G : SiteGraph V T)
+    (s : SurfaceState (V := V) (A := A)) (u v : V) (a : A)
+    (hlegal : canDiffuse G s u v a) :
+    siteLoad (diffuse s u v a).surface v ≤ s.capacity v := by
+  unfold diffuse canDiffuse at *
+  exact legal_moveSpecies_destination_bounded G s.capacity s.surface u v a hlegal
 
 end Lean4Chemistry.Catalysis.PhaseState
 

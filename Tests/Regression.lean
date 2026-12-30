@@ -15,13 +15,16 @@ open Lean4Chemistry.Catalysis.COOxidation
 open Lean4Chemistry.Catalysis.Defects
 open Lean4Chemistry.Catalysis.GraphDefects
 open Lean4Chemistry.Catalysis.GraphSpillover
+open Lean4Chemistry.Catalysis.MultiOccupancy
+open Lean4Chemistry.Catalysis.PhaseState
 open Lean4Chemistry.Catalysis.SurfaceGraph
 open Lean4Chemistry.Catalysis.SurfaceOccupancy
 open Lean4Chemistry.Foundations.Graphs
 open Lean4Chemistry.Foundations.MolecularStructures
 open Lean4Chemistry.Foundations.Units
 
-variable {V T : Type} [Fintype V] [DecidableEq V]
+variable {V T A : Type} [Fintype V] [DecidableEq V]
+  [Fintype A] [DecidableEq A]
 
 example (h : Occupancy (Fin 2)) (hpos : 0 < h 0) :
     total (move h 0 1) = total h := by
@@ -78,12 +81,24 @@ example (M : MolecularGraph V A) (u : V) :
     ¬ bonded M u u := by
   exact not_bonded_self M u
 
-example [DecidableEq A] (M : MolecularGraph V A) (a : A) :
+example (M : MolecularGraph V A) (a : A) :
     0 ≤ atomCount M a := by
   exact atomCount_nonneg M a
 
 example [DecidableEq E] (M : IsotopicMolecule V E) (e : E) :
     0 ≤ elementCount M e := by
   exact elementCount_nonneg M e
+
+example {T : Type} (G : SiteGraph V T)
+    (s : SurfaceState (V := V) (A := A)) (u v : V) (a : A)
+    (hlegal : canDiffuse G s u v a) :
+    totalMaterial (diffuse s u v a) = totalMaterial s := by
+  exact diffuse_conserves G s u v a hlegal
+
+example {T : Type} (G : SiteGraph V T)
+    (s : SurfaceState (V := V) (A := A)) (u v : V) (a : A)
+    (hlegal : canDiffuse G s u v a) :
+    siteLoad (diffuse s u v a).surface v ≤ s.capacity v := by
+  exact diffuse_destination_capacity G s u v a hlegal
 
 end Lean4ChemistryTests
