@@ -212,6 +212,9 @@ detailed-balance stationarity theorem. Its carbon and oxygen rate invariants
 are proved independently of detailed balance.
 The CO rate factor also has a dimension-aware API backed by
 `DimensionalKinetics`.
+`Lean4chemistry/Catalysis/COOxidationClaims.lean` packages the proved carbon,
+oxygen, and joint-invariant results as typed paper claims, while keeping a
+paper-reported reaction-domain statement explicitly unproved.
 
 ## Phase 3 — Elementary mechanisms and reaction pathways
 
@@ -431,10 +434,11 @@ The first paper formalization is complete when:
 
 ## Immediate next steps
 
-1. Choose one concrete multiphase catalysis paper and extract its main
-   mechanism and claims.
-2. Extend the element catalogue and add paper-specific molecular invariants
-   to the public API.
+1. Choose one concrete multiphase catalysis paper and attach its citation,
+   mechanism, measured inputs, and main claims to the CO-oxidation-style
+   adapter workflow.
+2. Add element-specific valence semantics and weighted atom invariants where a
+   selected paper needs them.
 3. Review the transition bridges so adsorption, diffusion, spillover, and
    defects share the validated graph-based occupancy transitions without
    breaking their legacy path APIs.
@@ -443,8 +447,5 @@ The first paper formalization is complete when:
    the discrete positivity bridge already in `Microkinetics.lean`.
 5. Expand the assumption ledger and review the axiom audit for each paper
    adapter.
-6. Define the first characterization and spectroscopy evidence records,
-   including calibrated spectral axes, peak intervals, provenance, and
-   assignment confidence.
-7. Use typed paper-claim records to attach each case-study statement to its
-   proof status, source, and scope.
+6. Extend spectral records with sample-window validation and add provenance
+   records for computational evidence and fitted parameters.
