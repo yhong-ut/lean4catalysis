@@ -60,6 +60,16 @@ example (protonNumber : E → ℕ) (x : Isotope E)
     Isotope.neutronCount protonNumber x + protonNumber x.element = x.massNumber := by
   exact Isotope.neutronCount_add_protons protonNumber x hvalid
 
+example :
+    Isotope.neutronCount (fun e : Element => e.atomicNumber)
+      (Element.carbon.isotope 12) = 6 := by
+  norm_num [Element.isotope, Element.carbon, Isotope.neutronCount]
+
+example :
+    Isotope.Valid (fun e : Element => e.atomicNumber) (Element.oxygen.isotope 16) := by
+  apply Element.isotope_valid
+  norm_num [Element.oxygen]
+
 example (M : MolecularGraph V A) (u v : V) :
     bonded M u v ↔ bonded M v u := by
   exact bonded_iff_symmetric M u v

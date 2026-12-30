@@ -34,6 +34,39 @@ theorem neutronCount_add_protons (protonNumber : E → ℕ) (x : Isotope E)
 
 end Isotope
 
+/-- A named chemical element with its atomic number. -/
+structure Element where
+  symbol : String
+  atomicNumber : ℕ
+  deriving DecidableEq, Repr
+
+namespace Element
+
+/-- Construct an isotope label for this element. -/
+def isotope (e : Element) (massNumber : ℕ) : Isotope Element :=
+  ⟨e, massNumber⟩
+
+theorem isotope_valid (e : Element) (massNumber : ℕ)
+    (h : e.atomicNumber ≤ massNumber) :
+    Isotope.Valid (fun x : Element => x.atomicNumber) (e.isotope massNumber) := by
+  exact h
+
+theorem isotope_neutronCount (e : Element) (massNumber : ℕ) :
+    Isotope.neutronCount (fun x : Element => x.atomicNumber) (e.isotope massNumber) =
+      massNumber - e.atomicNumber := rfl
+
+/-- The elements used by the initial CO oxidation adapter and tests. -/
+def hydrogen : Element :=
+  { symbol := "H", atomicNumber := 1 }
+
+def carbon : Element :=
+  { symbol := "C", atomicNumber := 6 }
+
+def oxygen : Element :=
+  { symbol := "O", atomicNumber := 8 }
+
+end Element
+
 /-- Bond multiplicity for the finite molecular graph representation. -/
 inductive BondOrder
   | single

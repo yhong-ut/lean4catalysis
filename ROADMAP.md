@@ -115,7 +115,8 @@ same-dimension conversions. Finite typed site graphs are in
 species are in `Lean4chemistry/Foundations/ChemistryTypes.lean`. Generic
 isotope records and finite molecular graphs are in
 `Lean4chemistry/Foundations/MolecularStructures.lean`. Paper-specific element
-catalogues and molecular invariants remain to be implemented.
+labels for hydrogen, carbon, and oxygen are included there. A complete
+element catalogue and richer molecular invariants remain to be implemented.
 
 ## Phase 2 — Multiphase surface model
 
@@ -358,8 +359,8 @@ The first paper formalization is complete when:
 
 1. Choose one concrete multiphase catalysis paper and extract its main
    mechanism and claims.
-2. Add paper-specific element catalogues and molecular invariants to the
-   public API.
+2. Extend the element catalogue and add paper-specific molecular invariants
+   to the public API.
 3. Refactor adsorption, diffusion, spillover, and defects to share the
    validated graph-based occupancy transitions.
 4. Separate the remaining discrete extent-based rate examples from the
