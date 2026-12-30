@@ -180,6 +180,12 @@ path engine and typed adsorption/desorption steps are in
 one-site surface exchange steps, graph diffusion steps, and arbitrary
 structured invariants. The diffusion step reuses the phase-state legality
 predicate and its capacity-preserving conservation theorem.
+`PhaseState` now also exposes an empty-site `deactivateSite` transition that
+sets the site's capacity to zero while preserving total material and the
+global capacity bound.
+`GraphDefects` now combines graph vacancy removal with that occupancy update
+in `SurfaceDefectState`, and `ElementarySteps.vacancyStep` exposes the
+combined defect event with incident-edge locality.
 The legacy gas-plus-surface events in `Lean4chemistry/Catalysis/Adsorption.lean`
 now also adapt to the generic elementary-step runner, with equivalent path
 execution and validity theorems.

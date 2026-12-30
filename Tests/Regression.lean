@@ -178,6 +178,32 @@ example {T : Type} (G : SiteGraph V T)
     totalMaterial ((diffusionStep G u v a).next s) = totalMaterial s := by
   exact (diffusionStep G u v a).preserve s hlegal
 
+example (s : SurfaceState (V := V) (A := A)) (u : V)
+    (hlegal : canDeactivateSite s u) :
+    totalMaterial ((deactivateSiteStep u).next s) = totalMaterial s := by
+  exact (deactivateSiteStep u).preserve s hlegal
+
+example (s : SurfaceState (V := V) (A := A)) (u : V)
+    (hbounded : SiteBounded s.capacity s.surface)
+    (hlegal : canDeactivateSite s u) :
+    SiteBounded (deactivateSite s u).capacity (deactivateSite s u).surface := by
+  exact deactivateSite_preserves_capacity s u hbounded hlegal
+
+example {T : Type} (s : SurfaceDefectState V A T) (w : V)
+    (hlegal : canApplyVacancy s w) :
+    totalMaterial ((vacancyStep w).next s).phase = totalMaterial s.phase := by
+  exact (vacancyStep w).preserve s hlegal
+
+example {T : Type} (s : SurfaceDefectState V A T) (w : V)
+    (hbounded : SiteBounded s.phase.capacity s.phase.surface)
+    (hlegal : canApplyVacancy s w) :
+    SiteBounded (applyVacancy s w).phase.capacity (applyVacancy s w).phase.surface := by
+  exact applyVacancy_capacity_preserves s w hbounded hlegal
+
+example {T : Type} (s : SurfaceDefectState V A T) (w v : V) :
+    ¬ Adjacent (applyVacancy s w).graph w v := by
+  exact applyVacancy_incident_edge_removed s w v
+
 example {T : Type} (G : SiteGraph V T) (capacity : V → ℕ)
     (h : SiteOccupancy V A) (path : List (SpeciesStep V A))
     (hb : SiteBounded capacity h)

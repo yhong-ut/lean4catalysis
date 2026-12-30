@@ -1,4 +1,5 @@
 import Lean4chemistry.Foundations.Graphs
+import Lean4chemistry.Catalysis.PhaseState
 import Mathlib.Tactic
 
 /-!
@@ -14,6 +15,7 @@ namespace Lean4Chemistry.Catalysis.GraphDefects
 open Lean4Chemistry.Foundations.Graphs
 
 variable {V T : Type} [Fintype V] [DecidableEq V]
+variable {A : Type} [Fintype A] [DecidableEq A]
 
 def vacancyEdge (G : SiteGraph V T) (w u v : V) : Bool :=
   if u = w ∨ v = w then false else G.edge u v
@@ -55,6 +57,40 @@ theorem vacancy_incident_edge_removed (G : SiteGraph V T) (w v : V) :
 
 theorem vacancy_siteType_unchanged (G : SiteGraph V T) (w : V) (u : V) :
     (withVacancy G w).siteType u = G.siteType u := rfl
+
+/- A graph and gas-surface occupancy state kept together for defect events. -/
+structure SurfaceDefectState (V A T : Type) [Fintype V] [DecidableEq V]
+    [Fintype A] [DecidableEq A] where
+  graph : SiteGraph V T
+  phase : Lean4Chemistry.Catalysis.PhaseState.SurfaceState (V := V) (A := A)
+
+def canApplyVacancy (s : SurfaceDefectState V A T) (w : V) : Prop :=
+  Lean4Chemistry.Catalysis.PhaseState.canDeactivateSite s.phase w
+
+def applyVacancy (s : SurfaceDefectState V A T) (w : V) : SurfaceDefectState V A T :=
+  { graph := withVacancy s.graph w
+    phase := Lean4Chemistry.Catalysis.PhaseState.deactivateSite s.phase w }
+
+theorem applyVacancy_material_conserves (s : SurfaceDefectState V A T) (w : V)
+    (hlegal : canApplyVacancy s w) :
+    Lean4Chemistry.Catalysis.PhaseState.totalMaterial
+        (applyVacancy s w).phase =
+      Lean4Chemistry.Catalysis.PhaseState.totalMaterial s.phase := by
+  exact Lean4Chemistry.Catalysis.PhaseState.deactivateSite_conserves s.phase w hlegal
+
+theorem applyVacancy_capacity_preserves (s : SurfaceDefectState V A T) (w : V)
+    (hbounded : Lean4Chemistry.Catalysis.MultiOccupancy.SiteBounded
+      s.phase.capacity s.phase.surface)
+    (hlegal : canApplyVacancy s w) :
+    Lean4Chemistry.Catalysis.MultiOccupancy.SiteBounded
+      (applyVacancy s w).phase.capacity (applyVacancy s w).phase.surface := by
+  exact Lean4Chemistry.Catalysis.PhaseState.deactivateSite_preserves_capacity
+    s.phase w hbounded hlegal
+
+theorem applyVacancy_incident_edge_removed (s : SurfaceDefectState V A T)
+    (w v : V) :
+    ¬ Adjacent (applyVacancy s w).graph w v := by
+  exact vacancy_incident_edge_removed s.graph w v
 
 end Lean4Chemistry.Catalysis.GraphDefects
 

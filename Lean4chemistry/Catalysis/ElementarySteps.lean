@@ -1,4 +1,5 @@
 import Lean4chemistry.Catalysis.PhaseState
+import Lean4chemistry.Catalysis.GraphDefects
 import Mathlib.Tactic
 
 /-!
@@ -123,6 +124,28 @@ def diffusionStep {V A T : Type} [Fintype V] [DecidableEq V]
   next := fun s => Lean4Chemistry.Catalysis.PhaseState.diffuse s u v a
   preserve := fun s h =>
     Lean4Chemistry.Catalysis.PhaseState.diffuse_conserves G s u v a h
+
+/- A defect event disables an empty site while preserving material. -/
+def deactivateSiteStep {V A : Type} [Fintype V] [DecidableEq V]
+    [Fintype A] [DecidableEq A] (u : V) :
+    ElementaryStep
+      (Lean4Chemistry.Catalysis.PhaseState.SurfaceState (V := V) (A := A))
+      (Lean4Chemistry.Catalysis.PhaseState.totalMaterial (V := V) (A := A)) where
+  legal := fun s => Lean4Chemistry.Catalysis.PhaseState.canDeactivateSite s u
+  next := fun s => Lean4Chemistry.Catalysis.PhaseState.deactivateSite s u
+  preserve := fun s h =>
+    Lean4Chemistry.Catalysis.PhaseState.deactivateSite_conserves s u h
+
+/- A graph vacancy and its occupancy-capacity update as one elementary step. -/
+def vacancyStep {V A T : Type} [Fintype V] [DecidableEq V]
+    [Fintype A] [DecidableEq A] (w : V) :
+    ElementaryStep
+      (Lean4Chemistry.Catalysis.GraphDefects.SurfaceDefectState V A T)
+      (fun s => Lean4Chemistry.Catalysis.PhaseState.totalMaterial s.phase) where
+  legal := fun s => Lean4Chemistry.Catalysis.GraphDefects.canApplyVacancy s w
+  next := fun s => Lean4Chemistry.Catalysis.GraphDefects.applyVacancy s w
+  preserve := fun s h =>
+    Lean4Chemistry.Catalysis.GraphDefects.applyVacancy_material_conserves s w h
 
 end Lean4Chemistry.Catalysis.ElementarySteps
 

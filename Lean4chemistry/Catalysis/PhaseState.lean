@@ -269,5 +269,32 @@ theorem diffuse_preserves_capacity {T : Type} (G : SiteGraph V T)
   unfold diffuse canDiffuse at *
   exact legal_moveSpecies_bounded G s.capacity s.surface u v a hbounded hlegal
 
+/- A defect transition disables an empty site by setting its capacity to zero. -/
+def canDeactivateSite (s : SurfaceState (V := V) (A := A)) (u : V) : Prop :=
+  siteLoad s.surface u = 0
+
+def deactivateSite (s : SurfaceState (V := V) (A := A)) (u : V) :
+    SurfaceState (V := V) (A := A) :=
+  { s with
+    capacity := fun v => if v = u then 0 else s.capacity v }
+
+omit [DecidableEq A] in
+theorem deactivateSite_conserves (s : SurfaceState (V := V) (A := A)) (u : V)
+    (_hlegal : canDeactivateSite s u) :
+    totalMaterial (deactivateSite s u) = totalMaterial s := by
+  rfl
+
+omit [Fintype V] [DecidableEq A] in
+theorem deactivateSite_preserves_capacity
+    (s : SurfaceState (V := V) (A := A)) (u : V)
+    (hbounded : SiteBounded s.capacity s.surface)
+    (hlegal : canDeactivateSite s u) :
+    SiteBounded (deactivateSite s u).capacity (deactivateSite s u).surface := by
+  intro v
+  by_cases hv : v = u
+  · subst v
+    simpa [deactivateSite] using (le_of_eq hlegal)
+  · simpa only [deactivateSite, hv, ite_false] using hbounded v
+
 end Lean4Chemistry.Catalysis.PhaseState
 
