@@ -28,6 +28,7 @@ open Lean4Chemistry.Foundations.Stoichiometry
 open Lean4Chemistry.Foundations.Units
 open Lean4Chemistry.Evidence.Assumptions
 open Lean4Chemistry.Evidence.Characterization
+open Lean4Chemistry.Evidence.PaperClaims
 open Lean4Chemistry.Evidence.Spectroscopy
 open Lean4Chemistry.PhysicalChemistry.Microkinetics
 open Lean4Chemistry.PhysicalChemistry.RateEquations
@@ -121,6 +122,18 @@ example :
       assignments := []
       spectroscopic := CharacterizationMethod.ir_isSpectroscopic }
   exact ⟨record, rfl⟩
+
+example (p : Prop) (hp : p) :
+    (ClaimEvidence.proved hp : ClaimEvidence p).status = .proved := by
+  rfl
+
+example (p : Prop) :
+    (ClaimEvidence.assumed : ClaimEvidence p).proof? = none := by
+  rfl
+
+example (p : Prop) (hp : p) :
+    (ClaimEvidence.proved hp : ClaimEvidence p).proof? = some ⟨hp⟩ := by
+  exact ClaimEvidence.proof?_proved p hp
 
 example (protonNumber : E → ℕ) (x : Isotope E)
     (hvalid : Isotope.Valid protonNumber x) :

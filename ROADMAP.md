@@ -73,6 +73,8 @@ Deliverables
 - Reproducible `lake build`
 - CI that builds the library and test modules
 - A convention for units, assumptions, evidence, and theorem statements
+- A typed paper-claim record that distinguishes proved, assumed, reported,
+  fitted, hypothetical, and out-of-scope statements
 - A `#print axioms` audit for paper-facing theorems
 - Separate examples and regression tests
 
@@ -91,7 +93,9 @@ selected paper-facing theorems. Project documentation beyond the starter
 README is still needed. `Lean4chemistry/Evidence/Assumptions.lean` now
 provides typed assumption entries with proposition, role, source, and
 description fields, together with ledger satisfaction and decomposition
-theorems.
+theorems. `Lean4chemistry/Evidence/PaperClaims.lean` now provides typed claim
+statuses and dependent evidence records, so only a `proved` claim carries a
+Lean proof of its proposition.
 
 ## Phase 1 — Reusable chemical and physical core
 
@@ -341,7 +345,9 @@ interpretation confidence. `Lean4chemistry/Evidence/Spectroscopy.lean`
 provides calibrated spectral axes, typed samples, spectra, peak windows, and
 spectral records that require a spectroscopic method. Full instrument models,
 peak-fitting algorithms, and validated chemical assignments remain outside
-this first evidence layer.
+this first evidence layer. `Lean4chemistry/Evidence/PaperClaims.lean` records
+whether a paper-facing statement is proved, assumed, reported, fitted,
+hypothetical, or outside the formal scope, while retaining source and notes.
 
 ## Optional Phase 7 — Quantum chemistry backend
 
@@ -394,6 +400,7 @@ Lean4chemistry/
 │   ├── Assumptions.lean
 │   ├── Characterization.lean
 │   ├── Measurements.lean
+│   ├── PaperClaims.lean
 │   ├── Spectroscopy.lean
 │   ├── Uncertainty.lean
 │   └── ComputationalEvidence.lean
@@ -436,3 +443,5 @@ The first paper formalization is complete when:
 6. Define the first characterization and spectroscopy evidence records,
    including calibrated spectral axes, peak intervals, provenance, and
    assignment confidence.
+7. Use typed paper-claim records to attach each case-study statement to its
+   proof status, source, and scope.

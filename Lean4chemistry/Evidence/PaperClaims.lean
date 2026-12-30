@@ -1,0 +1,69 @@
+/-!
+# Typed paper claims
+
+Paper adapters need to preserve the distinction between a theorem proved in
+Lean and a statement that a paper reports, fits, assumes, or leaves as a
+hypothesis. `PaperClaim` stores that status together with the proposition and
+its provenance. Only the `proved` constructor carries a proof of the claim.
+-/
+
+namespace Lean4Chemistry.Evidence.PaperClaims
+
+inductive ClaimStatus
+  | proved
+  | assumed
+  | reported
+  | fitted
+  | hypothesis
+  | outOfScope
+  deriving DecidableEq, Repr
+
+inductive ClaimEvidence (statement : Prop) : Type
+  | proved (proof : statement)
+  | assumed
+  | reported
+  | fitted
+  | hypothesis
+  | outOfScope
+
+def ClaimEvidence.status {statement : Prop} : ClaimEvidence statement → ClaimStatus
+  | .proved _ => .proved
+  | .assumed => .assumed
+  | .reported => .reported
+  | .fitted => .fitted
+  | .hypothesis => .hypothesis
+  | .outOfScope => .outOfScope
+
+def ClaimEvidence.proof? {statement : Prop} (evidence : ClaimEvidence statement) :
+    Option (PLift statement) :=
+  match evidence with
+  | .proved proof => some ⟨proof⟩
+  | .assumed | .reported | .fitted | .hypothesis | .outOfScope => none
+
+structure PaperClaim where
+  label : String
+  statement : Prop
+  evidence : ClaimEvidence statement
+  source : String
+  notes : String
+
+def PaperClaim.status (claim : PaperClaim) : ClaimStatus :=
+  claim.evidence.status
+
+abbrev ClaimSet := List PaperClaim
+
+theorem ClaimEvidence.proof?_proved (statement : Prop) (proof : statement) :
+    (ClaimEvidence.proved proof : ClaimEvidence statement).proof? = some ⟨proof⟩ := by
+  rfl
+
+theorem ClaimEvidence.proof?_none {statement : Prop} (evidence : ClaimEvidence statement)
+    (hstatus : evidence.status ≠ .proved) : evidence.proof? = none := by
+  cases evidence with
+  | proved proof => exact (hstatus rfl).elim
+  | assumed => rfl
+  | reported => rfl
+  | fitted => rfl
+  | hypothesis => rfl
+  | outOfScope => rfl
+
+end Lean4Chemistry.Evidence.PaperClaims
