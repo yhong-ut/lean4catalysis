@@ -151,6 +151,9 @@ in `Lean4chemistry/Catalysis/PhaseState.lean`. A generic elementary-step
 path engine and typed adsorption/desorption steps are in
 `Lean4chemistry/Catalysis/ElementarySteps.lean`, which now also includes
 one-site surface exchange steps.
+ A first bounded CO oxidation paper adapter is in
+`Lean4chemistry/Catalysis/COOxidation.lean`, proving carbon and oxygen
+conservation for `CO* + O* -> CO₂*`.
 
 ## Phase 3 — Elementary mechanisms and reaction pathways
 
@@ -290,6 +293,7 @@ Lean4chemistry/
 │   ├── SurfaceGraph.lean
 │   ├── PhaseState.lean
 │   ├── ElementarySteps.lean
+│   ├── COOxidation.lean
 │   ├── Mechanisms.lean
 │   ├── Pathways.lean
 │   └── CaseStudies/
