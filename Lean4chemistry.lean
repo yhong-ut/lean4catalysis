@@ -10,5 +10,9 @@ import Lean4chemistry.Catalysis.Spillover
 import Lean4chemistry.Catalysis.Adsorption
 import Lean4chemistry.Catalysis.Barriers
 import Lean4chemistry.Catalysis.SurfaceSites
+import Lean4chemistry.Catalysis.Defects
+import Lean4chemistry.Catalysis.PathwayEnergy
+import Lean4chemistry.Catalysis.CaseStudies
 import Lean4chemistry.MolecularHamiltonian
+import Lean4chemistry.OperatorDomains
 import Lean4chemistry.LennardJones

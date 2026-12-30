@@ -360,4 +360,13 @@ Three small proof-of-concepts, implemented sequentially:
   averages, `Z = exp(−βF)`); surface-crystal sites done in
   `Lean4chemistry/Catalysis/SurfaceSites.lean` (1D periodicity,
   coordination bounds, endpoint/interior counts, surface predicate);
-  next is operator domains and defects.
+  vacancy defects done in `Lean4chemistry/Catalysis/Defects.lean`
+  (neighbor loss, far sites untouched, locality); pathway energetics
+  done in `Lean4chemistry/Catalysis/PathwayEnergy.lean` (site-energy
+  landscape, single-hop cost is max(0, Δsite energy), feasible paths
+  fit budgets); next is operator domains and reaction-pathway
+  case studies. Operator domains are now recorded in
+  `Lean4chemistry/OperatorDomains.lean` (coalescence-free Coulomb domain,
+  supplied kinetic regularity domain, and their Hamiltonian intersection).
+  A three-site reaction-pathway case study is recorded in
+  `Lean4chemistry/Catalysis/CaseStudies.lean`.
