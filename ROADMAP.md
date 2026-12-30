@@ -106,8 +106,10 @@ Acceptance criteria
 Current status
 
 Stoichiometric vectors, reaction balance, reaction-network execution, and
-several conservation theorems exist. Units, isotope types, molecular
-structures, and a general physical-quantity API remain to be implemented.
+several conservation theorems exist. A first dimensional quantity API is in
+`Lean4chemistry/Foundations/Units.lean`, and finite typed site graphs are in
+`Lean4chemistry/Foundations/Graphs.lean`. Isotope types, molecular
+structures, conversions, and a wider unit registry remain to be implemented.
 
 ## Phase 2 — Multiphase surface model
 
@@ -134,8 +136,10 @@ Current status
 
 Hydrogen migration, gas-surface exchange, one-dimensional site
 coordination, vacancy locality, and simple energy paths exist as prototypes.
-They should be refactored behind a general typed graph and a validated
-occupancy state before being used for a paper case study.
+`Lean4chemistry/Catalysis/Occupancy.lean` now provides a graph-independent
+validated occupancy transition with capacity and total-conservation
+theorems. The existing prototypes should be refactored to use the general
+typed graph and occupancy state before being used for a paper case study.
 
 ## Phase 3 — Elementary mechanisms and reaction pathways
 

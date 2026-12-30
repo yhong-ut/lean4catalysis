@@ -1,4 +1,6 @@
 import Lean4chemistry.Basic
+import Lean4chemistry.Foundations.Units
+import Lean4chemistry.Foundations.Graphs
 import Lean4chemistry.Foundations.Stoichiometry
 import Lean4chemistry.Foundations.ReactionNetworks
 import Lean4chemistry.Foundations.Mechanism
@@ -14,6 +16,7 @@ import Lean4chemistry.Catalysis.SurfaceSites
 import Lean4chemistry.Catalysis.Defects
 import Lean4chemistry.Catalysis.PathwayEnergy
 import Lean4chemistry.Catalysis.CaseStudies
+import Lean4chemistry.Catalysis.Occupancy
 import Lean4chemistry.MolecularHamiltonian
 import Lean4chemistry.OperatorDomains
 import Lean4chemistry.LennardJones
