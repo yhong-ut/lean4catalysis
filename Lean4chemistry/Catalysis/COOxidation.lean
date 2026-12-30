@@ -134,6 +134,40 @@ noncomputable def coReversibleLaw (Af Ef Ar Er Rgas T : ℝ) : ReversibleLaw 3 1
   forward := fun c _ => coForwardRate Af Ef Rgas T c
   reverse := fun c _ => coReverseRate Ar Er Rgas T c
 
+def carbonWeight : Fin 3 → ℝ := fun i =>
+  if i.val = 1 then 0 else 1
+
+def oxygenWeight : Fin 3 → ℝ := fun i =>
+  if i.val = 2 then 2 else 1
+
+theorem co_carbon_conserved (Af Ef Ar Er Rgas T : ℝ) :
+    IsConserved (asRateLaw (coReversibleLaw Af Ef Ar Er Rgas T)) carbonWeight := by
+  intro j
+  have hj : j = ⟨0, by omega⟩ := Fin.eq_zero j
+  subst j
+  rw [Fin.sum_univ_three]
+  norm_num [asRateLaw, coReversibleLaw, coStoich, carbonWeight]
+
+theorem co_oxygen_conserved (Af Ef Ar Er Rgas T : ℝ) :
+    IsConserved (asRateLaw (coReversibleLaw Af Ef Ar Er Rgas T)) oxygenWeight := by
+  intro j
+  have hj : j = ⟨0, by omega⟩ := Fin.eq_zero j
+  subst j
+  rw [Fin.sum_univ_three]
+  norm_num [asRateLaw, coReversibleLaw, coStoich, oxygenWeight]
+
+theorem co_carbon_rate_invariant (Af Ef Ar Er Rgas T : ℝ)
+    (c : Concentration 3) :
+    ∑ i, carbonWeight i *
+      vectorField (coReversibleLaw Af Ef Ar Er Rgas T) c i = 0 :=
+  vectorField_conserved _ c carbonWeight (co_carbon_conserved Af Ef Ar Er Rgas T)
+
+theorem co_oxygen_rate_invariant (Af Ef Ar Er Rgas T : ℝ)
+    (c : Concentration 3) :
+    ∑ i, oxygenWeight i *
+      vectorField (coReversibleLaw Af Ef Ar Er Rgas T) c i = 0 :=
+  vectorField_conserved _ c oxygenWeight (co_oxygen_conserved Af Ef Ar Er Rgas T)
+
 theorem co_detailed_balance_stationary
     (Af Ef Ar Er Rgas T : ℝ) (c : Concentration 3)
     (hdb : coForwardRate Af Ef Rgas T c = coReverseRate Ar Er Rgas T c) :
