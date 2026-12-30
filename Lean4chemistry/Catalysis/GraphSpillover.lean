@@ -1,5 +1,6 @@
 import Lean4chemistry.Catalysis.Occupancy
 import Lean4chemistry.Catalysis.MultiOccupancy
+import Lean4chemistry.Catalysis.ElementarySteps
 import Lean4chemistry.Foundations.Graphs
 import Mathlib.Tactic
 
@@ -100,6 +101,57 @@ theorem runSpeciesGraphPath_bounded (G : SiteGraph V T) (capacity : V → ℕ)
     apply ih
     exact legal_moveSpecies_bounded G capacity h
       step.donor step.receiver step.species hb hlegal
+
+/-!
+## Bridge to generic elementary steps
+
+The multispecies spillover path engine predates the generic mechanism path
+engine. These adapters preserve its public API while making each legal graph
+move available as an `ElementaryStep` with the same total-species invariant.
+-/
+
+def speciesDiffusionStep (G : SiteGraph V T) (capacity : V → ℕ)
+    (step : SpeciesStep V A) :
+    Lean4Chemistry.Catalysis.ElementarySteps.ElementaryStep
+      (SiteOccupancy V A) totalSpecies where
+  legal := fun h => LegalSpeciesMove G capacity h step.donor step.receiver step.species
+  next := fun h => moveSpecies h step.donor step.receiver step.species
+  preserve := fun h hlegal =>
+    legal_moveSpecies_total G capacity h step.donor step.receiver step.species hlegal
+
+def speciesPathSteps (G : SiteGraph V T) (capacity : V → ℕ)
+    (path : List (SpeciesStep V A)) :
+    List (Lean4Chemistry.Catalysis.ElementarySteps.ElementaryStep
+      (SiteOccupancy V A) totalSpecies) :=
+  path.map (speciesDiffusionStep G capacity)
+
+theorem runSpeciesGraphPath_eq_elementaryRun
+    (G : SiteGraph V T) (capacity : V → ℕ)
+    (h : SiteOccupancy V A) (path : List (SpeciesStep V A)) :
+    runSpeciesGraphPath G capacity h path =
+      Lean4Chemistry.Catalysis.ElementarySteps.run
+        (speciesPathSteps G capacity path) h := by
+  induction path generalizing h with
+  | nil => rfl
+  | cons step rest ih =>
+    simp only [runSpeciesGraphPath, speciesPathSteps, List.map_cons,
+      Lean4Chemistry.Catalysis.ElementarySteps.run]
+    exact ih (moveSpecies h step.donor step.receiver step.species)
+
+theorem validSpeciesGraphPath_to_validPath
+    (G : SiteGraph V T) (capacity : V → ℕ)
+    (h : SiteOccupancy V A) (path : List (SpeciesStep V A))
+    (hvalid : ValidSpeciesGraphPath G capacity h path) :
+    Lean4Chemistry.Catalysis.ElementarySteps.ValidPath h
+      (speciesPathSteps G capacity path) := by
+  induction hvalid with
+  | nil => exact Lean4Chemistry.Catalysis.ElementarySteps.ValidPath.nil _
+  | @cons h step rest hlegal tail ih =>
+    apply Lean4Chemistry.Catalysis.ElementarySteps.ValidPath.cons h
+      (speciesDiffusionStep G capacity step)
+      (speciesPathSteps G capacity rest)
+    · exact hlegal
+    · exact ih
 
 end Lean4Chemistry.Catalysis.GraphSpillover
 

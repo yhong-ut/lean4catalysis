@@ -184,6 +184,19 @@ example {T : Type} (G : SiteGraph V T) (capacity : V → ℕ)
     SiteBounded capacity (runSpeciesGraphPath G capacity h path) := by
   exact runSpeciesGraphPath_bounded G capacity h path hb hvalid
 
+example {T : Type} (G : SiteGraph V T) (capacity : V → ℕ)
+    (h : SiteOccupancy V A) (path : List (SpeciesStep V A)) :
+    runSpeciesGraphPath G capacity h path =
+      Lean4Chemistry.Catalysis.ElementarySteps.run
+        (speciesPathSteps G capacity path) h := by
+  exact runSpeciesGraphPath_eq_elementaryRun G capacity h path
+
+example {T : Type} (G : SiteGraph V T) (capacity : V → ℕ)
+    (h : SiteOccupancy V A) (path : List (SpeciesStep V A))
+    (hvalid : ValidSpeciesGraphPath G capacity h path) :
+    ValidPath h (speciesPathSteps G capacity path) := by
+  exact validSpeciesGraphPath_to_validPath G capacity h path hvalid
+
 example {E nS : ℕ} (steps : List (Step E nS)) (rate : Step E nS → ℝ)
     (c : Concentration nS) (s : Fin nS) :
     vectorField (stepRateLaw steps rate) c s = speciesRate steps rate s := by

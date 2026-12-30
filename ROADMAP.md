@@ -166,7 +166,9 @@ occupancy and its conservation bridge are in
 `Lean4chemistry/Catalysis/MultiOccupancy.lean`. Graph-based spillover paths
 with legality, total conservation, and capacity preservation are in
 `Lean4chemistry/Catalysis/GraphSpillover.lean`, including a multispecies path
-engine. Vacancy removal on typed
+engine. The same module now adapts multispecies spillover steps to the generic
+`ElementaryStep` path engine and proves equality of both path executors.
+Vacancy removal on typed
 site graphs, including incident-edge locality, is in
 `Lean4chemistry/Catalysis/GraphDefects.lean`. Typed gas-surface states,
 capacity-aware adsorption, desorption, and total-material conservation are
