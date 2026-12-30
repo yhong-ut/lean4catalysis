@@ -151,8 +151,11 @@ in `Lean4chemistry/Catalysis/PhaseState.lean`. A generic elementary-step
 path engine and typed adsorption/desorption steps are in
 `Lean4chemistry/Catalysis/ElementarySteps.lean`, which now also includes
 one-site surface exchange steps.
-Evidence records with dimensional intervals, provenance, and evidence kinds are in
+Evidence records with dimensional intervals, provenance, and evidence kinds
+are in
 `Lean4chemistry/Evidence/Measurements.lean`.
+Interval overlap and dimensional tolerance comparisons are in
+`Lean4chemistry/Evidence/Uncertainty.lean`.
 
 A first bounded CO oxidation paper adapter is in
 `Lean4chemistry/Catalysis/COOxidation.lean`, proving carbon and oxygen
