@@ -21,3 +21,5 @@ rev = "b0285e50a1a074bc7e65040a1772118d915379a3"
 
 [[lean_lib]]
 name = "Lean4chemistry"
+# Keep the current non-module source layout explicit while Mathlib uses modules.
+allowNonModules = true

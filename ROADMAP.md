@@ -147,7 +147,9 @@ state before being used for a paper case study. A two-index site/species
 occupancy and its conservation bridge are in
 `Lean4chemistry/Catalysis/MultiOccupancy.lean`. Graph-based spillover paths
 with legality, total conservation, and capacity preservation are in
-`Lean4chemistry/Catalysis/GraphSpillover.lean`. Typed gas-surface states,
+`Lean4chemistry/Catalysis/GraphSpillover.lean`. Vacancy removal on typed
+site graphs, including incident-edge locality, is in
+`Lean4chemistry/Catalysis/GraphDefects.lean`. Typed gas-surface states,
 capacity-aware adsorption, desorption, and total-material conservation are
 in `Lean4chemistry/Catalysis/PhaseState.lean`. A generic elementary-step
 path engine and typed adsorption/desorption steps are in
@@ -309,6 +311,7 @@ Lean4chemistry/
 │   ├── Occupancy.lean
 │   ├── MultiOccupancy.lean
 │   ├── GraphSpillover.lean
+│   ├── GraphDefects.lean
 │   ├── SurfaceGraph.lean
 │   ├── PhaseState.lean
 │   ├── ElementarySteps.lean

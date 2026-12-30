@@ -41,7 +41,7 @@ theorem boltzmann_sum_eq_one (E : Fin n → ℝ) (β : ℝ) (hn : 0 < n) :
   have hZ : partitionFn E β ≠ 0 := ne_of_gt (partitionFn_pos E β hn)
   unfold boltzmannWeight
   rw [← Finset.sum_div]
-  show partitionFn E β / partitionFn E β = 1
+  change partitionFn E β / partitionFn E β = 1
   exact div_self hZ
 
 /-- Ensemble average of an observable. -/

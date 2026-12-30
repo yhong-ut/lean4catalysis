@@ -22,6 +22,7 @@ import Lean4chemistry.Catalysis.PathwayEnergy
 import Lean4chemistry.Catalysis.CaseStudies
 import Lean4chemistry.Catalysis.Occupancy
 import Lean4chemistry.Catalysis.GraphSpillover
+import Lean4chemistry.Catalysis.GraphDefects
 import Lean4chemistry.Catalysis.SurfaceGraph
 import Lean4chemistry.Catalysis.MultiOccupancy
 import Lean4chemistry.Catalysis.PhaseState

@@ -138,6 +138,7 @@ theorem surfaceRemove_total (h : SiteOccupancy V A) (u : V) (a : A)
   rw [heta]
   omega
 
+omit [Fintype V] in
 theorem siteLoad_surfaceAdd (h : SiteOccupancy V A) (u : V) (a : A) :
     siteLoad (surfaceAdd h u a) u = siteLoad h u + 1 := by
   have hpart : ∀ b : A,
@@ -148,6 +149,7 @@ theorem siteLoad_surfaceAdd (h : SiteOccupancy V A) (u : V) (a : A) :
   rw [Finset.sum_congr rfl (fun b _ => hpart b), Finset.sum_add_distrib]
   simp
 
+omit [Fintype V] in
 theorem adsorb_capacity_at (s : SurfaceState (V := V) (A := A))
     (u : V) (a : A) (hlegal : canAdsorb s u a) :
     siteLoad (adsorb s u a).surface u ≤ s.capacity u := by

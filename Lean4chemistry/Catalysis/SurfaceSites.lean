@@ -22,7 +22,7 @@ theorem siteType_add_period (i j : Fin N) (h : i.val + p = j.val) :
     siteType hp i = siteType hp j := by
   unfold siteType
   apply Fin.ext
-  show i.val % p = j.val % p
+  change i.val % p = j.val % p
   rw [← h, Nat.add_mod_right]
 
 /-- Coordination number: in-range neighbors to the left and right. -/

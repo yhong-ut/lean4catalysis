@@ -70,8 +70,7 @@ theorem move_bounded (capacity : V → ℕ) (h : Occupancy V)
         ≤ capacity v
       simp only [Ne.symm hne, eq_self, ite_false, ite_true]
       omega
-    · simp [move, hxu, hxv]
-      exact hb x
+    · simpa only [move, hxu, hxv, ite_false] using hb x
 
 theorem legal_move_preserves_total (G : SiteGraph V T) (capacity : V → ℕ)
     (h : Occupancy V) (u v : V) (hlegal : LegalMove G capacity h u v) :

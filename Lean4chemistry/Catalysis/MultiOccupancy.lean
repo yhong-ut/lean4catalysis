@@ -52,6 +52,7 @@ theorem legal_moveSpecies_total (G : SiteGraph V T) (capacity : V → ℕ)
     totalSpecies (moveSpecies h u v a) = totalSpecies h := by
   exact moveSpecies_total h u v a hlegal.1 hlegal.2.2.1
 
+omit [Fintype V] in
 theorem siteLoad_move_destination (h : SiteOccupancy V A) (u v : V) (a : A)
     (hne : u ≠ v) :
     siteLoad (moveSpecies h u v a) v = siteLoad h v + 1 := by
@@ -74,9 +75,11 @@ theorem legal_moveSpecies_destination_bounded
   have hcap : siteLoad h v < capacity v := hlegal.2.2.2
   omega
 
+omit [Fintype V] [DecidableEq V] [DecidableEq A] in
 theorem siteLoad_nonneg (h : SiteOccupancy V A) (v : V) :
     0 ≤ siteLoad h v := Nat.zero_le _
 
+omit [DecidableEq V] [DecidableEq A] in
 theorem totalSpecies_nonneg (h : SiteOccupancy V A) :
     0 ≤ totalSpecies h := Nat.zero_le _
 
