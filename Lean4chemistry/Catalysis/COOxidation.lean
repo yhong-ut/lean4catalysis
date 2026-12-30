@@ -45,6 +45,14 @@ def react (s : State) : State :=
     oxygen := s.oxygen - 1
     co2 := s.co2 + 1 }
 
+def canReverse (s : State) : Prop :=
+  0 < s.co2
+
+def reverse (s : State) : State :=
+  { co := s.co + 1
+    oxygen := s.oxygen + 1
+    co2 := s.co2 - 1 }
+
 theorem carbon_conserved (s : State) (h : canReact s) :
     carbonAtoms (react s) = carbonAtoms s := by
   simp [carbonAtoms, react]
@@ -70,10 +78,44 @@ theorem atomInvariant_conserved (s : State) (h : canReact s) :
   unfold atomInvariant
   rw [carbon_conserved s h, oxygen_conserved s h]
 
+theorem reverse_carbon_conserved (s : State) (h : canReverse s) :
+    carbonAtoms (reverse s) = carbonAtoms s := by
+  simp [carbonAtoms, reverse]
+  have hc : 1 ≤ s.co2 := by exact h
+  have hc_eq : s.co2 - 1 + 1 = s.co2 := Nat.sub_add_cancel hc
+  omega
+
+theorem reverse_oxygen_conserved (s : State) (h : canReverse s) :
+    oxygenAtoms (reverse s) = oxygenAtoms s := by
+  unfold oxygenAtoms reverse
+  have hc : 1 ≤ s.co2 := by exact h
+  have halg : s.co + 1 + (s.oxygen + 1) + 2 * (s.co2 - 1) =
+      s.co + s.oxygen + 2 * s.co2 := by
+    ring_nf
+    omega
+  exact halg
+
+theorem reverse_atomInvariant_conserved (s : State) (h : canReverse s) :
+    atomInvariant (reverse s) = atomInvariant s := by
+  unfold atomInvariant
+  rw [reverse_carbon_conserved s h, reverse_oxygen_conserved s h]
+
+theorem occupiedSites_increases (s : State) (h : canReverse s) :
+    occupiedSites (reverse s) = occupiedSites s + 1 := by
+  simp [occupiedSites, reverse]
+  have hc : 1 ≤ s.co2 := by exact h
+  have hc_eq : s.co2 - 1 + 1 = s.co2 := Nat.sub_add_cancel hc
+  omega
+
 def reactionStep : InvariantStep State AtomInvariant atomInvariant where
   legal := canReact
   next := react
   preserve := atomInvariant_conserved
+
+def reverseReactionStep : InvariantStep State AtomInvariant atomInvariant where
+  legal := canReverse
+  next := reverse
+  preserve := reverse_atomInvariant_conserved
 
 theorem occupiedSites_decreases (s : State) (h : canReact s) :
     occupiedSites (react s) + 1 = occupiedSites s := by

@@ -160,7 +160,8 @@ Interval overlap and dimensional tolerance comparisons are in
 A first bounded CO oxidation paper adapter is in
 `Lean4chemistry/Catalysis/COOxidation.lean`, proving carbon and oxygen
 conservation for `CO* + O* -> CO₂*`, a joint carbon/oxygen invariant, and
-barrier-dependent Arrhenius rate properties.
+barrier-dependent Arrhenius rate properties. The adapter now also includes
+the reverse surface step and its conservation proofs.
 
 ## Phase 3 — Elementary mechanisms and reaction pathways
 
