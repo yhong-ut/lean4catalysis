@@ -317,6 +317,16 @@ Acceptance criteria
 - A reader can identify which paper claims are proved, assumed, or merely
   reported
 
+Current status
+
+`Lean4chemistry/Evidence/Characterization.lean` now provides typed
+characterization methods, targets, provenance, processing notes, and
+interpretation confidence. `Lean4chemistry/Evidence/Spectroscopy.lean`
+provides calibrated spectral axes, typed samples, spectra, peak windows, and
+spectral records that require a spectroscopic method. Full instrument models,
+peak-fitting algorithms, and validated chemical assignments remain outside
+this first evidence layer.
+
 ## Optional Phase 7 — Quantum chemistry backend
 
 Deliverables may include configuration spaces, wavefunctions, quadratic

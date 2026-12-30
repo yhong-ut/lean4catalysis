@@ -32,6 +32,8 @@ import Lean4chemistry.Catalysis.COOxidation
 import Lean4chemistry.Evidence.Measurements
 import Lean4chemistry.Evidence.Uncertainty
 import Lean4chemistry.Evidence.Assumptions
+import Lean4chemistry.Evidence.Characterization
+import Lean4chemistry.Evidence.Spectroscopy
 import Lean4chemistry.MolecularHamiltonian
 import Lean4chemistry.OperatorDomains
 import Lean4chemistry.LennardJones

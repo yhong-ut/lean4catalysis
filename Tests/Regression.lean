@@ -25,6 +25,8 @@ open Lean4Chemistry.Foundations.ReactionNetworks
 open Lean4Chemistry.Foundations.Stoichiometry
 open Lean4Chemistry.Foundations.Units
 open Lean4Chemistry.Evidence.Assumptions
+open Lean4Chemistry.Evidence.Characterization
+open Lean4Chemistry.Evidence.Spectroscopy
 open Lean4Chemistry.PhysicalChemistry.Microkinetics
 open Lean4Chemistry.PhysicalChemistry.RateEquations
 
@@ -74,6 +76,49 @@ example : ElementSymbol.toElement .O = Element.oxygen := by
 
 example : (Fintype.elems : Finset ElementSymbol).card = 118 := by
   decide
+
+example : ∃ calibration : AxisCalibration wavenumberDim,
+    calibration.coordinate 0 = calibration.unit.measure calibration.offset := by
+  let calibration : AxisCalibration wavenumberDim :=
+    { kind := .wavenumber
+      dimension_ok := rfl
+      unit := reciprocalMeter
+      offset := 0
+      step := 1
+      step_ne_zero := by norm_num }
+  exact ⟨calibration, AxisCalibration.coordinate_zero calibration⟩
+
+example :
+    ∃ record : SpectralRecord Element (Fin 2) frequencyDim,
+      record.characterization.method = .ir := by
+  let characterization : CharacterizationRecord Element (Fin 2) :=
+    { method := .ir
+      target := .phase .surface
+      kind := .experimental
+      status := .observation
+      confidence := .medium
+      observation := "adsorbate band"
+      source := "paper spectrum"
+      processing := "baseline corrected" }
+  let axis : AxisCalibration frequencyDim :=
+    { kind := .frequency
+      dimension_ok := rfl
+      unit := hertz
+      offset := 0
+      step := 1
+      step_ne_zero := by norm_num }
+  let spectrum : Spectrum frequencyDim :=
+    { axis := axis
+      signalUnit := relativeIntensity
+      samples := [{ channel := 0, signal := ⟨1⟩ }]
+      source := "paper spectrum"
+      processing := "baseline corrected" }
+  let record : SpectralRecord Element (Fin 2) frequencyDim :=
+    { spectrum := spectrum
+      characterization := characterization
+      assignments := []
+      spectroscopic := CharacterizationMethod.ir_isSpectroscopic }
+  exact ⟨record, rfl⟩
 
 example (protonNumber : E → ℕ) (x : Isotope E)
     (hvalid : Isotope.Valid protonNumber x) :
