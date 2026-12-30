@@ -1,5 +1,6 @@
 import Lean4chemistry.PhysicalChemistry.Kinetics
 import Lean4chemistry.PhysicalChemistry.DetailedBalance
+import Lean4chemistry.PhysicalChemistry.DimensionalKinetics
 import Lean4chemistry.Catalysis.ElementarySteps
 import Mathlib.Tactic
 
@@ -15,8 +16,10 @@ namespace Lean4Chemistry.Catalysis.COOxidation
 
 open Lean4Chemistry.PhysicalChemistry.Kinetics
 open Lean4Chemistry.PhysicalChemistry.DetailedBalance
+open Lean4Chemistry.PhysicalChemistry.DimensionalKinetics
 open Lean4Chemistry.PhysicalChemistry.Microkinetics
 open Lean4Chemistry.Catalysis.ElementarySteps
+open Lean4Chemistry.Foundations.Units
 
 structure State where
   co : ℕ
@@ -227,6 +230,46 @@ theorem rate_mono_barrier (A Rgas T Ea₁ Ea₂ : ℝ) (s : State)
     _ ≤ arrheniusRate A Ea₁ Rgas T * ((s.co : ℝ) * (s.oxygen : ℝ)) :=
       mul_le_mul_of_nonneg_right har hfactor
     _ = arrheniusRate A Ea₁ Rgas T * (s.co : ℝ) * (s.oxygen : ℝ) := by ring
+
+noncomputable def dimensionalRate (A : Frequency) (Ea : Energy)
+    (Rgas : GasConstant) (T : Temperature) (s : State) : ℝ :=
+  (arrheniusRateQ A Ea Rgas T).value * (s.co : ℝ) * (s.oxygen : ℝ)
+
+theorem dimensionalRate_nonneg (A : Frequency) (Ea : Energy)
+    (Rgas : GasConstant) (T : Temperature) (s : State) (hA : 0 ≤ A.value) :
+    0 ≤ dimensionalRate A Ea Rgas T s := by
+  unfold dimensionalRate
+  exact mul_nonneg (mul_nonneg (arrheniusRateQ_nonneg A Ea Rgas T hA)
+    (Nat.cast_nonneg _)) (Nat.cast_nonneg _)
+
+theorem dimensionalRate_pos (A : Frequency) (Ea : Energy)
+    (Rgas : GasConstant) (T : Temperature) (s : State)
+    (hA : 0 < A.value) (hstate : canReact s) :
+    0 < dimensionalRate A Ea Rgas T s := by
+  unfold dimensionalRate
+  exact mul_pos (mul_pos (arrheniusRateQ_pos A Ea Rgas T hA)
+    (Nat.cast_pos.mpr hstate.1)) (Nat.cast_pos.mpr hstate.2)
+
+theorem dimensionalRate_mono_barrier (A : Frequency) (Ea₁ Ea₂ : Energy)
+    (Rgas : GasConstant) (T : Temperature) (s : State)
+    (hA : 0 ≤ A.value) (hR : 0 < Rgas.value) (hT : 0 < T.value)
+    (hEa : Ea₁.value ≤ Ea₂.value) :
+    dimensionalRate A Ea₂ Rgas T s ≤ dimensionalRate A Ea₁ Rgas T s := by
+  have har : (arrheniusRateQ A Ea₂ Rgas T).value ≤
+      (arrheniusRateQ A Ea₁ Rgas T).value :=
+    arrheniusRateQ_mono_barrier A Ea₁ Ea₂ Rgas T hA hR hT hEa
+  have hfactor : 0 ≤ (s.co : ℝ) * (s.oxygen : ℝ) :=
+    mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+  unfold dimensionalRate
+  calc
+    (arrheniusRateQ A Ea₂ Rgas T).value * (s.co : ℝ) * (s.oxygen : ℝ) =
+        (arrheniusRateQ A Ea₂ Rgas T).value *
+          ((s.co : ℝ) * (s.oxygen : ℝ)) := by ring
+    _ ≤ (arrheniusRateQ A Ea₁ Rgas T).value *
+          ((s.co : ℝ) * (s.oxygen : ℝ)) :=
+      mul_le_mul_of_nonneg_right har hfactor
+    _ = (arrheniusRateQ A Ea₁ Rgas T).value * (s.co : ℝ) *
+          (s.oxygen : ℝ) := by ring
 
 end Lean4Chemistry.Catalysis.COOxidation
 

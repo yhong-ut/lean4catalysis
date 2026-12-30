@@ -165,6 +165,8 @@ the reverse surface step and its conservation proofs.
 The same adapter now supplies a reversible three-species rate law and a
 detailed-balance stationarity theorem. Its carbon and oxygen rate invariants
 are proved independently of detailed balance.
+The CO rate factor also has a dimension-aware API backed by
+`DimensionalKinetics`.
 
 ## Phase 3 — Elementary mechanisms and reaction pathways
 
