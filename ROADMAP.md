@@ -238,15 +238,22 @@ Acceptance criteria
 Current status
 
 Gibbs minimizer definitions, finite partition functions, simple Arrhenius
-barrier lemmas, and a rate-equation prototype exist. The current rate
-equation uses discrete step extents together with rates and should be
-separated into state-dependent rate laws and continuous-time vector fields.
+barrier lemmas, and a rate-equation prototype exist. The legacy rate equation
+uses discrete step extents together with rates and remains as a compatibility
+layer while state-dependent rate laws and continuous-time vector fields are
+developed separately.
 `Lean4chemistry/PhysicalChemistry/Microkinetics.lean` now provides a
 state-dependent rate-law structure, stoichiometric vector field, and linear
 conservation theorem. Reversible rate laws, detailed-balance stationarity, and positive mass-action
 monomials are in `Lean4chemistry/PhysicalChemistry/DetailedBalance.lean`.
 Dimension-aware Arrhenius wrappers are in
 `Lean4chemistry/PhysicalChemistry/DimensionalKinetics.lean`.
+`Lean4chemistry/PhysicalChemistry/RateEquations.lean` now provides an
+explicit `stepRateLaw` adapter and proves that its vector field agrees with
+the legacy `speciesRate`. Balanced legacy steps also produce a microkinetic
+`IsConserved` weight through this adapter. The adapter deliberately ignores
+the state argument, so state-dependent laws, ODE existence, and positivity
+remain separate follow-up work.
 
 ## Phase 5 — Paper adapters and formal case studies
 

@@ -21,7 +21,11 @@ open Lean4Chemistry.Catalysis.SurfaceGraph
 open Lean4Chemistry.Catalysis.SurfaceOccupancy
 open Lean4Chemistry.Foundations.Graphs
 open Lean4Chemistry.Foundations.MolecularStructures
+open Lean4Chemistry.Foundations.ReactionNetworks
+open Lean4Chemistry.Foundations.Stoichiometry
 open Lean4Chemistry.Foundations.Units
+open Lean4Chemistry.PhysicalChemistry.Microkinetics
+open Lean4Chemistry.PhysicalChemistry.RateEquations
 
 variable {V T A : Type} [Fintype V] [DecidableEq V]
   [Fintype A] [DecidableEq A]
@@ -114,5 +118,17 @@ example {T : Type} (G : SiteGraph V T) (capacity : V → ℕ)
     (hvalid : ValidSpeciesGraphPath G capacity h path) :
     SiteBounded capacity (runSpeciesGraphPath G capacity h path) := by
   exact runSpeciesGraphPath_bounded G capacity h path hb hvalid
+
+example {E nS : ℕ} (steps : List (Step E nS)) (rate : Step E nS → ℝ)
+    (c : Concentration nS) (s : Fin nS) :
+    vectorField (stepRateLaw steps rate) c s = speciesRate steps rate s := by
+  exact speciesRate_eq_vectorField_stepRateLaw steps rate c s
+
+example {E nS : ℕ} (comp : SpeciesSet E nS)
+    (steps : List (Step E nS)) (rate : Step E nS → ℝ) (e : Fin E)
+    (hbal : ∀ st ∈ steps, st.rxn.balanced)
+    (hcomp : ∀ st ∈ steps, st.rxn.comp = comp) :
+    IsConserved (stepRateLaw steps rate) (fun s => (comp s e : ℝ)) := by
+  exact stepRateLaw_isConserved comp steps rate e hbal hcomp
 
 end Lean4ChemistryTests
