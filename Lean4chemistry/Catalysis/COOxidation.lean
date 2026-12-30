@@ -27,6 +27,14 @@ def oxygenAtoms (s : State) : ℕ :=
 def occupiedSites (s : State) : ℕ :=
   s.co + s.oxygen + s.co2
 
+structure AtomInvariant where
+  carbon : ℕ
+  oxygen : ℕ
+
+def atomInvariant (s : State) : AtomInvariant :=
+  { carbon := carbonAtoms s
+    oxygen := oxygenAtoms s }
+
 def canReact (s : State) : Prop :=
   0 < s.co ∧ 0 < s.oxygen
 
@@ -54,6 +62,11 @@ theorem oxygen_conserved (s : State) (h : canReact s) :
   have halg : s.co - 1 + (s.oxygen - 1) + 2 * (s.co2 + 1) =
       (s.co - 1 + 1) + (s.oxygen - 1 + 1) + 2 * s.co2 := by ring
   rw [halg, Nat.sub_add_cancel hco, Nat.sub_add_cancel ho]
+
+theorem atomInvariant_conserved (s : State) (h : canReact s) :
+    atomInvariant (react s) = atomInvariant s := by
+  unfold atomInvariant
+  rw [carbon_conserved s h, oxygen_conserved s h]
 
 theorem occupiedSites_decreases (s : State) (h : canReact s) :
     occupiedSites (react s) + 1 = occupiedSites s := by

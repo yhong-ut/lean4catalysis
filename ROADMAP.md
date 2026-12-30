@@ -153,8 +153,8 @@ path engine and typed adsorption/desorption steps are in
 one-site surface exchange steps.
  A first bounded CO oxidation paper adapter is in
 `Lean4chemistry/Catalysis/COOxidation.lean`, proving carbon and oxygen
-conservation for `CO* + O* -> CO₂*` and barrier-dependent Arrhenius rate
-properties.
+conservation for `CO* + O* -> CO₂*`, a joint carbon/oxygen invariant, and
+barrier-dependent Arrhenius rate properties.
 
 ## Phase 3 — Elementary mechanisms and reaction pathways
 
