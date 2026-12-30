@@ -111,5 +111,18 @@ def surfaceExchangeStep {V A : Type} [Fintype V] [DecidableEq V]
   preserve := fun s h =>
     Lean4Chemistry.Catalysis.PhaseState.exchange_conserves s u source target h
 
+/- A graph diffusion event in the same phase-state transition framework. -/
+def diffusionStep {V A T : Type} [Fintype V] [DecidableEq V]
+    [Fintype A] [DecidableEq A]
+    (G : Lean4Chemistry.Foundations.Graphs.SiteGraph V T)
+    (u v : V) (a : A) :
+    ElementaryStep
+      (Lean4Chemistry.Catalysis.PhaseState.SurfaceState (V := V) (A := A))
+      (Lean4Chemistry.Catalysis.PhaseState.totalMaterial (V := V) (A := A)) where
+  legal := fun s => Lean4Chemistry.Catalysis.PhaseState.canDiffuse G s u v a
+  next := fun s => Lean4Chemistry.Catalysis.PhaseState.diffuse s u v a
+  preserve := fun s h =>
+    Lean4Chemistry.Catalysis.PhaseState.diffuse_conserves G s u v a h
+
 end Lean4Chemistry.Catalysis.ElementarySteps
 

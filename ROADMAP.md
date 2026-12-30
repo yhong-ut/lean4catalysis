@@ -175,7 +175,9 @@ diffusion through the same legal species-move predicate and preserves the
 global site-capacity bound. A generic elementary-step
 path engine and typed adsorption/desorption steps are in
 `Lean4chemistry/Catalysis/ElementarySteps.lean`, which now also includes
-one-site surface exchange steps and arbitrary structured invariants.
+one-site surface exchange steps, graph diffusion steps, and arbitrary
+structured invariants. The diffusion step reuses the phase-state legality
+predicate and its capacity-preserving conservation theorem.
 Evidence records with dimensional intervals, provenance, and evidence kinds
 are in
 `Lean4chemistry/Evidence/Measurements.lean`.
@@ -409,8 +411,9 @@ The first paper formalization is complete when:
    mechanism and claims.
 2. Extend the element catalogue and add paper-specific molecular invariants
    to the public API.
-3. Refactor adsorption, diffusion, spillover, and defects to share the
-   validated graph-based occupancy transitions.
+3. Complete the refactor so adsorption, diffusion, spillover, and defects
+   share the validated graph-based occupancy transitions, including the
+   remaining legacy adsorption and spillover path APIs.
 4. Separate the remaining discrete extent-based rate examples from the
    state-dependent rate laws and continuous-time vector fields.
 5. Expand the assumption ledger and review the axiom audit for each paper

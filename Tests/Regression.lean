@@ -13,6 +13,7 @@ namespace Lean4ChemistryTests
 
 open Lean4Chemistry.Catalysis.COOxidation
 open Lean4Chemistry.Catalysis.Defects
+open Lean4Chemistry.Catalysis.ElementarySteps
 open Lean4Chemistry.Catalysis.GraphDefects
 open Lean4Chemistry.Catalysis.GraphSpillover
 open Lean4Chemistry.Catalysis.MultiOccupancy
@@ -169,6 +170,12 @@ example {T : Type} (G : SiteGraph V T)
     (hlegal : canDiffuse G s u v a) :
     SiteBounded s.capacity (diffuse s u v a).surface := by
   exact diffuse_preserves_capacity G s u v a hbounded hlegal
+
+example {T : Type} (G : SiteGraph V T)
+    (s : SurfaceState (V := V) (A := A)) (u v : V) (a : A)
+    (hlegal : canDiffuse G s u v a) :
+    totalMaterial ((diffusionStep G u v a).next s) = totalMaterial s := by
+  exact (diffusionStep G u v a).preserve s hlegal
 
 example {T : Type} (G : SiteGraph V T) (capacity : V → ℕ)
     (h : SiteOccupancy V A) (path : List (SpeciesStep V A))
