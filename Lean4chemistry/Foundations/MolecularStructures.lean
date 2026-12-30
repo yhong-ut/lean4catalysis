@@ -1,12 +1,14 @@
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Basic
+import Mathlib.Tactic.DeriveFintype
 
 /-!
 # Isotopes and finite molecular graphs
 
-These structures keep isotope labels and molecular connectivity explicit
-without committing the core library to a particular element catalogue or
-bond-valence model.
+These structures keep isotope labels and molecular connectivity explicit.
+The core still accepts arbitrary element labels, while also exposing an
+optional finite catalogue of all IUPAC element symbols. Bond-valence semantics
+remain a separate layer.
 -/
 
 namespace Lean4Chemistry.Foundations.MolecularStructures
@@ -41,6 +43,153 @@ structure Element where
   atomicNumber : ℕ
   deriving DecidableEq, Repr
 
+/-- The finite IUPAC element catalogue, indexed by chemical symbol. -/
+inductive ElementSymbol
+  | H | He | Li | Be | B | C | N | O | F | Ne
+  | Na | Mg | Al | Si | P | S | Cl | Ar | K | Ca
+  | Sc | Ti | V | Cr | Mn | Fe | Co | Ni | Cu | Zn
+  | Ga | Ge | As | Se | Br | Kr | Rb | Sr | Y | Zr
+  | Nb | Mo | Tc | Ru | Rh | Pd | Ag | Cd | In | Sn
+  | Sb | Te | I | Xe | Cs | Ba | La | Ce | Pr | Nd
+  | Pm | Sm | Eu | Gd | Tb | Dy | Ho | Er | Tm | Yb
+  | Lu | Hf | Ta | W | Re | Os | Ir | Pt | Au | Hg
+  | Tl | Pb | Bi | Po | At | Rn | Fr | Ra | Ac | Th
+  | Pa | U | Np | Pu | Am | Cm | Bk | Cf | Es | Fm
+  | Md | No | Lr | Rf | Db | Sg | Bh | Hs | Mt | Ds
+  | Rg | Cn | Nh | Fl | Mc | Lv | Ts | Og
+  deriving DecidableEq, Repr, Fintype
+
+namespace ElementSymbol
+
+/-- Convert a catalogue symbol to its labelled element record. -/
+def toElement : ElementSymbol → Element
+  | .H => { symbol := "H", atomicNumber := 1 }
+  | .He => { symbol := "He", atomicNumber := 2 }
+  | .Li => { symbol := "Li", atomicNumber := 3 }
+  | .Be => { symbol := "Be", atomicNumber := 4 }
+  | .B => { symbol := "B", atomicNumber := 5 }
+  | .C => { symbol := "C", atomicNumber := 6 }
+  | .N => { symbol := "N", atomicNumber := 7 }
+  | .O => { symbol := "O", atomicNumber := 8 }
+  | .F => { symbol := "F", atomicNumber := 9 }
+  | .Ne => { symbol := "Ne", atomicNumber := 10 }
+  | .Na => { symbol := "Na", atomicNumber := 11 }
+  | .Mg => { symbol := "Mg", atomicNumber := 12 }
+  | .Al => { symbol := "Al", atomicNumber := 13 }
+  | .Si => { symbol := "Si", atomicNumber := 14 }
+  | .P => { symbol := "P", atomicNumber := 15 }
+  | .S => { symbol := "S", atomicNumber := 16 }
+  | .Cl => { symbol := "Cl", atomicNumber := 17 }
+  | .Ar => { symbol := "Ar", atomicNumber := 18 }
+  | .K => { symbol := "K", atomicNumber := 19 }
+  | .Ca => { symbol := "Ca", atomicNumber := 20 }
+  | .Sc => { symbol := "Sc", atomicNumber := 21 }
+  | .Ti => { symbol := "Ti", atomicNumber := 22 }
+  | .V => { symbol := "V", atomicNumber := 23 }
+  | .Cr => { symbol := "Cr", atomicNumber := 24 }
+  | .Mn => { symbol := "Mn", atomicNumber := 25 }
+  | .Fe => { symbol := "Fe", atomicNumber := 26 }
+  | .Co => { symbol := "Co", atomicNumber := 27 }
+  | .Ni => { symbol := "Ni", atomicNumber := 28 }
+  | .Cu => { symbol := "Cu", atomicNumber := 29 }
+  | .Zn => { symbol := "Zn", atomicNumber := 30 }
+  | .Ga => { symbol := "Ga", atomicNumber := 31 }
+  | .Ge => { symbol := "Ge", atomicNumber := 32 }
+  | .As => { symbol := "As", atomicNumber := 33 }
+  | .Se => { symbol := "Se", atomicNumber := 34 }
+  | .Br => { symbol := "Br", atomicNumber := 35 }
+  | .Kr => { symbol := "Kr", atomicNumber := 36 }
+  | .Rb => { symbol := "Rb", atomicNumber := 37 }
+  | .Sr => { symbol := "Sr", atomicNumber := 38 }
+  | .Y => { symbol := "Y", atomicNumber := 39 }
+  | .Zr => { symbol := "Zr", atomicNumber := 40 }
+  | .Nb => { symbol := "Nb", atomicNumber := 41 }
+  | .Mo => { symbol := "Mo", atomicNumber := 42 }
+  | .Tc => { symbol := "Tc", atomicNumber := 43 }
+  | .Ru => { symbol := "Ru", atomicNumber := 44 }
+  | .Rh => { symbol := "Rh", atomicNumber := 45 }
+  | .Pd => { symbol := "Pd", atomicNumber := 46 }
+  | .Ag => { symbol := "Ag", atomicNumber := 47 }
+  | .Cd => { symbol := "Cd", atomicNumber := 48 }
+  | .In => { symbol := "In", atomicNumber := 49 }
+  | .Sn => { symbol := "Sn", atomicNumber := 50 }
+  | .Sb => { symbol := "Sb", atomicNumber := 51 }
+  | .Te => { symbol := "Te", atomicNumber := 52 }
+  | .I => { symbol := "I", atomicNumber := 53 }
+  | .Xe => { symbol := "Xe", atomicNumber := 54 }
+  | .Cs => { symbol := "Cs", atomicNumber := 55 }
+  | .Ba => { symbol := "Ba", atomicNumber := 56 }
+  | .La => { symbol := "La", atomicNumber := 57 }
+  | .Ce => { symbol := "Ce", atomicNumber := 58 }
+  | .Pr => { symbol := "Pr", atomicNumber := 59 }
+  | .Nd => { symbol := "Nd", atomicNumber := 60 }
+  | .Pm => { symbol := "Pm", atomicNumber := 61 }
+  | .Sm => { symbol := "Sm", atomicNumber := 62 }
+  | .Eu => { symbol := "Eu", atomicNumber := 63 }
+  | .Gd => { symbol := "Gd", atomicNumber := 64 }
+  | .Tb => { symbol := "Tb", atomicNumber := 65 }
+  | .Dy => { symbol := "Dy", atomicNumber := 66 }
+  | .Ho => { symbol := "Ho", atomicNumber := 67 }
+  | .Er => { symbol := "Er", atomicNumber := 68 }
+  | .Tm => { symbol := "Tm", atomicNumber := 69 }
+  | .Yb => { symbol := "Yb", atomicNumber := 70 }
+  | .Lu => { symbol := "Lu", atomicNumber := 71 }
+  | .Hf => { symbol := "Hf", atomicNumber := 72 }
+  | .Ta => { symbol := "Ta", atomicNumber := 73 }
+  | .W => { symbol := "W", atomicNumber := 74 }
+  | .Re => { symbol := "Re", atomicNumber := 75 }
+  | .Os => { symbol := "Os", atomicNumber := 76 }
+  | .Ir => { symbol := "Ir", atomicNumber := 77 }
+  | .Pt => { symbol := "Pt", atomicNumber := 78 }
+  | .Au => { symbol := "Au", atomicNumber := 79 }
+  | .Hg => { symbol := "Hg", atomicNumber := 80 }
+  | .Tl => { symbol := "Tl", atomicNumber := 81 }
+  | .Pb => { symbol := "Pb", atomicNumber := 82 }
+  | .Bi => { symbol := "Bi", atomicNumber := 83 }
+  | .Po => { symbol := "Po", atomicNumber := 84 }
+  | .At => { symbol := "At", atomicNumber := 85 }
+  | .Rn => { symbol := "Rn", atomicNumber := 86 }
+  | .Fr => { symbol := "Fr", atomicNumber := 87 }
+  | .Ra => { symbol := "Ra", atomicNumber := 88 }
+  | .Ac => { symbol := "Ac", atomicNumber := 89 }
+  | .Th => { symbol := "Th", atomicNumber := 90 }
+  | .Pa => { symbol := "Pa", atomicNumber := 91 }
+  | .U => { symbol := "U", atomicNumber := 92 }
+  | .Np => { symbol := "Np", atomicNumber := 93 }
+  | .Pu => { symbol := "Pu", atomicNumber := 94 }
+  | .Am => { symbol := "Am", atomicNumber := 95 }
+  | .Cm => { symbol := "Cm", atomicNumber := 96 }
+  | .Bk => { symbol := "Bk", atomicNumber := 97 }
+  | .Cf => { symbol := "Cf", atomicNumber := 98 }
+  | .Es => { symbol := "Es", atomicNumber := 99 }
+  | .Fm => { symbol := "Fm", atomicNumber := 100 }
+  | .Md => { symbol := "Md", atomicNumber := 101 }
+  | .No => { symbol := "No", atomicNumber := 102 }
+  | .Lr => { symbol := "Lr", atomicNumber := 103 }
+  | .Rf => { symbol := "Rf", atomicNumber := 104 }
+  | .Db => { symbol := "Db", atomicNumber := 105 }
+  | .Sg => { symbol := "Sg", atomicNumber := 106 }
+  | .Bh => { symbol := "Bh", atomicNumber := 107 }
+  | .Hs => { symbol := "Hs", atomicNumber := 108 }
+  | .Mt => { symbol := "Mt", atomicNumber := 109 }
+  | .Ds => { symbol := "Ds", atomicNumber := 110 }
+  | .Rg => { symbol := "Rg", atomicNumber := 111 }
+  | .Cn => { symbol := "Cn", atomicNumber := 112 }
+  | .Nh => { symbol := "Nh", atomicNumber := 113 }
+  | .Fl => { symbol := "Fl", atomicNumber := 114 }
+  | .Mc => { symbol := "Mc", atomicNumber := 115 }
+  | .Lv => { symbol := "Lv", atomicNumber := 116 }
+  | .Ts => { symbol := "Ts", atomicNumber := 117 }
+  | .Og => { symbol := "Og", atomicNumber := 118 }
+
+attribute [simp] toElement
+
+def symbol (e : ElementSymbol) : String := (e.toElement).symbol
+
+def atomicNumber (e : ElementSymbol) : ℕ := (e.toElement).atomicNumber
+
+end ElementSymbol
+
 namespace Element
 
 /-- Construct an isotope label for this element. -/
@@ -56,15 +205,12 @@ theorem isotope_neutronCount (e : Element) (massNumber : ℕ) :
     Isotope.neutronCount (fun x : Element => x.atomicNumber) (e.isotope massNumber) =
       massNumber - e.atomicNumber := rfl
 
-/-- The elements used by the initial CO oxidation adapter and tests. -/
-def hydrogen : Element :=
-  { symbol := "H", atomicNumber := 1 }
+/-- Named element aliases used by the initial CO oxidation adapter and tests. -/
+def hydrogen : Element := ElementSymbol.H.toElement
 
-def carbon : Element :=
-  { symbol := "C", atomicNumber := 6 }
+def carbon : Element := ElementSymbol.C.toElement
 
-def oxygen : Element :=
-  { symbol := "O", atomicNumber := 8 }
+def oxygen : Element := ElementSymbol.O.toElement
 
 end Element
 

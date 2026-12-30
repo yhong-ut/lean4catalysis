@@ -63,6 +63,18 @@ example (x : ℝ) :
     Unit.convert meter meter x = x := by
   exact Unit.convert_same meter x
 
+example : ElementSymbol.atomicNumber .Pt = 78 := by
+  rfl
+
+example : ElementSymbol.symbol .Og = "Og" := by
+  rfl
+
+example : ElementSymbol.toElement .O = Element.oxygen := by
+  rfl
+
+example : (Fintype.elems : Finset ElementSymbol).card = 118 := by
+  decide
+
 example (protonNumber : E → ℕ) (x : Isotope E)
     (hvalid : Isotope.Valid protonNumber x) :
     Isotope.neutronCount protonNumber x + protonNumber x.element = x.massNumber := by

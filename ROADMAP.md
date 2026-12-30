@@ -118,8 +118,10 @@ same-dimension conversions. Finite typed site graphs are in
 species are in `Lean4chemistry/Foundations/ChemistryTypes.lean`. Generic
 isotope records and finite molecular graphs are in
 `Lean4chemistry/Foundations/MolecularStructures.lean`. Paper-specific element
-labels for hydrogen, carbon, and oxygen are included there. A complete
-element catalogue and richer molecular invariants remain to be implemented.
+labels for hydrogen, carbon, and oxygen are included there. The same module
+now exposes a finite catalogue of all 118 IUPAC element symbols with atomic
+numbers, while richer molecular invariants and valence semantics remain to be
+implemented.
 The same module exposes atom and element composition projections for molecular
 graphs.
 
