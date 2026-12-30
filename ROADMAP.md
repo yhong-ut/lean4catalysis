@@ -337,8 +337,8 @@ Three small proof-of-concepts, implemented sequentially:
   `Lean4chemistry/MolecularHamiltonian.lean` (coalescence-free domain,
   nonnegativity, Born–Oppenheimer split, hydrogen reduction to
   Physlib); classical kinetic data done (`kineticN`/`kineticE`,
-  nonnegativity, rest-is-zero, total-energy BO shape); next is
-  operator domains and Phase 2 thermodynamics.
+  nonnegativity, rest-is-zero, total-energy BO shape); operator domains
+  are recorded in `Lean4chemistry/OperatorDomains.lean`.
 - **Project C: hydrogen spillover.** Single-migration and whole-path
   conservation done in `Lean4chemistry/Catalysis/Spillover.lean`
   (`ValidPath` threads per-step legality); gas–surface exchange done
@@ -364,9 +364,11 @@ Three small proof-of-concepts, implemented sequentially:
   (neighbor loss, far sites untouched, locality); pathway energetics
   done in `Lean4chemistry/Catalysis/PathwayEnergy.lean` (site-energy
   landscape, single-hop cost is max(0, Δsite energy), feasible paths
-  fit budgets); next is operator domains and reaction-pathway
-  case studies. Operator domains are now recorded in
+  fit budgets). Operator domains are recorded in
   `Lean4chemistry/OperatorDomains.lean` (coalescence-free Coulomb domain,
   supplied kinetic regularity domain, and their Hamiltonian intersection).
   A three-site reaction-pathway case study is recorded in
   `Lean4chemistry/Catalysis/CaseStudies.lean`.
+  Thermodynamic potentials are extended in
+  `Lean4chemistry/PhysicalChemistry/ThermodynamicPotentials.lean` with
+  Gibbs entropy and pressure-volume monotonicity lemmas.

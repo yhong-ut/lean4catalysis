@@ -3,6 +3,7 @@ import Lean4chemistry.Foundations.Stoichiometry
 import Lean4chemistry.Foundations.ReactionNetworks
 import Lean4chemistry.Foundations.Mechanism
 import Lean4chemistry.PhysicalChemistry.Thermodynamics
+import Lean4chemistry.PhysicalChemistry.ThermodynamicPotentials
 import Lean4chemistry.PhysicalChemistry.Kinetics
 import Lean4chemistry.PhysicalChemistry.RateEquations
 import Lean4chemistry.PhysicalChemistry.StatisticalMechanics
