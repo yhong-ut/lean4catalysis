@@ -79,8 +79,10 @@ Acceptance criteria
 Current status
 
 The toolchain, locked dependencies, CI workflow, and library build are in
-place. The repository still needs a dedicated test directory and project
-documentation beyond the starter README.
+place. `Tests/Regression.lean` provides a dedicated regression target, and
+`Tests/AxiomAudit.lean` keeps the current kernel assumptions visible for
+selected paper-facing theorems. Project documentation beyond the starter
+README is still needed.
 
 ## Phase 1 — Reusable chemical and physical core
 
@@ -289,6 +291,10 @@ energy inputs but is not required for the first catalytic paper studies.
 
 ```text
 Lean4chemistry/
+├── Tests.lean
+├── Tests/
+│   ├── Regression.lean
+│   └── AxiomAudit.lean
 ├── Foundations/
 │   ├── Units.lean
 │   ├── ChemistryTypes.lean
@@ -349,9 +355,11 @@ The first paper formalization is complete when:
 
 1. Choose one concrete multiphase catalysis paper and extract its main
    mechanism and claims.
-2. Add units and typed physical quantities to the public API.
-3. Introduce a general finite typed site graph and validated occupancy state.
-4. Refactor adsorption, diffusion, spillover, and defects as graph-based
-   transitions.
-5. Replace the discrete extent-based rate prototype with state-dependent
-   rate laws and a microkinetic vector field.
+2. Add the remaining isotope, molecular-structure, and unit-registry types
+   to the public API.
+3. Refactor adsorption, diffusion, spillover, and defects to share the
+   validated graph-based occupancy transitions.
+4. Separate the remaining discrete extent-based rate examples from the
+   state-dependent rate laws and continuous-time vector fields.
+5. Expand the assumption ledger and review the axiom audit for each paper
+   adapter.

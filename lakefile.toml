@@ -1,7 +1,7 @@
 name = "lean4chemistry"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["Lean4chemistry"]
+defaultTargets = ["Lean4chemistry", "Lean4chemistryTests"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -22,4 +22,10 @@ rev = "b0285e50a1a074bc7e65040a1772118d915379a3"
 [[lean_lib]]
 name = "Lean4chemistry"
 # Keep the current non-module source layout explicit while Mathlib uses modules.
+allowNonModules = true
+
+[[lean_lib]]
+name = "Lean4chemistryTests"
+roots = ["Tests"]
+# Test modules import the same legacy source layout as the main library.
 allowNonModules = true

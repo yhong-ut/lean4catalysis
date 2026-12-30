@@ -1,0 +1,14 @@
+import Lean4chemistry
+
+set_option linter.style.header false
+
+/-!
+# Axiom audit
+
+The paper-facing sample theorems are checked here so their current kernel
+assumptions remain visible in build output.
+-/
+
+#print axioms Lean4Chemistry.Catalysis.COOxidation.atomInvariant_conserved
+#print axioms Lean4Chemistry.Catalysis.COOxidation.co_carbon_rate_invariant
+#print axioms Lean4Chemistry.PhysicalChemistry.DetailedBalance.detailedBalance_stationary

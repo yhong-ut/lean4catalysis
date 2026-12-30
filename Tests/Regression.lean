@@ -1,0 +1,48 @@
+import Lean4chemistry
+
+set_option linter.style.header false
+
+/-!
+# Regression checks
+
+These examples keep the public interfaces used by the roadmap's surface-model
+and paper-adapter layers typechecked together.
+-/
+
+namespace Lean4ChemistryTests
+
+open Lean4Chemistry.Catalysis.COOxidation
+open Lean4Chemistry.Catalysis.Defects
+open Lean4Chemistry.Catalysis.GraphDefects
+open Lean4Chemistry.Catalysis.GraphSpillover
+open Lean4Chemistry.Catalysis.SurfaceGraph
+open Lean4Chemistry.Catalysis.SurfaceOccupancy
+open Lean4Chemistry.Foundations.Graphs
+
+variable {V T : Type} [Fintype V] [DecidableEq V]
+
+example (h : Occupancy (Fin 2)) (hpos : 0 < h 0) :
+    total (move h 0 1) = total h := by
+  exact move_total h 0 1 (by decide) hpos
+
+example (G : SiteGraph V T) (w u v : V)
+    (huw : u ≠ w) (hvw : v ≠ w) :
+    (withVacancy G w).edge u v = G.edge u v := by
+  exact vacancy_far_edge_unchanged G w u v huw hvw
+
+example (N p : ℕ) (hp : 0 < p) (i j : Fin N) :
+    Adjacent (chainGraph N p hp) i j ↔ isNeighbor N i j := by
+  exact chainGraph_adjacent_iff hp i j
+
+example (G : SiteGraph V T) (capacity : V → ℕ)
+    (h : Occupancy V) (path : List (V × V))
+    (hb : Bounded capacity h)
+    (hvalid : ValidGraphPath G capacity h path) :
+    Bounded capacity (runGraphPath G capacity h path) := by
+  exact runGraphPath_bounded G capacity h path hb hvalid
+
+example (s : State) (h : canReact s) :
+    atomInvariant (react s) = atomInvariant s := by
+  exact atomInvariant_conserved s h
+
+end Lean4ChemistryTests
