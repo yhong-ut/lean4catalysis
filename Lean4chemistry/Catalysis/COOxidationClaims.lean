@@ -1,0 +1,61 @@
+import Lean4chemistry.Catalysis.COOxidation
+import Lean4chemistry.Evidence.PaperClaims
+
+set_option linter.style.header false
+
+/-!
+# Typed claims for the CO oxidation adapter
+
+This module keeps the small CO oxidation model and its paper-facing claim
+records together. Conservation statements carry proofs from the adapter,
+while a reported mechanism statement remains explicitly unproved.
+-/
+
+namespace Lean4Chemistry.Catalysis.COOxidation
+
+open Lean4Chemistry.Evidence.PaperClaims
+
+def carbonConservationClaim (s : State) (h : canReact s) : PaperClaim :=
+  { label := "surface reaction preserves carbon"
+    statement := carbonAtoms (react s) = carbonAtoms s
+    evidence := .proved (carbon_conserved s h)
+    source := "CO oxidation adapter"
+    notes := "Derived from the explicit legality condition for CO* + O* -> CO₂*." }
+
+def oxygenConservationClaim (s : State) (h : canReact s) : PaperClaim :=
+  { label := "surface reaction preserves oxygen"
+    statement := oxygenAtoms (react s) = oxygenAtoms s
+    evidence := .proved (oxygen_conserved s h)
+    source := "CO oxidation adapter"
+    notes := "Derived from the explicit legality condition for CO* + O* -> CO₂*." }
+
+def atomInvariantClaim (s : State) (h : canReact s) : PaperClaim :=
+  { label := "surface reaction preserves the atom invariant"
+    statement := atomInvariant (react s) = atomInvariant s
+    evidence := .proved (atomInvariant_conserved s h)
+    source := "CO oxidation adapter"
+    notes := "Combines the carbon and oxygen conservation theorems." }
+
+def reportedReactionDomainClaim (s : State) : PaperClaim :=
+  { label := "reported surface reaction domain"
+    statement := canReact s
+    evidence := .reported
+    source := "paper-reported CO oxidation mechanism"
+    notes := "The reported mechanism is retained as evidence and is not treated as a Lean proof." }
+
+def conservationClaims (s : State) (h : canReact s) : ClaimSet :=
+  [ carbonConservationClaim s h
+  , oxygenConservationClaim s h
+  , atomInvariantClaim s h ]
+
+theorem conservationClaims_all_proved (s : State) (h : canReact s) :
+    ∀ claim ∈ conservationClaims s h, claim.status = .proved := by
+  intro claim hclaim
+  simp only [conservationClaims, List.mem_cons] at hclaim
+  rcases hclaim with rfl | rfl | rfl | hclaim
+  · rfl
+  · rfl
+  · rfl
+  · simp at hclaim
+
+end Lean4Chemistry.Catalysis.COOxidation

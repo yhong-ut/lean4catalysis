@@ -135,6 +135,18 @@ example (p : Prop) (hp : p) :
     (ClaimEvidence.proved hp : ClaimEvidence p).proof? = some ⟨hp⟩ := by
   exact ClaimEvidence.proof?_proved p hp
 
+example (s : State) (h : canReact s) :
+    (carbonConservationClaim s h).status = .proved := by
+  rfl
+
+example (s : State) (h : canReact s) :
+    ∀ claim ∈ conservationClaims s h, claim.status = .proved := by
+  exact conservationClaims_all_proved s h
+
+example (s : State) :
+    (reportedReactionDomainClaim s).status = .reported := by
+  rfl
+
 example (protonNumber : E → ℕ) (x : Isotope E)
     (hvalid : Isotope.Valid protonNumber x) :
     Isotope.neutronCount protonNumber x + protonNumber x.element = x.massNumber := by
