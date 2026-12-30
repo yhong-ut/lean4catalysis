@@ -1,4 +1,14 @@
 import Lean4chemistry.Basic
 import Lean4chemistry.Foundations.Stoichiometry
+import Lean4chemistry.Foundations.ReactionNetworks
+import Lean4chemistry.Foundations.Mechanism
+import Lean4chemistry.PhysicalChemistry.Thermodynamics
+import Lean4chemistry.PhysicalChemistry.Kinetics
+import Lean4chemistry.PhysicalChemistry.RateEquations
+import Lean4chemistry.PhysicalChemistry.StatisticalMechanics
+import Lean4chemistry.Catalysis.Spillover
+import Lean4chemistry.Catalysis.Adsorption
+import Lean4chemistry.Catalysis.Barriers
+import Lean4chemistry.Catalysis.SurfaceSites
 import Lean4chemistry.MolecularHamiltonian
 import Lean4chemistry.LennardJones

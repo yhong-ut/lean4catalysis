@@ -327,10 +327,37 @@ Three small proof-of-concepts, implemented sequentially:
 
 - **Project A: chemical stoichiometry.** Species as element-count
   vectors, reactions as stoichiometric vectors, `S ν = 0`, atom and
-  charge conservation. No Physlib. Started in
-  `Lean4chemistry/Foundations/Stoichiometry.lean`.
-- **Project B: molecular Hamiltonian.** Potential part already in
-  `Lean4chemistry/MolecularHamiltonian.lean`; next is kinetic data,
-  operator domains, Born–Oppenheimer split.
-- **Project C: hydrogen spillover.** Site graph + occupancy function +
-  conservation under migration, then barriers and pathways.
+  charge conservation. No Physlib. Done in
+  `Lean4chemistry/Foundations/Stoichiometry.lean`; extended with
+  network execution (`ReactionNetworks.lean`: concatenation,
+  per-species net change, catalytic-cycle restoration) and mechanism
+  reachability (`Mechanism.lean`: reflexive/transitive reachability,
+  conservation, `decide`-checked futile cycle).
+- **Project B: molecular Hamiltonian.** Potential part done in
+  `Lean4chemistry/MolecularHamiltonian.lean` (coalescence-free domain,
+  nonnegativity, Born–Oppenheimer split, hydrogen reduction to
+  Physlib); classical kinetic data done (`kineticN`/`kineticE`,
+  nonnegativity, rest-is-zero, total-energy BO shape); next is
+  operator domains and Phase 2 thermodynamics.
+- **Project C: hydrogen spillover.** Single-migration and whole-path
+  conservation done in `Lean4chemistry/Catalysis/Spillover.lean`
+  (`ValidPath` threads per-step legality); gas–surface exchange done
+  in `Lean4chemistry/Catalysis/Adsorption.lean` (adsorb/desorb/hop
+  events with `ValidAds` path conservation); barriers and feasibility
+  done in `Lean4chemistry/Catalysis/Barriers.lean` (step/path barrier,
+  feasible-budget bound, downhill-zero); thermodynamics starter done
+  in `Lean4chemistry/PhysicalChemistry/Thermodynamics.lean`
+  (equilibrium-as-minimizer, spontaneity, Gibbs state-function over
+  networks); kinetics done in
+  `Lean4chemistry/PhysicalChemistry/Kinetics.lean` (Arrhenius rate,
+  barrier monotonicity, downhill-at-prefactor via the barrier layer);
+  rate equations done in
+  `Lean4chemistry/PhysicalChemistry/RateEquations.lean`
+  (`dC/dt = Σνr`, stationarity at zero rates, element conservation);
+  statistical mechanics done in
+  `Lean4chemistry/PhysicalChemistry/StatisticalMechanics.lean`
+  (partition positivity, Boltzmann weights sum to one, ensemble
+  averages, `Z = exp(−βF)`); surface-crystal sites done in
+  `Lean4chemistry/Catalysis/SurfaceSites.lean` (1D periodicity,
+  coordination bounds, endpoint/interior counts, surface predicate);
+  next is operator domains and defects.

@@ -240,6 +240,65 @@ theorem potentialEnergy_eq_hydrogenAtom_potential (hN : S.nN = 1) (hE : S.nE = 1
   unfold toHydrogenAtom
   simp only [hnorm]
   ring
+
+/-- Nuclear velocities: a velocity in ℝ³ per nucleus. -/
+abbrev NuclearVelocities := Fin S.nN → EuclideanSpace ℝ (Fin 3)
+
+/-- Electronic velocities: a velocity in ℝ³ per electron. -/
+abbrev ElectronicVelocities := Fin S.nE → EuclideanSpace ℝ (Fin 3)
+
+/-- Nuclear kinetic energy `T_n = Σ ½ M_A ‖v_A‖²`. -/
+noncomputable def kineticN (V : S.NuclearVelocities) : ℝ :=
+  ∑ A : Fin S.nN, (1 / 2 : ℝ) * (S.nuclei A).mass * ‖V A‖ ^ 2
+
+/-- Electronic kinetic energy `T_e = Σ ½ mₑ ‖v_i‖²`. -/
+noncomputable def kineticE (W : S.ElectronicVelocities) : ℝ :=
+  ∑ i : Fin S.nE, (1 / 2 : ℝ) * S.electronMass * ‖W i‖ ^ 2
+
+/-- Total classical energy `E = T_n + T_e + V`. -/
+noncomputable def totalEnergy (R : S.NuclearConfig) (V : S.NuclearVelocities)
+    (r : S.ElectronicConfig) (W : S.ElectronicVelocities) : ℝ :=
+  S.kineticN V + S.kineticE W + S.potentialEnergy R r
+
+/-- Nuclear kinetic energy is nonnegative (masses are positive). -/
+theorem kineticN_nonneg (V : S.NuclearVelocities) : 0 ≤ S.kineticN V := by
+  unfold kineticN
+  apply Finset.sum_nonneg
+  intro A _
+  have hm : (0 : ℝ) ≤ (S.nuclei A).mass := (S.nuclei A).mass_pos.le
+  exact mul_nonneg (mul_nonneg (by norm_num) hm) (pow_nonneg (norm_nonneg _) 2)
+
+/-- Electronic kinetic energy is nonnegative. -/
+theorem kineticE_nonneg (W : S.ElectronicVelocities) : 0 ≤ S.kineticE W := by
+  unfold kineticE
+  apply Finset.sum_nonneg
+  intro i _
+  have hm := S.electronMass_pos.le
+  exact mul_nonneg (mul_nonneg (by norm_num) hm) (pow_nonneg (norm_nonneg _) 2)
+
+/-- At rest there is no nuclear kinetic energy. -/
+theorem kineticN_zero : S.kineticN (fun _ => 0) = 0 := by
+  unfold kineticN
+  apply Finset.sum_eq_zero
+  intro A _
+  simp
+
+/-- At rest there is no electronic kinetic energy. -/
+theorem kineticE_zero : S.kineticE (fun _ => 0) = 0 := by
+  unfold kineticE
+  apply Finset.sum_eq_zero
+  intro i _
+  simp
+
+/-- Born–Oppenheimer shape: total = nuclear kinetic + clamped-nuclei part
+    (electronic kinetic plus the full Coulomb potential at fixed `R`). -/
+theorem totalEnergy_eq_nuclear_plus_clamped (R : S.NuclearConfig)
+    (V : S.NuclearVelocities) (r : S.ElectronicConfig)
+    (W : S.ElectronicVelocities) :
+    S.totalEnergy R V r W
+      = S.kineticN V + (S.kineticE W + S.potentialEnergy R r) := by
+  unfold totalEnergy
+  rw [add_assoc]
 end MolecularSystem
 
 end ChemPlayground.MolecularHamiltonian
