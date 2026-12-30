@@ -1,4 +1,5 @@
 import Lean4chemistry.Catalysis.Spillover
+import Lean4chemistry.Catalysis.ElementarySteps
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic
@@ -113,5 +114,84 @@ theorem runAds_conserves (s : GasState V) (path : List (AdsStep V))
       change s.1 + ∑ x, migrate s.2 u v x = s.1 + ∑ x, s.2 x
       rw [total_migrate s.2 u v hne hpos]
     exact ih.trans hhop
+
+/-!
+## Bridge to generic elementary steps
+
+The legacy gas-plus-surface path API remains available, while each event can
+also be represented by the generic `ElementaryStep` mechanism interface.
+-/
+
+def adsorptionElementaryStep (event : AdsStep V) :
+    Lean4Chemistry.Catalysis.ElementarySteps.ElementaryStep (GasState V) total where
+  legal := fun s => match event with
+    | .ads _ => 0 < s.1
+    | .des u => 0 < s.2 u
+    | .hop u v => u ≠ v ∧ 0 < s.2 u
+  next := fun s => match event with
+    | .ads u => adsorb s u
+    | .des u => desorb s u
+    | .hop u v => (s.1, migrate s.2 u v)
+  preserve := by
+    intro s h
+    cases event with
+    | ads u => exact adsorb_total s u h
+    | des u => exact desorb_total s u h
+    | hop u v =>
+      exact congrArg (fun n => s.1 + n) (total_migrate s.2 u v h.1 h.2)
+
+def adsorptionPathSteps (path : List (AdsStep V)) :
+    List (Lean4Chemistry.Catalysis.ElementarySteps.ElementaryStep (GasState V) total) :=
+  path.map adsorptionElementaryStep
+
+theorem runAds_eq_elementaryRun (s : GasState V) (path : List (AdsStep V)) :
+    runAds s path =
+      Lean4Chemistry.Catalysis.ElementarySteps.run (adsorptionPathSteps path) s := by
+  induction path generalizing s with
+  | nil => rfl
+  | cons event rest ih =>
+    cases event with
+    | ads u =>
+      simp only [runAds, adsorptionPathSteps, List.map_cons,
+        Lean4Chemistry.Catalysis.ElementarySteps.run]
+      exact ih (adsorb s u)
+    | des u =>
+      simp only [runAds, adsorptionPathSteps, List.map_cons,
+        Lean4Chemistry.Catalysis.ElementarySteps.run]
+      exact ih (desorb s u)
+    | hop u v =>
+      simp only [runAds, adsorptionPathSteps, List.map_cons,
+        Lean4Chemistry.Catalysis.ElementarySteps.run]
+      exact ih (s.1, migrate s.2 u v)
+
+theorem validAds_to_validPath (s : GasState V) (path : List (AdsStep V))
+    (hvalid : ValidAds s path) :
+    Lean4Chemistry.Catalysis.ElementarySteps.ValidPath s
+      (adsorptionPathSteps path) := by
+  induction path generalizing s with
+  | nil => exact Lean4Chemistry.Catalysis.ElementarySteps.ValidPath.nil _
+  | cons event rest ih =>
+    cases event with
+    | ads u =>
+      cases hvalid with
+      | ads s u rest hg tail =>
+        apply Lean4Chemistry.Catalysis.ElementarySteps.ValidPath.cons s
+          (adsorptionElementaryStep (.ads u)) (adsorptionPathSteps rest)
+        · exact hg
+        · exact ih (adsorb s u) tail
+    | des u =>
+      cases hvalid with
+      | des s u rest hp tail =>
+        apply Lean4Chemistry.Catalysis.ElementarySteps.ValidPath.cons s
+          (adsorptionElementaryStep (.des u)) (adsorptionPathSteps rest)
+        · exact hp
+        · exact ih (desorb s u) tail
+    | hop u v =>
+      cases hvalid with
+      | hop s u v rest hne hp tail =>
+        apply Lean4Chemistry.Catalysis.ElementarySteps.ValidPath.cons s
+          (adsorptionElementaryStep (.hop u v)) (adsorptionPathSteps rest)
+        · exact ⟨hne, hp⟩
+        · exact ih (s.1, migrate s.2 u v) tail
 
 end Lean4Chemistry.Catalysis.Adsorption

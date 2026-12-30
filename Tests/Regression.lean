@@ -12,6 +12,7 @@ and paper-adapter layers typechecked together.
 namespace Lean4ChemistryTests
 
 open Lean4Chemistry.Catalysis.COOxidation
+open Lean4Chemistry.Catalysis.Adsorption
 open Lean4Chemistry.Catalysis.Defects
 open Lean4Chemistry.Catalysis.ElementarySteps
 open Lean4Chemistry.Catalysis.GraphDefects
@@ -196,6 +197,17 @@ example {T : Type} (G : SiteGraph V T) (capacity : V → ℕ)
     (hvalid : ValidSpeciesGraphPath G capacity h path) :
     ValidPath h (speciesPathSteps G capacity path) := by
   exact validSpeciesGraphPath_to_validPath G capacity h path hvalid
+
+example {V : ℕ} (s : GasState V) (path : List (AdsStep V)) :
+    runAds s path =
+      Lean4Chemistry.Catalysis.ElementarySteps.run
+        (adsorptionPathSteps path) s := by
+  exact runAds_eq_elementaryRun s path
+
+example {V : ℕ} (s : GasState V) (path : List (AdsStep V))
+    (hvalid : ValidAds s path) :
+    ValidPath s (adsorptionPathSteps path) := by
+  exact validAds_to_validPath s path hvalid
 
 example {E nS : ℕ} (steps : List (Step E nS)) (rate : Step E nS → ℝ)
     (c : Concentration nS) (s : Fin nS) :

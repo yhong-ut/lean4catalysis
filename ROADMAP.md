@@ -180,6 +180,9 @@ path engine and typed adsorption/desorption steps are in
 one-site surface exchange steps, graph diffusion steps, and arbitrary
 structured invariants. The diffusion step reuses the phase-state legality
 predicate and its capacity-preserving conservation theorem.
+The legacy gas-plus-surface events in `Lean4chemistry/Catalysis/Adsorption.lean`
+now also adapt to the generic elementary-step runner, with equivalent path
+execution and validity theorems.
 Evidence records with dimensional intervals, provenance, and evidence kinds
 are in
 `Lean4chemistry/Evidence/Measurements.lean`.
@@ -413,9 +416,9 @@ The first paper formalization is complete when:
    mechanism and claims.
 2. Extend the element catalogue and add paper-specific molecular invariants
    to the public API.
-3. Complete the refactor so adsorption, diffusion, spillover, and defects
-   share the validated graph-based occupancy transitions, including the
-   remaining legacy adsorption and spillover path APIs.
+3. Review the transition bridges so adsorption, diffusion, spillover, and
+   defects share the validated graph-based occupancy transitions without
+   breaking their legacy path APIs.
 4. Separate the remaining discrete extent-based rate examples from the
    state-dependent rate laws and continuous-time vector fields.
 5. Expand the assumption ledger and review the axiom audit for each paper
