@@ -78,4 +78,12 @@ example (M : MolecularGraph V A) (u : V) :
     ¬ bonded M u u := by
   exact not_bonded_self M u
 
+example [DecidableEq A] (M : MolecularGraph V A) (a : A) :
+    0 ≤ atomCount M a := by
+  exact atomCount_nonneg M a
+
+example [DecidableEq E] (M : IsotopicMolecule V E) (e : E) :
+    0 ≤ elementCount M e := by
+  exact elementCount_nonneg M e
+
 end Lean4ChemistryTests

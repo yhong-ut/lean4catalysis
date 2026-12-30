@@ -1,3 +1,4 @@
+import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Basic
 
 /-!
@@ -83,6 +84,24 @@ structure MolecularGraph (V A : Type) [Fintype V] [DecidableEq V] where
 
 def bonded [Fintype V] [DecidableEq V] (M : MolecularGraph V A) (u v : V) : Prop :=
   M.bond u v ≠ none
+
+/-- Count vertices carrying a given atom label. -/
+def atomCount [Fintype V] [DecidableEq V] [DecidableEq A]
+    (M : MolecularGraph V A) (a : A) : ℕ :=
+  (Finset.univ.filter (fun v => M.atom v = a)).card
+
+/-- Count vertices carrying a given element in an isotopic molecule. -/
+def elementCount [Fintype V] [DecidableEq V] [DecidableEq E]
+    (M : MolecularGraph V (Isotope E)) (e : E) : ℕ :=
+  (Finset.univ.filter (fun v => (M.atom v).element = e)).card
+
+theorem atomCount_nonneg [Fintype V] [DecidableEq V] [DecidableEq A]
+    (M : MolecularGraph V A) (a : A) :
+    0 ≤ atomCount M a := Nat.zero_le _
+
+theorem elementCount_nonneg [Fintype V] [DecidableEq V] [DecidableEq E]
+    (M : MolecularGraph V (Isotope E)) (e : E) :
+    0 ≤ elementCount M e := Nat.zero_le _
 
 theorem bonded_iff_symmetric [Fintype V] [DecidableEq V]
     (M : MolecularGraph V A) (u v : V) :

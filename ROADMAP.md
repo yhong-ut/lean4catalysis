@@ -117,6 +117,8 @@ isotope records and finite molecular graphs are in
 `Lean4chemistry/Foundations/MolecularStructures.lean`. Paper-specific element
 labels for hydrogen, carbon, and oxygen are included there. A complete
 element catalogue and richer molecular invariants remain to be implemented.
+The same module exposes atom and element composition projections for molecular
+graphs.
 
 ## Phase 2 — Multiphase surface model
 
