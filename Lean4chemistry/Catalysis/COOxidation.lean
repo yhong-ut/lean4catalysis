@@ -1,4 +1,5 @@
 import Lean4chemistry.PhysicalChemistry.Kinetics
+import Lean4chemistry.Catalysis.ElementarySteps
 import Mathlib.Tactic
 
 /-!
@@ -12,6 +13,7 @@ invariants that a microkinetic paper may rely on.
 namespace Lean4Chemistry.Catalysis.COOxidation
 
 open Lean4Chemistry.PhysicalChemistry.Kinetics
+open Lean4Chemistry.Catalysis.ElementarySteps
 
 structure State where
   co : ℕ
@@ -67,6 +69,11 @@ theorem atomInvariant_conserved (s : State) (h : canReact s) :
     atomInvariant (react s) = atomInvariant s := by
   unfold atomInvariant
   rw [carbon_conserved s h, oxygen_conserved s h]
+
+def reactionStep : InvariantStep State AtomInvariant atomInvariant where
+  legal := canReact
+  next := react
+  preserve := atomInvariant_conserved
 
 theorem occupiedSites_decreases (s : State) (h : canReact s) :
     occupiedSites (react s) + 1 = occupiedSites s := by

@@ -150,7 +150,7 @@ capacity-aware adsorption, desorption, and total-material conservation are
 in `Lean4chemistry/Catalysis/PhaseState.lean`. A generic elementary-step
 path engine and typed adsorption/desorption steps are in
 `Lean4chemistry/Catalysis/ElementarySteps.lean`, which now also includes
-one-site surface exchange steps.
+one-site surface exchange steps and arbitrary structured invariants.
 Evidence records with dimensional intervals, provenance, and evidence kinds
 are in
 `Lean4chemistry/Evidence/Measurements.lean`.

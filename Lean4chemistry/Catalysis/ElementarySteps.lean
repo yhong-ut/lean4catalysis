@@ -49,6 +49,37 @@ theorem run_append {State : Type} {Inv : State → ℕ}
     simp only [List.cons_append, run]
     exact ih (step.next s)
 
+/- A general invariant-valued step for mechanisms with several conserved
+   quantities at once. -/
+structure InvariantStep (State Inv : Type) (measure : State → Inv) where
+  legal : State → Prop
+  next : State → State
+  preserve : ∀ s, legal s → measure (next s) = measure s
+
+def runInvariant {State Inv : Type} {measure : State → Inv} :
+    List (InvariantStep State Inv measure) → State → State
+  | [], s => s
+  | step :: rest, s => runInvariant rest (step.next s)
+
+inductive ValidInvariantPath {State Inv : Type} {measure : State → Inv} :
+    State → List (InvariantStep State Inv measure) → Prop
+  | nil (s : State) : ValidInvariantPath s []
+  | cons (s : State) (step : InvariantStep State Inv measure)
+      (rest : List (InvariantStep State Inv measure))
+      (hlegal : step.legal s)
+      (tail : ValidInvariantPath (step.next s) rest) :
+      ValidInvariantPath s (step :: rest)
+
+theorem runInvariant_preserves {State Inv : Type} {measure : State → Inv}
+    (s : State) (steps : List (InvariantStep State Inv measure))
+    (hvalid : ValidInvariantPath s steps) :
+    measure (runInvariant steps s) = measure s := by
+  induction hvalid with
+  | nil => rfl
+  | @cons s step rest hlegal tail ih =>
+    simp only [runInvariant]
+    exact ih.trans (step.preserve s hlegal)
+
 /-- The typed adsorption transition as an elementary step. -/
 def adsorptionStep {V A : Type} [Fintype V] [DecidableEq V]
     [Fintype A] [DecidableEq A] (u : V) (a : A) :
