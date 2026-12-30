@@ -229,6 +229,8 @@ separated into state-dependent rate laws and continuous-time vector fields.
 state-dependent rate-law structure, stoichiometric vector field, and linear
 conservation theorem. Reversible rate laws, detailed-balance stationarity, and positive mass-action
 monomials are in `Lean4chemistry/PhysicalChemistry/DetailedBalance.lean`.
+Dimension-aware Arrhenius wrappers are in
+`Lean4chemistry/PhysicalChemistry/DimensionalKinetics.lean`.
 
 ## Phase 5 — Paper adapters and formal case studies
 
@@ -294,6 +296,7 @@ Lean4chemistry/
 │   ├── RateEquations.lean
 │   ├── Microkinetics.lean
 │   ├── DetailedBalance.lean
+│   ├── DimensionalKinetics.lean
 │   ├── StatisticalMechanics.lean
 │   └── ThermodynamicPotentials.lean
 ├── Catalysis/

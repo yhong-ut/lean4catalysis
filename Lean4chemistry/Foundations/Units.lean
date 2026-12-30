@@ -73,6 +73,8 @@ def chargeDim : Dimension :=
 def energyDim : Dimension := massDim + lengthDim + lengthDim - timeDim - timeDim
 def pressureDim : Dimension := energyDim - lengthDim - lengthDim
 def rateDim (d : Dimension) : Dimension := d - timeDim
+def frequencyDim : Dimension := -timeDim
+def gasConstantDim : Dimension := energyDim - temperatureDim - amountDim
 
 /-- A real-valued quantity carrying a dimension in its type. -/
 structure Quantity (d : Dimension) where
@@ -110,6 +112,8 @@ abbrev Temperature := Quantity temperatureDim
 abbrev Charge := Quantity chargeDim
 abbrev Energy := Quantity energyDim
 abbrev Pressure := Quantity pressureDim
+abbrev Frequency := Quantity frequencyDim
+abbrev GasConstant := Quantity gasConstantDim
 
 theorem energy_dimension :
     massDim + lengthDim + lengthDim - timeDim - timeDim = energyDim := rfl
