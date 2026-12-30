@@ -1,0 +1,73 @@
+import Lean4chemistry.Catalysis.PhaseState
+import Mathlib.Tactic
+
+/-!
+# Elementary transition paths
+
+A mechanism is a list of typed state transitions. Each transition carries its
+legality predicate and a proof that it preserves a declared invariant. This
+keeps execution separate from the chemistry-specific construction of steps.
+-/
+
+namespace Lean4Chemistry.Catalysis.ElementarySteps
+
+structure ElementaryStep (State : Type) (Inv : State → ℕ) where
+  legal : State → Prop
+  next : State → State
+  preserve : ∀ s, legal s → Inv (next s) = Inv s
+
+def run {State : Type} {Inv : State → ℕ} :
+    List (ElementaryStep State Inv) → State → State
+  | [], s => s
+  | step :: rest, s => run rest (step.next s)
+
+inductive ValidPath {State : Type} {Inv : State → ℕ} :
+    State → List (ElementaryStep State Inv) → Prop
+  | nil (s : State) : ValidPath s []
+  | cons (s : State) (step : ElementaryStep State Inv)
+      (rest : List (ElementaryStep State Inv))
+      (hlegal : step.legal s)
+      (tail : ValidPath (step.next s) rest) :
+      ValidPath s (step :: rest)
+
+theorem run_preserves {State : Type} {Inv : State → ℕ}
+    (s : State) (steps : List (ElementaryStep State Inv))
+    (hvalid : ValidPath s steps) :
+    Inv (run steps s) = Inv s := by
+  induction hvalid with
+  | nil => rfl
+  | @cons s step rest hlegal tail ih =>
+    simp only [run]
+    exact ih.trans (step.preserve s hlegal)
+
+theorem run_append {State : Type} {Inv : State → ℕ}
+    (left right : List (ElementaryStep State Inv)) (s : State) :
+    run (left ++ right) s = run right (run left s) := by
+  induction left generalizing s with
+  | nil => rfl
+  | cons step rest ih =>
+    simp only [List.cons_append, run]
+    exact ih (step.next s)
+
+/-- The typed adsorption transition as an elementary step. -/
+def adsorptionStep {V A : Type} [Fintype V] [DecidableEq V]
+    [Fintype A] [DecidableEq A] (u : V) (a : A) :
+    ElementaryStep
+      (Lean4Chemistry.Catalysis.PhaseState.SurfaceState (V := V) (A := A))
+      (Lean4Chemistry.Catalysis.PhaseState.totalMaterial (V := V) (A := A)) where
+  legal := fun s => Lean4Chemistry.Catalysis.PhaseState.canAdsorb s u a
+  next := fun s => Lean4Chemistry.Catalysis.PhaseState.adsorb s u a
+  preserve := fun s h => Lean4Chemistry.Catalysis.PhaseState.adsorb_conserves s u a h
+
+/-- The typed desorption transition as an elementary step. -/
+def desorptionStep {V A : Type} [Fintype V] [DecidableEq V]
+    [Fintype A] [DecidableEq A] (u : V) (a : A) :
+    ElementaryStep
+      (Lean4Chemistry.Catalysis.PhaseState.SurfaceState (V := V) (A := A))
+      (Lean4Chemistry.Catalysis.PhaseState.totalMaterial (V := V) (A := A)) where
+  legal := fun s => Lean4Chemistry.Catalysis.PhaseState.canDesorb s u a
+  next := fun s => Lean4Chemistry.Catalysis.PhaseState.desorb s u a
+  preserve := fun s h => Lean4Chemistry.Catalysis.PhaseState.desorb_conserves s u a h
+
+end Lean4Chemistry.Catalysis.ElementarySteps
+

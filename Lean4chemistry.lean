@@ -9,6 +9,7 @@ import Lean4chemistry.PhysicalChemistry.Thermodynamics
 import Lean4chemistry.PhysicalChemistry.ThermodynamicPotentials
 import Lean4chemistry.PhysicalChemistry.Kinetics
 import Lean4chemistry.PhysicalChemistry.RateEquations
+import Lean4chemistry.PhysicalChemistry.Microkinetics
 import Lean4chemistry.PhysicalChemistry.StatisticalMechanics
 import Lean4chemistry.Catalysis.Spillover
 import Lean4chemistry.Catalysis.Adsorption
@@ -21,6 +22,7 @@ import Lean4chemistry.Catalysis.Occupancy
 import Lean4chemistry.Catalysis.SurfaceGraph
 import Lean4chemistry.Catalysis.MultiOccupancy
 import Lean4chemistry.Catalysis.PhaseState
+import Lean4chemistry.Catalysis.ElementarySteps
 import Lean4chemistry.MolecularHamiltonian
 import Lean4chemistry.OperatorDomains
 import Lean4chemistry.LennardJones
