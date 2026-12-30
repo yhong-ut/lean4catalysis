@@ -126,8 +126,9 @@ isotope records and finite molecular graphs are in
 `Lean4chemistry/Foundations/MolecularStructures.lean`. Paper-specific element
 labels for hydrogen, carbon, and oxygen are included there. The same module
 now exposes a finite catalogue of all 118 IUPAC element symbols with atomic
-numbers, while richer molecular invariants and valence semantics remain to be
-implemented.
+numbers, bond-order values, graph valence, and a generic `ValenceBound`
+predicate. Element-specific valence rules and additional molecular invariants
+remain to be implemented.
 The same module exposes atom and element composition projections for molecular
 graphs.
 

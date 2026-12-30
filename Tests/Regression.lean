@@ -145,6 +145,20 @@ example (M : MolecularGraph V A) (u : V) :
     ¬ bonded M u u := by
   exact not_bonded_self M u
 
+example (M : MolecularGraph V A) (u v : V) (hbond : bonded M u v) :
+    0 < valence M u := by
+  exact valence_pos_of_bond M u v hbond
+
+example (M : MolecularGraph V A) (u : V)
+    (h : ∀ v, M.bond u v = none) :
+    valence M u = 0 := by
+  exact valence_zero_of_no_bonds M u h
+
+example (M : MolecularGraph V A) (maxValence : A → ℕ)
+    (hbound : ValenceBound M maxValence) (u : V) :
+    valence M u ≤ maxValence (M.atom u) := by
+  exact hbound u
+
 example (M : MolecularGraph V A) (a : A) :
     0 ≤ atomCount M a := by
   exact atomCount_nonneg M a

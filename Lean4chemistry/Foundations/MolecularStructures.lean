@@ -1,6 +1,8 @@
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.DeriveFintype
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Isotopes and finite molecular graphs
@@ -221,6 +223,15 @@ inductive BondOrder
   | triple
   deriving DecidableEq, Repr
 
+def BondOrder.value : BondOrder → ℕ
+  | .single => 1
+  | .double => 2
+  | .triple => 3
+
+def bondMultiplicity : Option BondOrder → ℕ
+  | none => 0
+  | some order => order.value
+
 /-- A finite labelled molecular graph with undirected, loopless bonds. -/
 structure MolecularGraph (V A : Type) [Fintype V] [DecidableEq V] where
   atom : V → A
@@ -230,6 +241,39 @@ structure MolecularGraph (V A : Type) [Fintype V] [DecidableEq V] where
 
 def bonded [Fintype V] [DecidableEq V] (M : MolecularGraph V A) (u v : V) : Prop :=
   M.bond u v ≠ none
+
+def valence [Fintype V] [DecidableEq V] (M : MolecularGraph V A) (u : V) : ℕ :=
+  ∑ v, bondMultiplicity (M.bond u v)
+
+def ValenceBound [Fintype V] [DecidableEq V] (M : MolecularGraph V A)
+    (maxValence : A → ℕ) : Prop :=
+  ∀ u, valence M u ≤ maxValence (M.atom u)
+
+theorem valence_nonneg [Fintype V] [DecidableEq V]
+    (M : MolecularGraph V A) (u : V) :
+    0 ≤ valence M u := Nat.zero_le _
+
+theorem valence_zero_of_no_bonds [Fintype V] [DecidableEq V]
+    (M : MolecularGraph V A) (u : V)
+    (h : ∀ v, M.bond u v = none) :
+    valence M u = 0 := by
+  simp [valence, h, bondMultiplicity]
+
+theorem valence_pos_of_bond [Fintype V] [DecidableEq V]
+    (M : MolecularGraph V A) (u v : V) (h : bonded M u v) :
+    0 < valence M u := by
+  unfold valence
+  have hpositive : 0 < bondMultiplicity (M.bond u v) := by
+    cases horder : M.bond u v with
+    | none => exact (h horder).elim
+    | some order => cases order <;> simp [bondMultiplicity, BondOrder.value]
+  have hle : bondMultiplicity (M.bond u v) ≤
+      ∑ x : V, bondMultiplicity (M.bond u x) := by
+    exact Finset.single_le_sum
+      (f := fun x : V => bondMultiplicity (M.bond u x))
+      (s := (Finset.univ : Finset V))
+      (fun x _ => Nat.zero_le _) (Finset.mem_univ v)
+  exact lt_of_lt_of_le hpositive hle
 
 /-- Count vertices carrying a given atom label. -/
 def atomCount [Fintype V] [DecidableEq V] [DecidableEq A]
