@@ -1,4 +1,5 @@
 import Lean4chemistry.PhysicalChemistry.Kinetics
+import Lean4chemistry.PhysicalChemistry.DetailedBalance
 import Lean4chemistry.Catalysis.ElementarySteps
 import Mathlib.Tactic
 
@@ -13,6 +14,8 @@ invariants that a microkinetic paper may rely on.
 namespace Lean4Chemistry.Catalysis.COOxidation
 
 open Lean4Chemistry.PhysicalChemistry.Kinetics
+open Lean4Chemistry.PhysicalChemistry.DetailedBalance
+open Lean4Chemistry.PhysicalChemistry.Microkinetics
 open Lean4Chemistry.Catalysis.ElementarySteps
 
 structure State where
@@ -116,6 +119,30 @@ def reverseReactionStep : InvariantStep State AtomInvariant atomInvariant where
   legal := canReverse
   next := reverse
   preserve := reverse_atomInvariant_conserved
+
+noncomputable def coForwardRate (A Ea Rgas T : ℝ) (c : Concentration 3) : ℝ :=
+  arrheniusRate A Ea Rgas T * c ⟨0, by omega⟩ * c ⟨1, by omega⟩
+
+noncomputable def coReverseRate (A Ea Rgas T : ℝ) (c : Concentration 3) : ℝ :=
+  arrheniusRate A Ea Rgas T * c ⟨2, by omega⟩
+
+def coStoich : Fin 1 → Fin 3 → ℤ := fun _ i =>
+  if i.val = 0 then -1 else if i.val = 1 then -1 else 1
+
+noncomputable def coReversibleLaw (Af Ef Ar Er Rgas T : ℝ) : ReversibleLaw 3 1 where
+  stoich := coStoich
+  forward := fun c _ => coForwardRate Af Ef Rgas T c
+  reverse := fun c _ => coReverseRate Ar Er Rgas T c
+
+theorem co_detailed_balance_stationary
+    (Af Ef Ar Er Rgas T : ℝ) (c : Concentration 3)
+    (hdb : coForwardRate Af Ef Rgas T c = coReverseRate Ar Er Rgas T c) :
+    IsStationary (coReversibleLaw Af Ef Ar Er Rgas T) c := by
+  apply detailedBalance_stationary
+  intro j
+  have hj : j = ⟨0, by omega⟩ := Fin.eq_zero j
+  subst j
+  exact hdb
 
 theorem occupiedSites_decreases (s : State) (h : canReact s) :
     occupiedSites (react s) + 1 = occupiedSites s := by

@@ -162,6 +162,8 @@ A first bounded CO oxidation paper adapter is in
 conservation for `CO* + O* -> CO₂*`, a joint carbon/oxygen invariant, and
 barrier-dependent Arrhenius rate properties. The adapter now also includes
 the reverse surface step and its conservation proofs.
+The same adapter now supplies a reversible three-species rate law and a
+detailed-balance stationarity theorem.
 
 ## Phase 3 — Elementary mechanisms and reaction pathways
 
