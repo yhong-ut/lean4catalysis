@@ -78,6 +78,7 @@ theorem legal_moveSpecies_destination_bounded
   have hcap : siteLoad h v < capacity v := hlegal.2.2.2
   omega
 
+omit [Fintype V] in
 theorem siteLoad_move_source_le (h : SiteOccupancy V A) (u v : V) (a : A)
     (hne : u ≠ v) :
     siteLoad (moveSpecies h u v a) u ≤ siteLoad h u := by
@@ -86,7 +87,7 @@ theorem siteLoad_move_source_le (h : SiteOccupancy V A) (u v : V) (a : A)
   intro b hb
   by_cases hba : b = a
   · subst b
-    simp [moveSpecies, move, hne]
+    simp [moveSpecies, move]
   · simp [moveSpecies, move, hne, hba]
 
 theorem legal_moveSpecies_bounded

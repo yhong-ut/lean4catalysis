@@ -154,7 +154,8 @@ state before being used for a paper case study. A two-index site/species
 occupancy and its conservation bridge are in
 `Lean4chemistry/Catalysis/MultiOccupancy.lean`. Graph-based spillover paths
 with legality, total conservation, and capacity preservation are in
-`Lean4chemistry/Catalysis/GraphSpillover.lean`. Vacancy removal on typed
+`Lean4chemistry/Catalysis/GraphSpillover.lean`, including a multispecies path
+engine. Vacancy removal on typed
 site graphs, including incident-edge locality, is in
 `Lean4chemistry/Catalysis/GraphDefects.lean`. Typed gas-surface states,
 capacity-aware adsorption, desorption, and total-material conservation are

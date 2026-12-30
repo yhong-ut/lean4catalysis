@@ -108,4 +108,11 @@ example {T : Type} (G : SiteGraph V T)
     SiteBounded s.capacity (diffuse s u v a).surface := by
   exact diffuse_preserves_capacity G s u v a hbounded hlegal
 
+example {T : Type} (G : SiteGraph V T) (capacity : V → ℕ)
+    (h : SiteOccupancy V A) (path : List (SpeciesStep V A))
+    (hb : SiteBounded capacity h)
+    (hvalid : ValidSpeciesGraphPath G capacity h path) :
+    SiteBounded capacity (runSpeciesGraphPath G capacity h path) := by
+  exact runSpeciesGraphPath_bounded G capacity h path hb hvalid
+
 end Lean4ChemistryTests

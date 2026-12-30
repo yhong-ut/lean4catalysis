@@ -1,4 +1,5 @@
 import Lean4chemistry.Catalysis.Occupancy
+import Lean4chemistry.Catalysis.MultiOccupancy
 import Lean4chemistry.Foundations.Graphs
 import Mathlib.Tactic
 
@@ -13,9 +14,11 @@ every migration in a path.
 namespace Lean4Chemistry.Catalysis.GraphSpillover
 
 open Lean4Chemistry.Catalysis.SurfaceOccupancy
+open Lean4Chemistry.Catalysis.MultiOccupancy
 open Lean4Chemistry.Foundations.Graphs
 
-variable {V T : Type} [Fintype V] [DecidableEq V]
+variable {V T A : Type} [Fintype V] [DecidableEq V]
+  [Fintype A] [DecidableEq A]
 
 def runGraphPath (G : SiteGraph V T) (capacity : V → ℕ)
     (h : Occupancy V) : List (V × V) → Occupancy V
@@ -51,6 +54,52 @@ theorem runGraphPath_bounded (G : SiteGraph V T) (capacity : V → ℕ)
     simp only [runGraphPath]
     apply ih
     exact legal_move_preserves_bounded G capacity h u v hb hlegal
+
+structure SpeciesStep (V A : Type) where
+  donor : V
+  receiver : V
+  species : A
+
+def runSpeciesGraphPath (G : SiteGraph V T) (capacity : V → ℕ)
+    (h : SiteOccupancy V A) : List (SpeciesStep V A) → SiteOccupancy V A
+  | [] => h
+  | step :: rest =>
+      runSpeciesGraphPath G capacity
+        (moveSpecies h step.donor step.receiver step.species) rest
+
+inductive ValidSpeciesGraphPath (G : SiteGraph V T) (capacity : V → ℕ) :
+    SiteOccupancy V A → List (SpeciesStep V A) → Prop
+  | nil (h : SiteOccupancy V A) : ValidSpeciesGraphPath G capacity h []
+  | cons (h : SiteOccupancy V A) (step : SpeciesStep V A)
+      (rest : List (SpeciesStep V A))
+      (hlegal : LegalSpeciesMove G capacity h step.donor step.receiver step.species)
+      (tail : ValidSpeciesGraphPath G capacity
+        (moveSpecies h step.donor step.receiver step.species) rest) :
+      ValidSpeciesGraphPath G capacity h (step :: rest)
+
+theorem runSpeciesGraphPath_conserves (G : SiteGraph V T) (capacity : V → ℕ)
+    (h : SiteOccupancy V A) (path : List (SpeciesStep V A))
+    (hvalid : ValidSpeciesGraphPath G capacity h path) :
+    totalSpecies (runSpeciesGraphPath G capacity h path) = totalSpecies h := by
+  induction hvalid with
+  | nil => rfl
+  | @cons h step rest hlegal tail ih =>
+    simp only [runSpeciesGraphPath]
+    exact ih.trans (legal_moveSpecies_total G capacity h
+      step.donor step.receiver step.species hlegal)
+
+theorem runSpeciesGraphPath_bounded (G : SiteGraph V T) (capacity : V → ℕ)
+    (h : SiteOccupancy V A) (path : List (SpeciesStep V A))
+    (hb : SiteBounded capacity h)
+    (hvalid : ValidSpeciesGraphPath G capacity h path) :
+    SiteBounded capacity (runSpeciesGraphPath G capacity h path) := by
+  induction hvalid with
+  | nil => exact hb
+  | @cons h step rest hlegal tail ih =>
+    simp only [runSpeciesGraphPath]
+    apply ih
+    exact legal_moveSpecies_bounded G capacity h
+      step.donor step.receiver step.species hb hlegal
 
 end Lean4Chemistry.Catalysis.GraphSpillover
 
