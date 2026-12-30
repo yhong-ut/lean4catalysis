@@ -108,8 +108,10 @@ Current status
 Stoichiometric vectors, reaction balance, reaction-network execution, and
 several conservation theorems exist. A first dimensional quantity API is in
 `Lean4chemistry/Foundations/Units.lean`, and finite typed site graphs are in
-`Lean4chemistry/Foundations/Graphs.lean`. Isotope types, molecular
-structures, conversions, and a wider unit registry remain to be implemented.
+`Lean4chemistry/Foundations/Graphs.lean`. Typed phases and phase-qualified
+species are in `Lean4chemistry/Foundations/ChemistryTypes.lean`. Isotope
+types, molecular structures, conversions, and a wider unit registry remain
+to be implemented.
 
 ## Phase 2 — Multiphase surface model
 
@@ -141,7 +143,9 @@ validated occupancy transition with capacity and total-conservation
 theorems. `Lean4chemistry/Catalysis/SurfaceGraph.lean` embeds the existing
 one-dimensional chain into the general graph interface. The remaining
 prototypes should be refactored to use the general typed graph and occupancy
-state before being used for a paper case study.
+state before being used for a paper case study. A two-index site/species
+occupancy and its conservation bridge are in
+`Lean4chemistry/Catalysis/MultiOccupancy.lean`.
 
 ## Phase 3 — Elementary mechanisms and reaction pathways
 
@@ -256,6 +260,7 @@ energy inputs but is not required for the first catalytic paper studies.
 Lean4chemistry/
 ├── Foundations/
 │   ├── Units.lean
+│   ├── ChemistryTypes.lean
 │   ├── Species.lean
 │   ├── Graphs.lean
 │   ├── Stoichiometry.lean
@@ -270,6 +275,8 @@ Lean4chemistry/
 │   ├── Phases.lean
 │   ├── SiteGraphs.lean
 │   ├── Occupancy.lean
+│   ├── MultiOccupancy.lean
+│   ├── SurfaceGraph.lean
 │   ├── ElementarySteps.lean
 │   ├── Mechanisms.lean
 │   ├── Pathways.lean
