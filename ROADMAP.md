@@ -1,374 +1,306 @@
-# Roadmap: Building LeanChem — a formal chemistry library in Lean 4
+# Roadmap for Lean formalization of multiphase catalysis papers
 
-> Approach this as a small mathematical research project rather than a
-> software project that tries to reproduce a chemistry textbook.
+## Objective
 
-Long-term objective:
+The primary goal is to formalize claims made in heterogeneous and
+multiphase catalysis papers. Each case study should make the paper's
+assumptions, model, input data, derived results, and evidence explicit.
+Lean should verify the mathematical consequences of the stated model and
+make unsupported steps visible.
 
-**Build a machine-checkable mathematical foundation for chemistry,
-from molecular quantum mechanics to catalysis and reaction mechanisms.**
+The library is a reusable foundation for those case studies. It is not
+intended to reproduce an entire chemistry textbook before a paper can be
+formalized.
 
-Use Physlib and Mathlib as foundations, but develop LeanChem as an
-independent library with its own definitions, abstractions and theorems.
+## Scope and non-goals
 
-One architectural principle from day one:
+The initial scope covers gas-solid, liquid-solid, and gas-liquid-solid
+reaction systems with finite or finitely represented site networks. The
+first case studies should focus on adsorption, surface reaction, diffusion,
+spillover, and microkinetic mechanisms.
 
-> Separate mathematical definitions, physical assumptions,
-> experimental evidence and derived theorems.
+The first release does not need to prove the physical correctness of DFT,
+the Schrödinger equation, or an experimental instrument. DFT outputs and
+measurements enter as explicitly labelled inputs with units, provenance, and
+uncertainty. Quantum chemistry can later provide a stronger source for those
+inputs.
 
-For example, conservation of atoms can be proved mathematically from a
-reaction representation. Whether a particular catalyst actually follows
-a proposed mechanism requires experimental evidence.
+## Formalization discipline
 
-## 1. Overall architecture
+Every paper claim is classified as one of the following.
 
-**Application layer: Catalysis**
+- A mathematical definition
+- A physical assumption
+- A theorem derived from definitions and assumptions
+- A numerical, experimental, or computational input
+- An evidence record or a hypothesis
 
-Hydrogen spillover · Active sites · Surface reactions · Mechanisms
+Theorems must not silently use empirical claims. Numerical quantities must
+carry units and a source. Approximate values should be represented by an
+interval or an explicitly documented tolerance instead of an exact equality.
 
-**Reaction chemistry**
+## Architecture
 
-Stoichiometry · Kinetics · Reaction networks
-
-**Materials chemistry**
-
-Surfaces · Adsorption · Diffusion
-
-**Quantum chemistry**
-
-Molecular Hamiltonians · Wavefunctions · Electronic structure
-
-**Physical chemistry**
-
-Thermodynamics · Statistical mechanics · Kinetics
-
-**Mathematical foundations**
-
-Real analysis · Linear algebra · Functional analysis ·
-Probability · Graph theory
-
-**Infrastructure**
-
-Lean 4 · Mathlib · Physlib · Lake · Testing
-
-The architecture is modular: the reaction network library does not
-depend on quantum mechanics, for example. Both are usable independently.
-
-## 2. Development phases
-
-Each phase produces a usable library, not just unfinished definitions.
-
-### Phase 0 — Infrastructure and compatibility
-
-Goal: reproducible development environment.
-
-| Task    | Deliverable            |
-| ------- | ---------------------- |
-| Lean 4  | Pinned toolchain       |
-| Mathlib | Working dependency     |
-| Physlib | Compatible dependency  |
-| Lake    | Reproducible builds    |
-| Git     | Versioned source       |
-| CI      | Automatic build + test |
-
-Decisions:
-
-- Pin exact Lean and dependency revisions.
-- Keep Physlib behind a small interface.
-- Do not modify Mathlib or Physlib directly.
-- A fresh clone must build.
-
-**Acceptance criterion:** `lake build` succeeds from a clean checkout.
-
-Status: done — `lake build` passes on Lean 4.37.1.
-
-### Phase 1 — Mathematical chemistry foundations
-
-First major milestone. A mathematical language for chemistry before
-formalizing individual chemical theories.
-
-| Module       | Mathematical objects               |
-| ------------ | ---------------------------------- |
-| Units        | Dimensions and physical quantities |
-| Elements     | Atomic numbers, element identities |
-| Isotopes     | Proton and neutron counts          |
-| Species      | Molecular composition and charge   |
-| Molecules    | Atoms, bonds, molecular structure  |
-| Geometry     | Atomic coordinates and distances   |
-| Reactions    | Stoichiometric vectors             |
-| Conservation | Elemental and charge conservation  |
-
-Represent a species by elemental counts. For water with dimensions
-(H, O):
+The dependency direction is:
 
 ```text
-c_H2O = [2, 1]
+Evidence and paper adapters
+        ↓
+Mechanisms and microkinetics
+        ↓
+Multiphase surface models
+        ↓
+Thermodynamics and physical quantities
+        ↓
+Stoichiometry, finite graphs, multisets, and analysis
 ```
 
-A reaction is represented by `S ν = 0`, where `S` is the elemental
-composition matrix and `ν` is the stoichiometric vector.
+Quantum chemistry is an optional input backend. It may depend on the lower
+layers, but the catalytic mechanism library must not depend on a complete
+quantum chemistry implementation.
 
-First theorem: **every correctly balanced reaction conserves each
-element.** Prove it in Lean, do not axiomatize it.
+## Phase 0 — Infrastructure and conventions
 
-Other theorems:
+Deliverables
 
-1. Atom conservation.
-2. Charge conservation.
-3. Stoichiometric equivalence.
-4. Reaction composition under concatenation.
-5. Conservation under reaction-network execution.
+- Pinned Lean, Mathlib, and Physlib revisions
+- Reproducible `lake build`
+- CI that builds the library and test modules
+- A convention for units, assumptions, evidence, and theorem statements
+- A `#print axioms` audit for paper-facing theorems
+- Separate examples and regression tests
 
-This layer does not require Physlib.
+Acceptance criteria
 
-### Phase 2 — Physical chemistry
+- A fresh checkout builds without generated files
+- CI runs on every change
+- Every paper-facing result identifies its nonlogical assumptions
 
-Four independent modules.
+Current status
 
-**2A. Thermodynamics**
+The toolchain, locked dependencies, CI workflow, and library build are in
+place. The repository still needs a dedicated test directory and project
+documentation beyond the starter README.
+
+## Phase 1 — Reusable chemical and physical core
+
+Deliverables
+
+- Element, isotope, species, charge, and phase identifiers
+- Composition vectors and reaction multisets
+- Physical quantities with dimensions for energy, length, mass, time,
+  temperature, pressure, amount, and concentration
+- Finite graphs and typed edges
+- Nonnegative amounts and occupancy states
+- Elemental and charge conservation
+- State transitions with explicit legality conditions
+
+Acceptance criteria
+
+- Balanced reactions conserve elements and charge
+- Illegal negative amounts cannot be produced by a legal transition
+- Unit-inconsistent expressions are rejected or require an explicit
+  conversion
+- The API does not expose bare `ℝ` for paper-facing physical quantities
+
+Current status
+
+Stoichiometric vectors, reaction balance, reaction-network execution, and
+several conservation theorems exist. Units, isotope types, molecular
+structures, and a general physical-quantity API remain to be implemented.
+
+## Phase 2 — Multiphase surface model
+
+Deliverables
+
+- Gas, liquid, bulk-solid, surface, and interface phases
+- A typed site graph that supports arbitrary finite geometries
+- Site types, coordination, facets, defects, and periodic identifications
+- Occupancy by species with site-exclusion and multisite requirements
+- Surface coverage and site-balance predicates
+- Adsorption, desorption, diffusion, spillover, and vacancy transitions
+- Optional lateral interactions and local environment descriptors
+
+Acceptance criteria
+
+- Every legal transition preserves the declared site and atom invariants
+- Gas-surface and liquid-surface exchange are represented in one state
+  transition framework
+- The one-dimensional chain is an instance of the general graph model
+- A defect cannot create an invalid occupancy through natural-number
+  underflow
+
+Current status
+
+Hydrogen migration, gas-surface exchange, one-dimensional site
+coordination, vacancy locality, and simple energy paths exist as prototypes.
+They should be refactored behind a general typed graph and a validated
+occupancy state before being used for a paper case study.
+
+## Phase 3 — Elementary mechanisms and reaction pathways
+
+Deliverables
+
+- Elementary steps with reactant and product multisets
+- Phase and site requirements for each step
+- Reversible and irreversible steps
+- Transition states and activation barriers
+- Mechanism execution and reachability
+- Catalytic-cycle predicates
+- Mechanism equivalence and intermediate-necessity properties
+- Path energy profiles and barrier feasibility
+
+Acceptance criteria
+
+- Legal mechanisms preserve elements, charge, and site balance
+- A catalytic cycle restores the catalyst state while changing the desired
+  product state when appropriate
+- Every mechanism theorem states whether its result depends on a barrier,
+  thermodynamic, or kinetic assumption
+- Competing mechanisms can be represented over the same state space
+
+Current status
+
+Reaction-network reachability, conservation, catalytic-cycle restoration,
+barriers, pathway energies, and a small three-site case study exist. The
+current reaction-network layer is not yet connected to typed surface sites
+or phase-aware elementary steps.
+
+## Phase 4 — Thermodynamics and microkinetics
+
+Deliverables
+
+- Temperature, pressure, activity, fugacity, and standard-state data
+- Chemical potentials and reaction Gibbs energies
+- Adsorption equilibria and phase-equilibrium conditions
+- Detailed balance and thermodynamic consistency
+- State-dependent mass-action and Arrhenius rate laws
+- ODE vector fields for coverages and concentrations
+- Positivity, conservation invariants, steady states, and quasi-steady
+  approximations
+- Sensitivity and monotonicity results for barriers and parameters
+
+Acceptance criteria
+
+- A rate law has a declared state, parameter set, and domain
+- Concentrations and coverages remain nonnegative under legal dynamics
+- Conservation laws are invariants of the ODE vector field
+- Equilibrium and detailed-balance results use explicit thermodynamic
+  assumptions
+- Arrhenius expressions require positive temperature and gas constant in
+  their physical domain
+
+Current status
+
+Gibbs minimizer definitions, finite partition functions, simple Arrhenius
+barrier lemmas, and a rate-equation prototype exist. The current rate
+equation uses discrete step extents together with rates and should be
+separated into state-dependent rate laws and continuous-time vector fields.
+
+## Phase 5 — Paper adapters and formal case studies
+
+Each paper is formalized through the same sequence.
+
+1. Extract the mechanism, state variables, parameters, and paper claims.
+2. Encode the physical assumptions and the source of every parameter.
+3. Define the phases, surface sites, occupancy constraints, and elementary
+   steps.
+4. Define thermodynamic and kinetic laws with their domains.
+5. Prove conservation, equilibrium, pathway, or rate claims that follow
+   from the model.
+6. Represent measured or computed values as evidence records with units,
+   provenance, and uncertainty.
+7. Mark claims that remain hypotheses, numerical fits, or outside the
+   formal model.
+
+The first case study should be a bounded mechanism such as CO oxidation,
+water-gas shift, ammonia synthesis, or hydrogen spillover. A case study is
+complete only when the formal assumptions and the paper's main derived
+claims can be read side by side.
+
+## Phase 6 — Evidence and uncertainty
+
+Deliverables
+
+- Measurement records and uncertainty intervals
+- Computational evidence records for DFT and other simulations
+- Parameter provenance and versioned datasets
+- Tolerance-aware comparisons
+- Mechanism comparison and sensitivity reports
+- Explicit separation of observations, fitted parameters, and hypotheses
+
+Acceptance criteria
+
+- No measured or simulated number is treated as an unconditional theorem
+- A numerical conclusion records its tolerance or interval
+- A reader can identify which paper claims are proved, assumed, or merely
+  reported
+
+## Optional Phase 7 — Quantum chemistry backend
+
+Deliverables may include configuration spaces, wavefunctions, quadratic
+forms, Born–Oppenheimer separation, and selected electronic-structure
+approximations. The Hamiltonian layer should use explicit domains and
+assumptions about unbounded operators. This phase strengthens the source of
+energy inputs but is not required for the first catalytic paper studies.
+
+## Repository structure
 
 ```text
-dU = T dS − P dV + Σ μᵢ dnᵢ
-```
-
-Internal energy, entropy, temperature, pressure, chemical potential,
-Gibbs free energy, equilibrium conditions. Theorems: Gibbs minimization,
-chemical potential vs. equilibrium, spontaneity conditions.
-
-**2B. Chemical kinetics**
-
-```text
-dCᵢ/dt = Σⱼ νᵢⱼ rⱼ
-```
-
-Rates, rate laws, ODEs, reaction order, Arrhenius equation,
-steady-state approximations.
-
-**2C. Statistical mechanics**
-
-```text
-Z = Σᵢ e^(−β Eᵢ)
-```
-
-Partition functions, Boltzmann distributions, ensemble averages,
-free energy, micro-to-macro connections.
-
-**2D. Quantum mechanics**
-
-Hilbert spaces, observables, self-adjoint operators, eigenstates,
-time evolution, expectation values. Physlib is especially useful here.
-
-### Phase 3 — Molecular quantum chemistry
-
-Major research milestone. Current focus of `MolecularHamiltonian.lean`.
-
-```text
-QuantumChemistry/
-├── Configuration.lean
-├── Wavefunction.lean
-├── Hamiltonian.lean
-├── CoulombPotential.lean
-├── KineticEnergy.lean
-├── BornOppenheimer.lean
-├── HartreeFock.lean
-├── DensityFunctional.lean
-└── MolecularOrbitals.lean
-```
-
-Order: configuration → wavefunctions (with fermionic antisymmetry) →
-Hamiltonian (kinetic + Coulomb + domains) → Born–Oppenheimer →
-Hartree–Fock / DFT as approximation frameworks.
-
-Do not prove all of DFT at first. Formalize definitions and explicit
-assumptions. For the Hamiltonian, use quadratic forms and
-operator-domain theory rather than assuming unbounded operators are
-automatically well-defined and self-adjoint.
-
-### Phase 4 — Surface chemistry and heterogeneous catalysis
-
-Target application.
-
-```text
-Catalysis/
-├── Surface/
-│   ├── CrystalStructure.lean
-│   ├── SurfaceSites.lean
-│   ├── Defects.lean
-│   └── Adsorption.lean
-├── Migration/
-│   ├── Diffusion.lean
-│   ├── HydrogenMigration.lean
-│   └── Spillover.lean
-├── Reactions/
-│   ├── ElementarySteps.lean
-│   ├── ReactionPathways.lean
-│   └── EnergyBarriers.lean
-└── Mechanisms/
-    ├── Mechanism.lean
-    └── MechanismVerification.lean
-```
-
-| Concept           | Representation                                |
-| ----------------- | --------------------------------------------- |
-| Active site       | Node in a surface structure                   |
-| Adsorption        | State transition                              |
-| Desorption        | Reverse transition                            |
-| Diffusion         | Transition between sites                      |
-| Migration barrier | Energy / transition-state barrier             |
-| Surface coverage  | Occupancy function                            |
-| Spillover         | Transfer between site populations             |
-| Reaction pathway  | Sequence of elementary transitions            |
-
-Catalyst as a site network `G = (V, E)` with occupancy `h : V → ℕ`.
-Migration moves one H from `u` to `v`:
-
-```text
-h'(u) = h(u) − 1, h'(v) = h(v) + 1
-```
-
-Theorem: **hydrogen conservation under spillover,**
-`Σ h' = Σ h`. Machine-checkable; thermodynamic favorability builds on it.
-
-### Phase 5 — Formal reaction mechanisms
-
-Prove properties of mechanisms: reachability, necessity of
-intermediates, atom-conservation violations, mechanism equivalence,
-catalytic cycles returning to the original state, energy-profile
-feasibility. Direction: mechanistic identifiability — can two mechanisms
-give the same macroscopic kinetics?
-
-### Phase 6 — Experimental evidence and scientific verification
-
-Separate layer, not mixed into physical definitions.
-
-```text
-Evidence/
-├── Measurement.lean
-├── Uncertainty.lean
-├── Spectroscopy.lean
-├── KineticData.lean
-├── ComputationalEvidence.lean
-└── MechanismEvidence.lean
-```
-
-Distinguish: proven theorem vs. assumption-derived result vs. measured
-observation vs. simulation vs. hypothesis. This makes LeanChem useful
-for scientific auditing.
-
-## 3. Repository structure
-
-```text
-LeanChem/
-├── lakefile.toml
-├── lean-toolchain
-├── README.md
-├── LICENSE
-├── LeanChem.lean
-├── LeanChem/
-│   ├── Foundations/
-│   ├── PhysicalChemistry/
-│   │   ├── Thermodynamics/
-│   │   ├── Kinetics/
-│   │   └── StatisticalMechanics/
-│   ├── QuantumChemistry/
-│   │   ├── Configuration.lean
-│   │   ├── Wavefunction.lean
-│   │   └── Hamiltonian.lean
-│   ├── Materials/
-│   ├── Catalysis/
-│   ├── ReactionNetworks/
-│   └── Evidence/
-├── LeanChemTest/
+Lean4chemistry/
+├── Foundations/
+│   ├── Units.lean
+│   ├── Species.lean
+│   ├── Graphs.lean
 │   ├── Stoichiometry.lean
-│   ├── Hamiltonian.lean
-│   └── Spillover.lean
-└── docs/
-    ├── Architecture.md
-    ├── Conventions.md
-    └── ScientificAssumptions.md
+│   └── ReactionNetworks.lean
+├── PhysicalChemistry/
+│   ├── Thermodynamics.lean
+│   ├── Kinetics.lean
+│   ├── RateEquations.lean
+│   ├── StatisticalMechanics.lean
+│   └── ThermodynamicPotentials.lean
+├── Catalysis/
+│   ├── Phases.lean
+│   ├── SiteGraphs.lean
+│   ├── Occupancy.lean
+│   ├── ElementarySteps.lean
+│   ├── Mechanisms.lean
+│   ├── Pathways.lean
+│   └── CaseStudies/
+├── Evidence/
+│   ├── Measurements.lean
+│   ├── Uncertainty.lean
+│   └── ComputationalEvidence.lean
+└── QuantumChemistry/
+    ├── Configuration.lean
+    ├── Wavefunction.lean
+    └── Hamiltonian.lean
 ```
 
-Current package name is `Lean4chemistry`; the `LeanChem` tree above is
-the target layout. New modules go under `Lean4chemistry/` with the same
-subdivision.
+The current package name is `Lean4chemistry`. The package name and the
+directory conventions should be kept consistent instead of mixing the older
+`LeanChem` name with the current repository layout.
 
-## 4. Development schedule
+## Definition of done for the first paper
 
-Part-time milestones, not guarantees. Quantum Hamiltonian theory in
-particular may take longer than the other phases.
+The first paper formalization is complete when:
 
-1. Week 1: environment + foundations (units, elements, composition,
-   first conservation theorem). First working release.
-2. Weeks 2–3: reaction mathematics (stoichiometric matrices, networks,
-   elemental + charge conservation).
-3. Weeks 4–6: physical chemistry (thermo, kinetics, equilibrium,
-   energy landscapes).
-4. Weeks 7–10: quantum chemistry (configuration, wavefunctions,
-   Hamiltonian, operators, Born–Oppenheimer).
-5. Weeks 11–14: catalysis (sites, adsorption/desorption, migration,
-   spillover).
-6. Afterwards: mechanisms, evidence, competing-mechanism comparison.
+- The mechanism and all relevant phases are represented
+- Physical quantities have units and declared domains
+- Legal transitions preserve the required invariants
+- The main mathematical conclusions compile as theorems
+- Numerical and experimental inputs are separated from theorems
+- `#print axioms` and the assumption ledger are reviewed
+- The formal model documents which paper claims are outside its scope
 
-## 5. Design decisions
+## Immediate next steps
 
-1. **No unnecessary axioms.** Prove consequences; label physical /
-   empirical assumptions explicitly.
-2. **Dimensional correctness.** Do not use bare `ℝ` for everything;
-   keep energy, length, mass distinct.
-3. **Avoid circular definitions.** Define stoichiometry independently,
-   then prove conservation.
-4. **Separate computational from mathematical chemistry.** Numerical
-   DFT and exact statements both belong here but must not be confused.
-5. **Audit every theorem.** Use `#print axioms` to track assumptions.
-
-## 6. What to build first
-
-Three small proof-of-concepts, implemented sequentially:
-
-- **Project A: chemical stoichiometry.** Species as element-count
-  vectors, reactions as stoichiometric vectors, `S ν = 0`, atom and
-  charge conservation. No Physlib. Done in
-  `Lean4chemistry/Foundations/Stoichiometry.lean`; extended with
-  network execution (`ReactionNetworks.lean`: concatenation,
-  per-species net change, catalytic-cycle restoration) and mechanism
-  reachability (`Mechanism.lean`: reflexive/transitive reachability,
-  conservation, `decide`-checked futile cycle).
-- **Project B: molecular Hamiltonian.** Potential part done in
-  `Lean4chemistry/MolecularHamiltonian.lean` (coalescence-free domain,
-  nonnegativity, Born–Oppenheimer split, hydrogen reduction to
-  Physlib); classical kinetic data done (`kineticN`/`kineticE`,
-  nonnegativity, rest-is-zero, total-energy BO shape); operator domains
-  are recorded in `Lean4chemistry/OperatorDomains.lean`.
-- **Project C: hydrogen spillover.** Single-migration and whole-path
-  conservation done in `Lean4chemistry/Catalysis/Spillover.lean`
-  (`ValidPath` threads per-step legality); gas–surface exchange done
-  in `Lean4chemistry/Catalysis/Adsorption.lean` (adsorb/desorb/hop
-  events with `ValidAds` path conservation); barriers and feasibility
-  done in `Lean4chemistry/Catalysis/Barriers.lean` (step/path barrier,
-  feasible-budget bound, downhill-zero); thermodynamics starter done
-  in `Lean4chemistry/PhysicalChemistry/Thermodynamics.lean`
-  (equilibrium-as-minimizer, spontaneity, Gibbs state-function over
-  networks); kinetics done in
-  `Lean4chemistry/PhysicalChemistry/Kinetics.lean` (Arrhenius rate,
-  barrier monotonicity, downhill-at-prefactor via the barrier layer);
-  rate equations done in
-  `Lean4chemistry/PhysicalChemistry/RateEquations.lean`
-  (`dC/dt = Σνr`, stationarity at zero rates, element conservation);
-  statistical mechanics done in
-  `Lean4chemistry/PhysicalChemistry/StatisticalMechanics.lean`
-  (partition positivity, Boltzmann weights sum to one, ensemble
-  averages, `Z = exp(−βF)`); surface-crystal sites done in
-  `Lean4chemistry/Catalysis/SurfaceSites.lean` (1D periodicity,
-  coordination bounds, endpoint/interior counts, surface predicate);
-  vacancy defects done in `Lean4chemistry/Catalysis/Defects.lean`
-  (neighbor loss, far sites untouched, locality); pathway energetics
-  done in `Lean4chemistry/Catalysis/PathwayEnergy.lean` (site-energy
-  landscape, single-hop cost is max(0, Δsite energy), feasible paths
-  fit budgets). Operator domains are recorded in
-  `Lean4chemistry/OperatorDomains.lean` (coalescence-free Coulomb domain,
-  supplied kinetic regularity domain, and their Hamiltonian intersection).
-  A three-site reaction-pathway case study is recorded in
-  `Lean4chemistry/Catalysis/CaseStudies.lean`.
-  Thermodynamic potentials are extended in
-  `Lean4chemistry/PhysicalChemistry/ThermodynamicPotentials.lean` with
-  Gibbs entropy and pressure-volume monotonicity lemmas.
+1. Choose one concrete multiphase catalysis paper and extract its main
+   mechanism and claims.
+2. Add units and typed physical quantities to the public API.
+3. Introduce a general finite typed site graph and validated occupancy state.
+4. Refactor adsorption, diffusion, spillover, and defects as graph-based
+   transitions.
+5. Replace the discrete extent-based rate prototype with state-dependent
+   rate laws and a microkinetic vector field.
