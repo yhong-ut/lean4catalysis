@@ -109,11 +109,11 @@ Current status
 
 Stoichiometric vectors, reaction balance, reaction-network execution, and
 several conservation theorems exist. A first dimensional quantity API is in
-`Lean4chemistry/Foundations/Units.lean`, and finite typed site graphs are in
+`Lean4chemistry/Foundations/Units.lean`, including named SI units and
+same-dimension conversions. Finite typed site graphs are in
 `Lean4chemistry/Foundations/Graphs.lean`. Typed phases and phase-qualified
 species are in `Lean4chemistry/Foundations/ChemistryTypes.lean`. Isotope
-types, molecular structures, conversions, and a wider unit registry remain
-to be implemented.
+types and molecular structures remain to be implemented.
 
 ## Phase 2 — Multiphase surface model
 
@@ -355,8 +355,7 @@ The first paper formalization is complete when:
 
 1. Choose one concrete multiphase catalysis paper and extract its main
    mechanism and claims.
-2. Add the remaining isotope, molecular-structure, and unit-registry types
-   to the public API.
+2. Add isotope and molecular-structure types to the public API.
 3. Refactor adsorption, diffusion, spillover, and defects to share the
    validated graph-based occupancy transitions.
 4. Separate the remaining discrete extent-based rate examples from the

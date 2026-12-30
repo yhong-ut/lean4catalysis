@@ -80,6 +80,40 @@ def gasConstantDim : Dimension := energyDim - temperatureDim - amountDim
 structure Quantity (d : Dimension) where
   value : ℝ
 
+/- A named scale for a dimension, relative to the canonical SI value. -/
+structure Unit (d : Dimension) where
+  symbol : String
+  scale : ℝ
+  scale_pos : 0 < scale
+
+namespace Unit
+
+/-- Interpret a numerical reading in this unit as a typed quantity. -/
+def measure (u : Unit d) (x : ℝ) : Quantity d :=
+  ⟨x * u.scale⟩
+
+/-- Read a typed quantity in this unit. -/
+noncomputable def read (u : Unit d) (q : Quantity d) : ℝ :=
+  q.value / u.scale
+
+/-- Convert a reading from one unit to another unit of the same dimension. -/
+noncomputable def convert (source target : Unit d) (x : ℝ) : ℝ :=
+  target.read (source.measure x)
+
+theorem measure_value (u : Unit d) (x : ℝ) :
+    (u.measure x).value = x * u.scale := rfl
+
+theorem read_measure (u : Unit d) (x : ℝ) :
+    u.read (u.measure x) = x := by
+  unfold read measure
+  field_simp [ne_of_gt u.scale_pos]
+
+theorem convert_same (u : Unit d) (x : ℝ) :
+    convert u u x = x := by
+  exact read_measure u x
+
+end Unit
+
 namespace Quantity
 
 instance : Zero (Quantity d) := ⟨⟨0⟩⟩
@@ -114,6 +148,46 @@ abbrev Energy := Quantity energyDim
 abbrev Pressure := Quantity pressureDim
 abbrev Frequency := Quantity frequencyDim
 abbrev GasConstant := Quantity gasConstantDim
+
+/- Canonical SI units and one common submultiple for surface models. -/
+def kilogram : Unit massDim :=
+  { symbol := "kg", scale := 1, scale_pos := by norm_num }
+
+def meter : Unit lengthDim :=
+  { symbol := "m", scale := 1, scale_pos := by norm_num }
+
+noncomputable def nanometer : Unit lengthDim :=
+  { symbol := "nm", scale := (1 : ℝ) / 1_000_000_000, scale_pos := by norm_num }
+
+def second : Unit timeDim :=
+  { symbol := "s", scale := 1, scale_pos := by norm_num }
+
+def mole : Unit amountDim :=
+  { symbol := "mol", scale := 1, scale_pos := by norm_num }
+
+def kelvin : Unit temperatureDim :=
+  { symbol := "K", scale := 1, scale_pos := by norm_num }
+
+def coulomb : Unit chargeDim :=
+  { symbol := "C", scale := 1, scale_pos := by norm_num }
+
+def joule : Unit energyDim :=
+  { symbol := "J", scale := 1, scale_pos := by norm_num }
+
+def pascal : Unit pressureDim :=
+  { symbol := "Pa", scale := 1, scale_pos := by norm_num }
+
+def hertz : Unit frequencyDim :=
+  { symbol := "Hz", scale := 1, scale_pos := by norm_num }
+
+def gasConstantSI : Unit gasConstantDim :=
+  { symbol := "J/(mol K)", scale := 1, scale_pos := by norm_num }
+
+theorem nanometer_to_meter (x : ℝ) :
+    Unit.convert nanometer meter x = x / 1_000_000_000 := by
+  unfold Unit.convert Unit.read Unit.measure nanometer meter
+  norm_num
+  ring
 
 theorem energy_dimension :
     massDim + lengthDim + lengthDim - timeDim - timeDim = energyDim := rfl

@@ -18,6 +18,7 @@ open Lean4Chemistry.Catalysis.GraphSpillover
 open Lean4Chemistry.Catalysis.SurfaceGraph
 open Lean4Chemistry.Catalysis.SurfaceOccupancy
 open Lean4Chemistry.Foundations.Graphs
+open Lean4Chemistry.Foundations.Units
 
 variable {V T : Type} [Fintype V] [DecidableEq V]
 
@@ -44,5 +45,13 @@ example (G : SiteGraph V T) (capacity : V → ℕ)
 example (s : State) (h : canReact s) :
     atomInvariant (react s) = atomInvariant s := by
   exact atomInvariant_conserved s h
+
+example (x : ℝ) :
+    Unit.convert nanometer meter x = x / 1_000_000_000 := by
+  exact nanometer_to_meter x
+
+example (x : ℝ) :
+    Unit.convert meter meter x = x := by
+  exact Unit.convert_same meter x
 
 end Lean4ChemistryTests
