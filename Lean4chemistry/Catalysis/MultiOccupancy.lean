@@ -28,6 +28,9 @@ def totalSpecies (h : SiteOccupancy V A) : ℕ :=
 def siteLoad (h : SiteOccupancy V A) (v : V) : ℕ :=
   ∑ a, h (v, a)
 
+def SiteBounded (capacity : V → ℕ) (h : SiteOccupancy V A) : Prop :=
+  ∀ v, siteLoad h v ≤ capacity v
+
 def moveSpecies (h : SiteOccupancy V A) (u v : V) (a : A) : SiteOccupancy V A :=
   move h (u, a) (v, a)
 
@@ -74,6 +77,38 @@ theorem legal_moveSpecies_destination_bounded
   rw [siteLoad_move_destination h u v a hlegal.1]
   have hcap : siteLoad h v < capacity v := hlegal.2.2.2
   omega
+
+theorem siteLoad_move_source_le (h : SiteOccupancy V A) (u v : V) (a : A)
+    (hne : u ≠ v) :
+    siteLoad (moveSpecies h u v a) u ≤ siteLoad h u := by
+  unfold siteLoad
+  apply Finset.sum_le_sum
+  intro b hb
+  by_cases hba : b = a
+  · subst b
+    simp [moveSpecies, move, hne]
+  · simp [moveSpecies, move, hne, hba]
+
+theorem legal_moveSpecies_bounded
+    (G : SiteGraph V T) (capacity : V → ℕ) (h : SiteOccupancy V A)
+    (u v : V) (a : A) (hbounded : SiteBounded capacity h)
+    (hlegal : LegalSpeciesMove G capacity h u v a) :
+    SiteBounded capacity (moveSpecies h u v a) := by
+  intro x
+  by_cases hxv : x = v
+  · subst x
+    exact legal_moveSpecies_destination_bounded G capacity h u v a hlegal
+  · have hle : siteLoad (moveSpecies h u v a) x ≤ siteLoad h x := by
+      by_cases hxu : x = u
+      · subst x
+        exact siteLoad_move_source_le h u v a hlegal.1
+      · have hpart : ∀ b : A,
+            moveSpecies h u v a (x, b) = h (x, b) := by
+          intro b
+          simp [moveSpecies, move, hxu, hxv]
+        unfold siteLoad
+        rw [Finset.sum_congr rfl (fun b _ => hpart b)]
+    exact hle.trans (hbounded x)
 
 omit [Fintype V] [DecidableEq V] [DecidableEq A] in
 theorem siteLoad_nonneg (h : SiteOccupancy V A) (v : V) :

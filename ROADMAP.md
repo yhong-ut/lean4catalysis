@@ -159,7 +159,8 @@ site graphs, including incident-edge locality, is in
 `Lean4chemistry/Catalysis/GraphDefects.lean`. Typed gas-surface states,
 capacity-aware adsorption, desorption, and total-material conservation are
 in `Lean4chemistry/Catalysis/PhaseState.lean`, which also exposes graph
-diffusion through the same legal species-move predicate. A generic elementary-step
+diffusion through the same legal species-move predicate and preserves the
+global site-capacity bound. A generic elementary-step
 path engine and typed adsorption/desorption steps are in
 `Lean4chemistry/Catalysis/ElementarySteps.lean`, which now also includes
 one-site surface exchange steps and arbitrary structured invariants.

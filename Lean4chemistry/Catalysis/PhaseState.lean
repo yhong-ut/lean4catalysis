@@ -261,5 +261,13 @@ theorem diffuse_destination_capacity {T : Type} (G : SiteGraph V T)
   unfold diffuse canDiffuse at *
   exact legal_moveSpecies_destination_bounded G s.capacity s.surface u v a hlegal
 
+theorem diffuse_preserves_capacity {T : Type} (G : SiteGraph V T)
+    (s : SurfaceState (V := V) (A := A)) (u v : V) (a : A)
+    (hbounded : SiteBounded s.capacity s.surface)
+    (hlegal : canDiffuse G s u v a) :
+    SiteBounded s.capacity (diffuse s u v a).surface := by
+  unfold diffuse canDiffuse at *
+  exact legal_moveSpecies_bounded G s.capacity s.surface u v a hbounded hlegal
+
 end Lean4Chemistry.Catalysis.PhaseState
 

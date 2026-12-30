@@ -101,4 +101,11 @@ example {T : Type} (G : SiteGraph V T)
     siteLoad (diffuse s u v a).surface v ≤ s.capacity v := by
   exact diffuse_destination_capacity G s u v a hlegal
 
+example {T : Type} (G : SiteGraph V T)
+    (s : SurfaceState (V := V) (A := A)) (u v : V) (a : A)
+    (hbounded : SiteBounded s.capacity s.surface)
+    (hlegal : canDiffuse G s u v a) :
+    SiteBounded s.capacity (diffuse s u v a).surface := by
+  exact diffuse_preserves_capacity G s u v a hbounded hlegal
+
 end Lean4ChemistryTests
