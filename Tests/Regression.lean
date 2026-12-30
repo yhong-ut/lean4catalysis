@@ -24,6 +24,7 @@ open Lean4Chemistry.Foundations.MolecularStructures
 open Lean4Chemistry.Foundations.ReactionNetworks
 open Lean4Chemistry.Foundations.Stoichiometry
 open Lean4Chemistry.Foundations.Units
+open Lean4Chemistry.Evidence.Assumptions
 open Lean4Chemistry.PhysicalChemistry.Microkinetics
 open Lean4Chemistry.PhysicalChemistry.RateEquations
 
@@ -130,5 +131,16 @@ example {E nS : ℕ} (comp : SpeciesSet E nS)
     (hcomp : ∀ st ∈ steps, st.rxn.comp = comp) :
     IsConserved (stepRateLaw steps rate) (fun s => (comp s e : ℝ)) := by
   exact stepRateLaw_isConserved comp steps rate e hbal hcomp
+
+example (A Rgas T : ℝ)
+    (h : AssumptionLedger.Satisfies (rateAssumptions A Rgas T)) :
+    0 ≤ A ∧ 0 < Rgas ∧ 0 < T := by
+  exact rateAssumptions_extract A Rgas T h
+
+example (A Rgas T Ea₁ Ea₂ : ℝ) (s : State)
+    (h : AssumptionLedger.Satisfies (rateAssumptions A Rgas T))
+    (hEa : Ea₁ ≤ Ea₂) :
+    rate A Ea₂ Rgas T s ≤ rate A Ea₁ Rgas T s := by
+  exact rate_mono_barrier_of_assumptions A Rgas T Ea₁ Ea₂ s h hEa
 
 end Lean4ChemistryTests

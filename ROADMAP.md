@@ -82,7 +82,10 @@ The toolchain, locked dependencies, CI workflow, and library build are in
 place. `Tests/Regression.lean` provides a dedicated regression target, and
 `Tests/AxiomAudit.lean` keeps the current kernel assumptions visible for
 selected paper-facing theorems. Project documentation beyond the starter
-README is still needed.
+README is still needed. `Lean4chemistry/Evidence/Assumptions.lean` now
+provides typed assumption entries with proposition, role, source, and
+description fields, together with ledger satisfaction and decomposition
+theorems.
 
 ## Phase 1 — Reusable chemical and physical core
 
@@ -342,6 +345,7 @@ Lean4chemistry/
 │   ├── Pathways.lean
 │   └── CaseStudies/
 ├── Evidence/
+│   ├── Assumptions.lean
 │   ├── Measurements.lean
 │   ├── Uncertainty.lean
 │   └── ComputationalEvidence.lean

@@ -2,6 +2,7 @@ import Lean4chemistry.PhysicalChemistry.Kinetics
 import Lean4chemistry.PhysicalChemistry.DetailedBalance
 import Lean4chemistry.PhysicalChemistry.DimensionalKinetics
 import Lean4chemistry.Catalysis.ElementarySteps
+import Lean4chemistry.Evidence.Assumptions
 import Mathlib.Tactic
 
 /-!
@@ -19,6 +20,7 @@ open Lean4Chemistry.PhysicalChemistry.DetailedBalance
 open Lean4Chemistry.PhysicalChemistry.DimensionalKinetics
 open Lean4Chemistry.PhysicalChemistry.Microkinetics
 open Lean4Chemistry.Catalysis.ElementarySteps
+open Lean4Chemistry.Evidence.Assumptions
 open Lean4Chemistry.Foundations.Units
 
 structure State where
@@ -216,6 +218,37 @@ theorem rate_pos (A Ea Rgas T : ℝ) (s : State)
   exact mul_pos (mul_pos (arrhenius_pos A Ea Rgas T hA)
     (Nat.cast_pos.mpr hstate.1)) (Nat.cast_pos.mpr hstate.2)
 
+/-- Domain and prefactor assumptions used by the barrier monotonicity claim. -/
+def rateAssumptions (A Rgas T : ℝ) : AssumptionLedger :=
+  [ { label := "nonnegative Arrhenius prefactor"
+      statement := 0 ≤ A
+      kind := .kinetic
+      source := "CO oxidation rate law"
+      description := "The attempt-frequency prefactor is nonnegative." }
+    , { label := "positive gas constant"
+        statement := 0 < Rgas
+        kind := .domain
+        source := "Arrhenius rate domain"
+        description := "The gas constant is positive in the physical domain." }
+    , { label := "positive temperature"
+        statement := 0 < T
+        kind := .domain
+        source := "Arrhenius rate domain"
+        description := "The temperature is positive in the physical domain." } ]
+
+theorem rateAssumptions_extract (A Rgas T : ℝ)
+    (h : AssumptionLedger.Satisfies (rateAssumptions A Rgas T)) :
+    0 ≤ A ∧ 0 < Rgas ∧ 0 < T := by
+  have hA : 0 ≤ A := by
+    exact (AssumptionLedger.satisfies_cons_iff _ _).mp h |>.1
+  have hrest := (AssumptionLedger.satisfies_cons_iff _ _).mp h |>.2
+  have hR : 0 < Rgas := by
+    exact (AssumptionLedger.satisfies_cons_iff _ _).mp hrest |>.1
+  have hT : 0 < T := by
+    exact (AssumptionLedger.satisfies_cons_iff _ _).mp
+      ((AssumptionLedger.satisfies_cons_iff _ _).mp hrest |>.2) |>.1
+  exact ⟨hA, hR, hT⟩
+
 theorem rate_mono_barrier (A Rgas T Ea₁ Ea₂ : ℝ) (s : State)
     (hA : 0 ≤ A) (hR : 0 < Rgas) (hT : 0 < T) (hEa : Ea₁ ≤ Ea₂) :
     rate A Ea₂ Rgas T s ≤ rate A Ea₁ Rgas T s := by
@@ -230,6 +263,14 @@ theorem rate_mono_barrier (A Rgas T Ea₁ Ea₂ : ℝ) (s : State)
     _ ≤ arrheniusRate A Ea₁ Rgas T * ((s.co : ℝ) * (s.oxygen : ℝ)) :=
       mul_le_mul_of_nonneg_right har hfactor
     _ = arrheniusRate A Ea₁ Rgas T * (s.co : ℝ) * (s.oxygen : ℝ) := by ring
+
+theorem rate_mono_barrier_of_assumptions
+    (A Rgas T Ea₁ Ea₂ : ℝ) (s : State)
+    (h : AssumptionLedger.Satisfies (rateAssumptions A Rgas T))
+    (hEa : Ea₁ ≤ Ea₂) :
+    rate A Ea₂ Rgas T s ≤ rate A Ea₁ Rgas T s := by
+  have ⟨hA, hR, hT⟩ := rateAssumptions_extract A Rgas T h
+  exact rate_mono_barrier A Rgas T Ea₁ Ea₂ s hA hR hT hEa
 
 noncomputable def dimensionalRate (A : Frequency) (Ea : Energy)
     (Rgas : GasConstant) (T : Temperature) (s : State) : ℝ :=
