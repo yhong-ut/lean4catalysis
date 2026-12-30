@@ -112,8 +112,10 @@ several conservation theorems exist. A first dimensional quantity API is in
 `Lean4chemistry/Foundations/Units.lean`, including named SI units and
 same-dimension conversions. Finite typed site graphs are in
 `Lean4chemistry/Foundations/Graphs.lean`. Typed phases and phase-qualified
-species are in `Lean4chemistry/Foundations/ChemistryTypes.lean`. Isotope
-types and molecular structures remain to be implemented.
+species are in `Lean4chemistry/Foundations/ChemistryTypes.lean`. Generic
+isotope records and finite molecular graphs are in
+`Lean4chemistry/Foundations/MolecularStructures.lean`. Paper-specific element
+catalogues and molecular invariants remain to be implemented.
 
 ## Phase 2 — Multiphase surface model
 
@@ -298,6 +300,7 @@ Lean4chemistry/
 ├── Foundations/
 │   ├── Units.lean
 │   ├── ChemistryTypes.lean
+│   ├── MolecularStructures.lean
 │   ├── Species.lean
 │   ├── Graphs.lean
 │   ├── Stoichiometry.lean
@@ -355,7 +358,8 @@ The first paper formalization is complete when:
 
 1. Choose one concrete multiphase catalysis paper and extract its main
    mechanism and claims.
-2. Add isotope and molecular-structure types to the public API.
+2. Add paper-specific element catalogues and molecular invariants to the
+   public API.
 3. Refactor adsorption, diffusion, spillover, and defects to share the
    validated graph-based occupancy transitions.
 4. Separate the remaining discrete extent-based rate examples from the

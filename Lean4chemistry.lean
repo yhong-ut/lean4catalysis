@@ -2,6 +2,7 @@ import Lean4chemistry.Basic
 import Lean4chemistry.Foundations.Units
 import Lean4chemistry.Foundations.Graphs
 import Lean4chemistry.Foundations.ChemistryTypes
+import Lean4chemistry.Foundations.MolecularStructures
 import Lean4chemistry.Foundations.Stoichiometry
 import Lean4chemistry.Foundations.ReactionNetworks
 import Lean4chemistry.Foundations.Mechanism

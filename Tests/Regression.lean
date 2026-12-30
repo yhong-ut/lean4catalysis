@@ -18,6 +18,7 @@ open Lean4Chemistry.Catalysis.GraphSpillover
 open Lean4Chemistry.Catalysis.SurfaceGraph
 open Lean4Chemistry.Catalysis.SurfaceOccupancy
 open Lean4Chemistry.Foundations.Graphs
+open Lean4Chemistry.Foundations.MolecularStructures
 open Lean4Chemistry.Foundations.Units
 
 variable {V T : Type} [Fintype V] [DecidableEq V]
@@ -53,5 +54,18 @@ example (x : ℝ) :
 example (x : ℝ) :
     Unit.convert meter meter x = x := by
   exact Unit.convert_same meter x
+
+example (protonNumber : E → ℕ) (x : Isotope E)
+    (hvalid : Isotope.Valid protonNumber x) :
+    Isotope.neutronCount protonNumber x + protonNumber x.element = x.massNumber := by
+  exact Isotope.neutronCount_add_protons protonNumber x hvalid
+
+example (M : MolecularGraph V A) (u v : V) :
+    bonded M u v ↔ bonded M v u := by
+  exact bonded_iff_symmetric M u v
+
+example (M : MolecularGraph V A) (u : V) :
+    ¬ bonded M u u := by
+  exact not_bonded_self M u
 
 end Lean4ChemistryTests
