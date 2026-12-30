@@ -26,6 +26,11 @@ theorem arrhenius_nonneg (A Ea Rgas T : ℝ) (hA : 0 ≤ A) :
   unfold arrheniusRate
   exact mul_nonneg hA (Real.exp_nonneg _)
 
+theorem arrhenius_pos (A Ea Rgas T : ℝ) (hA : 0 < A) :
+    0 < arrheniusRate A Ea Rgas T := by
+  unfold arrheniusRate
+  exact mul_pos hA (Real.exp_pos _)
+
 /-- Higher barrier means slower rate (at positive `A, Rgas, T`). -/
 theorem arrhenius_mono_barrier {A Rgas T Ea1 Ea2 : ℝ}
     (hA : 0 ≤ A) (hR : 0 < Rgas) (hT : 0 < T) (h : Ea1 ≤ Ea2) :

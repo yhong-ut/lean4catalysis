@@ -1,3 +1,4 @@
+import Lean4chemistry.PhysicalChemistry.Kinetics
 import Mathlib.Tactic
 
 /-!
@@ -9,6 +10,8 @@ invariants that a microkinetic paper may rely on.
 -/
 
 namespace Lean4Chemistry.Catalysis.COOxidation
+
+open Lean4Chemistry.PhysicalChemistry.Kinetics
 
 structure State where
   co : ℕ
@@ -69,6 +72,38 @@ theorem react_co_nonnegative (s : State) (_h : canReact s) :
 theorem react_oxygen_nonnegative (s : State) (_h : canReact s) :
     (react s).oxygen ≤ s.oxygen := by
   simp [react]
+
+/- A simple mass-action factor times an Arrhenius prefactor. -/
+noncomputable def rate (A Ea Rgas T : ℝ) (s : State) : ℝ :=
+  arrheniusRate A Ea Rgas T * (s.co : ℝ) * (s.oxygen : ℝ)
+
+theorem rate_nonneg (A Ea Rgas T : ℝ) (s : State) (hA : 0 ≤ A) :
+    0 ≤ rate A Ea Rgas T s := by
+  unfold rate
+  exact mul_nonneg (mul_nonneg (arrhenius_nonneg A Ea Rgas T hA)
+    (Nat.cast_nonneg _)) (Nat.cast_nonneg _)
+
+theorem rate_pos (A Ea Rgas T : ℝ) (s : State)
+    (hA : 0 < A) (hstate : canReact s) :
+    0 < rate A Ea Rgas T s := by
+  unfold rate
+  exact mul_pos (mul_pos (arrhenius_pos A Ea Rgas T hA)
+    (Nat.cast_pos.mpr hstate.1)) (Nat.cast_pos.mpr hstate.2)
+
+theorem rate_mono_barrier (A Rgas T Ea₁ Ea₂ : ℝ) (s : State)
+    (hA : 0 ≤ A) (hR : 0 < Rgas) (hT : 0 < T) (hEa : Ea₁ ≤ Ea₂) :
+    rate A Ea₂ Rgas T s ≤ rate A Ea₁ Rgas T s := by
+  have har : arrheniusRate A Ea₂ Rgas T ≤ arrheniusRate A Ea₁ Rgas T :=
+    arrhenius_mono_barrier hA hR hT hEa
+  have hfactor : 0 ≤ (s.co : ℝ) * (s.oxygen : ℝ) :=
+    mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+  unfold rate
+  calc
+    arrheniusRate A Ea₂ Rgas T * (s.co : ℝ) * (s.oxygen : ℝ) =
+        arrheniusRate A Ea₂ Rgas T * ((s.co : ℝ) * (s.oxygen : ℝ)) := by ring
+    _ ≤ arrheniusRate A Ea₁ Rgas T * ((s.co : ℝ) * (s.oxygen : ℝ)) :=
+      mul_le_mul_of_nonneg_right har hfactor
+    _ = arrheniusRate A Ea₁ Rgas T * (s.co : ℝ) * (s.oxygen : ℝ) := by ring
 
 end Lean4Chemistry.Catalysis.COOxidation
 
