@@ -145,7 +145,9 @@ one-dimensional chain into the general graph interface. The remaining
 prototypes should be refactored to use the general typed graph and occupancy
 state before being used for a paper case study. A two-index site/species
 occupancy and its conservation bridge are in
-`Lean4chemistry/Catalysis/MultiOccupancy.lean`.
+`Lean4chemistry/Catalysis/MultiOccupancy.lean`. Typed gas-surface states,
+capacity-aware adsorption, desorption, and total-material conservation are
+in `Lean4chemistry/Catalysis/PhaseState.lean`.
 
 ## Phase 3 — Elementary mechanisms and reaction pathways
 
@@ -277,6 +279,7 @@ Lean4chemistry/
 │   ├── Occupancy.lean
 │   ├── MultiOccupancy.lean
 │   ├── SurfaceGraph.lean
+│   ├── PhaseState.lean
 │   ├── ElementarySteps.lean
 │   ├── Mechanisms.lean
 │   ├── Pathways.lean
