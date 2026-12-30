@@ -17,7 +17,10 @@ formalized.
 The initial scope covers gas-solid, liquid-solid, and gas-liquid-solid
 reaction systems with finite or finitely represented site networks. The
 first case studies should focus on adsorption, surface reaction, diffusion,
-spillover, and microkinetic mechanisms.
+spillover, microkinetic mechanisms, and the characterization evidence used to
+support them. Spectroscopy and other characterization methods are part of the
+paper-facing evidence layer even when their instrument physics is outside the
+formal model.
 
 The first release does not need to prove the physical correctness of DFT,
 the Schrödinger equation, or an experimental instrument. DFT outputs and
@@ -38,6 +41,9 @@ Every paper claim is classified as one of the following.
 Theorems must not silently use empirical claims. Numerical quantities must
 carry units and a source. Approximate values should be represented by an
 interval or an explicitly documented tolerance instead of an exact equality.
+Spectral peaks, phase assignments, and other characterization interpretations
+must remain linked to their source, processing assumptions, uncertainty, and
+confidence level.
 
 ## Architecture
 
@@ -271,8 +277,8 @@ Each paper is formalized through the same sequence.
 4. Define thermodynamic and kinetic laws with their domains.
 5. Prove conservation, equilibrium, pathway, or rate claims that follow
    from the model.
-6. Represent measured or computed values as evidence records with units,
-   provenance, and uncertainty.
+6. Represent measurements, characterization records, and spectra as evidence
+   records with units, provenance, processing metadata, and uncertainty.
 7. Mark claims that remain hypotheses, numerical fits, or outside the
    formal model.
 
@@ -286,6 +292,14 @@ claims can be read side by side.
 Deliverables
 
 - Measurement records and uncertainty intervals
+- Characterization records for microscopy, diffraction, surface analysis,
+  thermal-programmed methods, and other paper-reported observations
+- Spectral observations for methods such as IR, Raman, DRIFTS, XPS, XAS,
+  and related frequency-, energy-, or binding-energy-resolved data
+- Calibrated axes, intensities, baseline or peak-processing metadata, and
+  explicit peak-assignment confidence
+- Links from characterization observations to phases, sites, species, and
+  mechanism claims
 - Computational evidence records for DFT and other simulations
 - Parameter provenance and versioned datasets
 - Tolerance-aware comparisons
@@ -296,6 +310,10 @@ Acceptance criteria
 
 - No measured or simulated number is treated as an unconditional theorem
 - A numerical conclusion records its tolerance or interval
+- A spectrum carries a calibrated axis, intensity units, source, and
+  processing provenance
+- A peak assignment or phase identification is marked as evidence, assumption,
+  or hypothesis instead of being silently treated as a derived fact
 - A reader can identify which paper claims are proved, assumed, or merely
   reported
 
@@ -348,7 +366,9 @@ Lean4chemistry/
 │   └── CaseStudies/
 ├── Evidence/
 │   ├── Assumptions.lean
+│   ├── Characterization.lean
 │   ├── Measurements.lean
+│   ├── Spectroscopy.lean
 │   ├── Uncertainty.lean
 │   └── ComputationalEvidence.lean
 └── QuantumChemistry/
@@ -385,3 +405,6 @@ The first paper formalization is complete when:
    state-dependent rate laws and continuous-time vector fields.
 5. Expand the assumption ledger and review the axiom audit for each paper
    adapter.
+6. Define the first characterization and spectroscopy evidence records,
+   including calibrated spectral axes, peak intervals, provenance, and
+   assignment confidence.
