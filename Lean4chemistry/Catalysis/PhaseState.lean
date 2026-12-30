@@ -156,6 +156,40 @@ theorem adsorb_capacity_at (s : SurfaceState (V := V) (A := A))
   have hcap : siteLoad s.surface u < s.capacity u := hlegal.2
   omega
 
+def surfaceExchange (h : SiteOccupancy V A) (u : V) (source target : A) :
+    SiteOccupancy V A :=
+  surfaceAdd (surfaceRemove h u source) u target
+
+def canExchange (s : SurfaceState (V := V) (A := A))
+    (u : V) (source target : A) : Prop :=
+  source ≠ target ∧ 0 < s.surface (u, source)
+
+def exchange (s : SurfaceState (V := V) (A := A))
+    (u : V) (source target : A) : SurfaceState (V := V) (A := A) :=
+  { s with surface := surfaceExchange s.surface u source target }
+
+theorem surfaceExchange_total (h : SiteOccupancy V A) (u : V)
+    (source target : A) (hpos : 0 < h (u, source)) :
+    totalSpecies (surfaceExchange h u source target) = totalSpecies h := by
+  unfold surfaceExchange
+  rw [surfaceAdd_total, surfaceRemove_total h u source hpos]
+  have hsum : totalSpecies h = h (u, source) +
+      (Finset.univ.erase (u, source)).sum h := by
+    unfold totalSpecies
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (u, source))]
+  have htotal : 0 < totalSpecies h := by
+    rw [hsum]
+    omega
+  omega
+
+theorem exchange_conserves (s : SurfaceState (V := V) (A := A))
+    (u : V) (source target : A) (hlegal : canExchange s u source target) :
+    totalMaterial (exchange s u source target) = totalMaterial s := by
+  unfold totalMaterial exchange
+  change (∑ b, s.gas b) + totalSpecies (surfaceExchange s.surface u source target) =
+    (∑ b, s.gas b) + totalSpecies s.surface
+  rw [surfaceExchange_total s.surface u source target hlegal.2]
+
 theorem adsorb_conserves (s : SurfaceState (V := V) (A := A))
     (u : V) (a : A) (hlegal : canAdsorb s u a) :
     totalMaterial (adsorb s u a) = totalMaterial s := by

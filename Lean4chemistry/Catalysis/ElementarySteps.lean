@@ -69,5 +69,16 @@ def desorptionStep {V A : Type} [Fintype V] [DecidableEq V]
   next := fun s => Lean4Chemistry.Catalysis.PhaseState.desorb s u a
   preserve := fun s h => Lean4Chemistry.Catalysis.PhaseState.desorb_conserves s u a h
 
+/- A one-site surface conversion, such as an elementary adsorbate reaction. -/
+def surfaceExchangeStep {V A : Type} [Fintype V] [DecidableEq V]
+    [Fintype A] [DecidableEq A] (u : V) (source target : A) :
+    ElementaryStep
+      (Lean4Chemistry.Catalysis.PhaseState.SurfaceState (V := V) (A := A))
+      (Lean4Chemistry.Catalysis.PhaseState.totalMaterial (V := V) (A := A)) where
+  legal := fun s => Lean4Chemistry.Catalysis.PhaseState.canExchange s u source target
+  next := fun s => Lean4Chemistry.Catalysis.PhaseState.exchange s u source target
+  preserve := fun s h =>
+    Lean4Chemistry.Catalysis.PhaseState.exchange_conserves s u source target h
+
 end Lean4Chemistry.Catalysis.ElementarySteps
 

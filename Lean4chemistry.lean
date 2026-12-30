@@ -10,6 +10,7 @@ import Lean4chemistry.PhysicalChemistry.ThermodynamicPotentials
 import Lean4chemistry.PhysicalChemistry.Kinetics
 import Lean4chemistry.PhysicalChemistry.RateEquations
 import Lean4chemistry.PhysicalChemistry.Microkinetics
+import Lean4chemistry.PhysicalChemistry.DetailedBalance
 import Lean4chemistry.PhysicalChemistry.StatisticalMechanics
 import Lean4chemistry.Catalysis.Spillover
 import Lean4chemistry.Catalysis.Adsorption

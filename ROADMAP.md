@@ -147,8 +147,10 @@ state before being used for a paper case study. A two-index site/species
 occupancy and its conservation bridge are in
 `Lean4chemistry/Catalysis/MultiOccupancy.lean`. Typed gas-surface states,
 capacity-aware adsorption, desorption, and total-material conservation are
-in `Lean4chemistry/Catalysis/PhaseState.lean`. A generic elementary-step path engine and typed adsorption/desorption
-steps are in `Lean4chemistry/Catalysis/ElementarySteps.lean`.
+in `Lean4chemistry/Catalysis/PhaseState.lean`. A generic elementary-step
+path engine and typed adsorption/desorption steps are in
+`Lean4chemistry/Catalysis/ElementarySteps.lean`, which now also includes
+one-site surface exchange steps.
 
 ## Phase 3 — Elementary mechanisms and reaction pathways
 
@@ -211,7 +213,8 @@ equation uses discrete step extents together with rates and should be
 separated into state-dependent rate laws and continuous-time vector fields.
 `Lean4chemistry/PhysicalChemistry/Microkinetics.lean` now provides a
 state-dependent rate-law structure, stoichiometric vector field, and linear
-conservation theorem.
+conservation theorem. Reversible rate laws, detailed-balance stationarity, and positive mass-action
+monomials are in `Lean4chemistry/PhysicalChemistry/DetailedBalance.lean`.
 
 ## Phase 5 — Paper adapters and formal case studies
 
@@ -276,6 +279,7 @@ Lean4chemistry/
 │   ├── Kinetics.lean
 │   ├── RateEquations.lean
 │   ├── Microkinetics.lean
+│   ├── DetailedBalance.lean
 │   ├── StatisticalMechanics.lean
 │   └── ThermodynamicPotentials.lean
 ├── Catalysis/
