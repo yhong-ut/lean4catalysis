@@ -169,7 +169,8 @@ example (claim : PaperClaim) :
        references := []
        assumptions := []
        measurements := []
-       claims := [claim] } : PaperCaseStudy).claims = [claim] := by
+       claims := [claim]
+       measurementLinks := [] } : PaperCaseStudy).claims = [claim] := by
   rfl
 
 example (s : State) (h : canReact s) :

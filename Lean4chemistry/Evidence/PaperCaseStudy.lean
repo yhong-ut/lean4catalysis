@@ -22,12 +22,26 @@ open Lean4Chemistry.Foundations.Units
 
 abbrev AnyEvidenceRecord := Σ d : Dimension, EvidenceRecord d
 
+inductive EvidenceRelation
+  | supports
+  | reports
+  | calibrates
+  | contradicts
+  deriving DecidableEq, Repr
+
+structure MeasurementClaimLink where
+  claim : PaperClaim
+  evidence : AnyEvidenceRecord
+  relation : EvidenceRelation
+  notes : String
+
 structure PaperCaseStudy where
   label : String
   references : List PaperReference
   assumptions : AssumptionLedger
   measurements : List AnyEvidenceRecord
   claims : ClaimSet
+  measurementLinks : List MeasurementClaimLink
 
 def PaperCaseStudy.claimsByStatus
     (study : PaperCaseStudy) (status : ClaimStatus) : ClaimSet :=
@@ -41,6 +55,9 @@ def PaperCaseStudy.assumptionsSatisfied (study : PaperCaseStudy) : Prop :=
 
 def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
   study.assumptionsSatisfied ∧ study.claimReferencesComplete
+
+def PaperCaseStudy.linksReferenceClaims (study : PaperCaseStudy) : Prop :=
+  ∀ link ∈ study.measurementLinks, link.claim ∈ study.claims
 
 theorem PaperCaseStudy.claimsByStatus_mem_iff
     (study : PaperCaseStudy) (status : ClaimStatus) (claim : PaperClaim) :

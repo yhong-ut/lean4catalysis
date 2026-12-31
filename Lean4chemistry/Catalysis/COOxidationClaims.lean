@@ -69,7 +69,8 @@ def paperCaseStudy (A Rgas T : ℝ) (s : State) (h : canReact s) : PaperCaseStud
     references := []
     assumptions := rateAssumptions A Rgas T
     measurements := []
-    claims := conservationClaims s h ++ [reportedReactionDomainClaim s] }
+    claims := conservationClaims s h ++ [reportedReactionDomainClaim s]
+    measurementLinks := [] }
 
 theorem paperCaseStudy_has_missing_reference
     (A Rgas T : ℝ) (s : State) (h : canReact s) :
