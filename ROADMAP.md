@@ -136,7 +136,9 @@ numbers, bond-order values, graph valence, and a generic `ValenceBound`
 predicate. Element-specific valence rules and additional molecular invariants
 remain to be implemented.
 The same module exposes atom and element composition projections for molecular
-graphs.
+graphs. It now also exposes an explicit optional typical-valence convention
+for H, C, and O, with unknown limits represented by `none`, plus a bridge from
+generic `ValenceBound` assumptions to the element-specific predicate.
 
 ## Phase 2 — Multiphase surface model
 

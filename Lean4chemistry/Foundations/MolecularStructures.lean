@@ -214,6 +214,33 @@ def carbon : Element := ElementSymbol.C.toElement
 
 def oxygen : Element := ElementSymbol.O.toElement
 
+/-- The initial paper-facing valence convention for the seeded elements.
+
+  `none` means that this library has not selected a valence limit for the
+  element. It does not assert a zero valence.
+-/
+def typicalValence? (e : Element) : Option ℕ :=
+  match e.atomicNumber with
+  | 1 => some 1
+  | 6 => some 4
+  | 8 => some 2
+  | _ => none
+
+theorem hydrogen_typicalValence : hydrogen.typicalValence? = some 1 := by
+  rfl
+
+theorem carbon_typicalValence : carbon.typicalValence? = some 4 := by
+  rfl
+
+theorem oxygen_typicalValence : oxygen.typicalValence? = some 2 := by
+  rfl
+
+theorem typicalValence_unknown_of_atomicNumber_not_one_six_eight
+    (e : Element) (h : e.atomicNumber ≠ 1)
+    (h6 : e.atomicNumber ≠ 6) (h8 : e.atomicNumber ≠ 8) :
+    e.typicalValence? = none := by
+  simp [typicalValence?]
+
 end Element
 
 /-- Bond multiplicity for the finite molecular graph representation. -/
@@ -248,6 +275,19 @@ def valence [Fintype V] [DecidableEq V] (M : MolecularGraph V A) (u : V) : ℕ :
 def ValenceBound [Fintype V] [DecidableEq V] (M : MolecularGraph V A)
     (maxValence : A → ℕ) : Prop :=
   ∀ u, valence M u ≤ maxValence (M.atom u)
+
+def TypicalValenceBound [Fintype V] [DecidableEq V]
+    (M : MolecularGraph V Element) : Prop :=
+  ∀ u maxValence, (M.atom u).typicalValence? = some maxValence →
+    valence M u ≤ maxValence
+
+theorem typicalValenceBound_of_valenceBound [Fintype V] [DecidableEq V]
+    (M : MolecularGraph V Element) (maxValence : Element → ℕ)
+    (hbound : ValenceBound M maxValence)
+    (hcompat : ∀ e max, e.typicalValence? = some max → maxValence e ≤ max) :
+    TypicalValenceBound M := by
+  intro u max hmax
+  exact le_trans (hbound u) (hcompat (M.atom u) max hmax)
 
 theorem valence_nonneg [Fintype V] [DecidableEq V]
     (M : MolecularGraph V A) (u : V) :

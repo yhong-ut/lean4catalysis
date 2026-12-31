@@ -79,6 +79,20 @@ example : ElementSymbol.symbol .Og = "Og" := by
 example : ElementSymbol.toElement .O = Element.oxygen := by
   rfl
 
+example : Element.hydrogen.typicalValence? = some 1 := by
+  exact Element.hydrogen_typicalValence
+
+example : Element.carbon.typicalValence? = some 4 := by
+  exact Element.carbon_typicalValence
+
+example : Element.oxygen.typicalValence? = some 2 := by
+  exact Element.oxygen_typicalValence
+
+example (e : Element) (h : e.atomicNumber ≠ 1)
+    (h6 : e.atomicNumber ≠ 6) (h8 : e.atomicNumber ≠ 8) :
+    e.typicalValence? = none := by
+  exact Element.typicalValence_unknown_of_atomicNumber_not_one_six_eight e h h6 h8
+
 example : (Fintype.elems : Finset ElementSymbol).card = 118 := by
   decide
 
