@@ -160,6 +160,10 @@ example (claim : PaperClaim) :
     claim ∈ ClaimSet.byStatus [claim] claim.status := by
   exact (ClaimSet.mem_byStatus_iff [claim] claim.status claim).mpr ⟨by simp, rfl⟩
 
+example (claim : PaperClaim) (h : claim.reference = none) :
+    claim ∈ ClaimSet.missingReferences [claim] := by
+  exact (ClaimSet.mem_missingReferences_iff [claim] claim).mpr ⟨by simp, h⟩
+
 example (claim : PaperClaim) :
     ({ label := "case study"
        references := []

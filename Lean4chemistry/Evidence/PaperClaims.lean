@@ -68,10 +68,17 @@ abbrev ClaimSet := List PaperClaim
 def ClaimSet.byStatus (claims : ClaimSet) (status : ClaimStatus) : ClaimSet :=
   claims.filter (fun claim => claim.status = status)
 
+def ClaimSet.missingReferences (claims : ClaimSet) : ClaimSet :=
+  claims.filter (fun claim => claim.reference = none)
+
 theorem ClaimSet.mem_byStatus_iff (claims : ClaimSet) (status : ClaimStatus)
     (claim : PaperClaim) :
     claim ∈ claims.byStatus status ↔ claim ∈ claims ∧ claim.status = status := by
   simp [ClaimSet.byStatus]
+
+theorem ClaimSet.mem_missingReferences_iff (claims : ClaimSet) (claim : PaperClaim) :
+    claim ∈ claims.missingReferences ↔ claim ∈ claims ∧ claim.reference = none := by
+  simp [ClaimSet.missingReferences]
 
 theorem ClaimEvidence.proof?_proved (statement : Prop) (proof : statement) :
     (ClaimEvidence.proved proof : ClaimEvidence statement).proof? = some ⟨proof⟩ := by

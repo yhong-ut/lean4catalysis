@@ -36,6 +36,12 @@ def PaperCaseStudy.claimsByStatus
 def PaperCaseStudy.claimReferencesComplete (study : PaperCaseStudy) : Prop :=
   ∀ claim ∈ study.claims, claim.reference.isSome
 
+def PaperCaseStudy.assumptionsSatisfied (study : PaperCaseStudy) : Prop :=
+  AssumptionLedger.Satisfies study.assumptions
+
+def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
+  study.assumptionsSatisfied ∧ study.claimReferencesComplete
+
 theorem PaperCaseStudy.claimsByStatus_mem_iff
     (study : PaperCaseStudy) (status : ClaimStatus) (claim : PaperClaim) :
     claim ∈ study.claimsByStatus status ↔

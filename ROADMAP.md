@@ -105,6 +105,8 @@ claims grouped by proof and evidence status.
 `Lean4chemistry/Evidence/PaperCaseStudy.lean` now provides a container for
 references, assumption ledgers, dimensional measurements, and claim bundles,
 including a predicate for checking that every claim has a citation.
+Case-study review predicates now also expose assumption-ledger satisfaction and
+the list of claims missing references.
 
 ## Phase 1 — Reusable chemical and physical core
 
