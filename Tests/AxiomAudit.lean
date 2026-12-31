@@ -13,3 +13,4 @@ assumptions remain visible in build output.
 #print axioms Lean4Chemistry.Catalysis.COOxidation.co_carbon_rate_invariant
 #print axioms Lean4Chemistry.Catalysis.COOxidation.rate_mono_barrier_of_assumptions
 #print axioms Lean4Chemistry.PhysicalChemistry.DetailedBalance.detailedBalance_stationary
+#print axioms Lean4Chemistry.PhysicalChemistry.Microkinetics.ODESolution.invariant_hasDerivAt
