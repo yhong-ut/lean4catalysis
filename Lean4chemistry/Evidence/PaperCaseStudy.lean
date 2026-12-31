@@ -169,10 +169,6 @@ def PaperCaseStudy.reactionAuditRecorded (study : PaperCaseStudy) : Prop :=
     study.reactionAssessment.catalyticEvidence.notes ≠ "" ∧
     study.controlKindRecorded .catalystFree
 
-def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
-  study.assumptionsSatisfied ∧ study.claimReferencesComplete ∧
-    study.reactionAuditRecorded
-
 def PaperCaseStudy.linksReferenceClaims (study : PaperCaseStudy) : Prop :=
   ∀ link ∈ study.measurementLinks, link.claim ∈ study.claims
 
@@ -181,6 +177,11 @@ def PaperCaseStudy.linksReferenceCharacterizations (study : PaperCaseStudy) : Pr
 
 def PaperCaseStudy.linksReferenceSpectra (study : PaperCaseStudy) : Prop :=
   ∀ link ∈ study.spectralLinks, link.claim ∈ study.claims
+
+def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
+  study.assumptionsSatisfied ∧ study.claimReferencesComplete ∧
+    study.reactionAuditRecorded ∧ study.linksReferenceClaims ∧
+    study.linksReferenceCharacterizations ∧ study.linksReferenceSpectra
 
 theorem PaperCaseStudy.claimsByStatus_mem_iff
     (study : PaperCaseStudy) (status : ClaimStatus) (claim : PaperClaim) :
