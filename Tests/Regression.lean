@@ -197,6 +197,14 @@ example (s : State) (h : canReact s) :
     ∀ claim ∈ conservationClaims s h, claim.status = .proved := by
   exact conservationClaims_all_proved s h
 
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (paperCaseStudy A Rgas T s h).measurements = [] := by
+  rfl
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    ¬ (paperCaseStudy A Rgas T s h).claimReferencesComplete := by
+  exact paperCaseStudy_has_missing_reference A Rgas T s h
+
 example (s : State) :
     (reportedReactionDomainClaim s).status = .reported := by
   rfl

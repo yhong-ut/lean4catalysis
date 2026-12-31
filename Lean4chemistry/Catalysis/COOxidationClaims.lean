@@ -1,5 +1,6 @@
 import Lean4chemistry.Catalysis.COOxidation
 import Lean4chemistry.Evidence.PaperClaims
+import Lean4chemistry.Evidence.PaperCaseStudy
 
 set_option linter.style.header false
 
@@ -14,6 +15,7 @@ while a reported mechanism statement remains explicitly unproved.
 namespace Lean4Chemistry.Catalysis.COOxidation
 
 open Lean4Chemistry.Evidence.PaperClaims
+open Lean4Chemistry.Evidence.PaperCaseStudies
 
 def carbonConservationClaim (s : State) (h : canReact s) : PaperClaim :=
   { label := "surface reaction preserves carbon"
@@ -61,5 +63,20 @@ theorem conservationClaims_all_proved (s : State) (h : canReact s) :
   · rfl
   · rfl
   · simp at hclaim
+
+def paperCaseStudy (A Rgas T : ℝ) (s : State) (h : canReact s) : PaperCaseStudy :=
+  { label := "bounded CO oxidation adapter"
+    references := []
+    assumptions := rateAssumptions A Rgas T
+    measurements := []
+    claims := conservationClaims s h ++ [reportedReactionDomainClaim s] }
+
+theorem paperCaseStudy_has_missing_reference
+    (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    ¬ (paperCaseStudy A Rgas T s h).claimReferencesComplete := by
+  intro hcomplete
+  have hreported := hcomplete (reportedReactionDomainClaim s) (by
+    simp [paperCaseStudy])
+  simp [reportedReactionDomainClaim] at hreported
 
 end Lean4Chemistry.Catalysis.COOxidation
