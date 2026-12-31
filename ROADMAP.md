@@ -356,6 +356,9 @@ hypothetical, or outside the formal scope, while retaining source and notes.
 Peak assignments now also expose an explicit sample-window predicate and a
 record-level coverage predicate. Chemical peak interpretation remains an
 evidence claim with confidence and basis rather than an automatic theorem.
+`Lean4Chemistry/Evidence/ComputationalEvidence.lean` now adds provenance-
+checked records for computational results and fitted parameters on top of the
+dimensional measurement intervals.
 
 ## Optional Phase 7 — Quantum chemistry backend
 
@@ -450,5 +453,5 @@ The first paper formalization is complete when:
    the discrete positivity bridge already in `Microkinetics.lean`.
 5. Expand the assumption ledger and review the axiom audit for each paper
    adapter.
-6. Extend spectral records with sample-window validation and add provenance
-   records for computational evidence and fitted parameters.
+6. Connect spectral and computational evidence records to the selected paper's
+   claim bundle, including fitted-parameter intervals and source references.

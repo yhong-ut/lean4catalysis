@@ -36,6 +36,7 @@ import Lean4chemistry.Evidence.Assumptions
 import Lean4chemistry.Evidence.Characterization
 import Lean4chemistry.Evidence.Spectroscopy
 import Lean4chemistry.Evidence.PaperClaims
+import Lean4chemistry.Evidence.ComputationalEvidence
 import Lean4chemistry.MolecularHamiltonian
 import Lean4chemistry.OperatorDomains
 import Lean4chemistry.LennardJones

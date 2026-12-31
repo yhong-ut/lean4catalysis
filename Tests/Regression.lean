@@ -28,6 +28,8 @@ open Lean4Chemistry.Foundations.Stoichiometry
 open Lean4Chemistry.Foundations.Units
 open Lean4Chemistry.Evidence.Assumptions
 open Lean4Chemistry.Evidence.Characterization
+open Lean4Chemistry.Evidence.ComputationalEvidence
+open Lean4Chemistry.Evidence.Measurements
 open Lean4Chemistry.Evidence.PaperClaims
 open Lean4Chemistry.Evidence.Spectroscopy
 open Lean4Chemistry.PhysicalChemistry.Microkinetics
@@ -152,6 +154,28 @@ example {E S : Type} {d : Dimension} (assignment : PeakAssignment E S d) (spectr
     (hin : assignment.sampleInWindow spectrum sample) :
     assignment.hasSample spectrum := by
   exact PeakAssignment.hasSample_of_mem assignment spectrum sample hmem hin
+
+example :
+    (computationalRecord (exactInterval (joule.measure 1)) "DFT output" "adsorption energy"
+      { method := .dft
+        software := "Quantum Espresso"
+        version := "7"
+        settings := "PBE slab calculation"
+        source := "simulation dataset"
+        inputDescription := "relaxed surface geometry"
+        notes := "cutoff and k-point settings recorded" }).evidence.kind = .computational := by
+  rfl
+
+example :
+    (fittedParameter
+      (exactInterval (kelvin.measure 300))
+      "rate fit"
+      "temperature estimate"
+      "Arrhenius model"
+      "least-squares"
+      "temperature sweep"
+      "confidence interval retained").evidence.kind = .fitted := by
+  rfl
 
 example (protonNumber : E → ℕ) (x : Isotope E)
     (hvalid : Isotope.Valid protonNumber x) :
