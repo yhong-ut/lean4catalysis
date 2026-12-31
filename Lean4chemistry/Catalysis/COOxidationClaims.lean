@@ -99,6 +99,15 @@ def haruta1987PreparationCharacterization : AnyCharacterizationRecord :=
     processing := "Manual transcription from the abstract. The full PDF and \
       particle-size values were not reviewed." }
 
+def haruta1987PreparationClaim : PaperClaim :=
+  { label := "reported ultra-fine gold catalyst preparation"
+    statement := haruta1987PreparationCharacterization.observation ≠ ""
+    evidence := .reported
+    source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
+    notes := "The abstract reports coprecipitated ultra-fine gold particles with \
+      oxides of Fe, Co, or Ni. The observation remains a paper-reported claim."
+    reference := none }
+
 def haruta1987ReactionAssessment : ReactionAssessment :=
   { reportedNature := .catalytic
     formalNature := .undetermined
@@ -145,7 +154,8 @@ def haruta1987Controls : List ControlExperiment :=
 
 def haruta1987CandidateClaims (s : State) (h : canReact s) : ClaimSet :=
   (conservationClaims s h).map attachHaruta1987Reference ++
-    [attachHaruta1987Reference (reportedReactionDomainClaim s)]
+    [ attachHaruta1987Reference (reportedReactionDomainClaim s)
+    , attachHaruta1987Reference haruta1987PreparationClaim ]
 
 def haruta1987CandidateCaseStudy
     (A Rgas T : ℝ) (s : State) (h : canReact s) : PaperCaseStudy :=
@@ -163,7 +173,14 @@ def haruta1987CandidateCaseStudy
          evidence := haruta1987TemperatureMeasurement
          relation := .reports
          notes := "The abstract-level low-temperature record is linked to the \
-           reported CO oxidation domain." }] }
+           reported CO oxidation domain." }]
+    characterizationLinks :=
+      [{ claim := attachHaruta1987Reference haruta1987PreparationClaim
+         evidence := haruta1987PreparationCharacterization
+         relation := .reports
+         notes := "The abstract-level preparation observation is linked to its \
+           reported characterization claim." }]
+    spectralLinks := [] }
 
 theorem haruta1987Candidate_claimReferencesComplete
     (A Rgas T : ℝ) (s : State) (h : canReact s) :
@@ -171,10 +188,12 @@ theorem haruta1987Candidate_claimReferencesComplete
   change ∀ claim ∈ haruta1987CandidateClaims s h, claim.reference.isSome
   intro claim hclaim
   simp only [haruta1987CandidateClaims, List.mem_append, List.mem_map,
-    List.mem_singleton] at hclaim
-  rcases hclaim with ⟨original, horiginal, rfl⟩ | rfl
+    List.mem_cons, List.not_mem_nil, or_false] at hclaim
+  rcases hclaim with ⟨original, horiginal, rfl⟩ | hclaim
   · rfl
-  · rfl
+  · rcases hclaim with rfl | rfl
+    · rfl
+    · rfl
 
 theorem haruta1987Candidate_measurements_include_low_temperature
     (A Rgas T : ℝ) (s : State) (h : canReact s) :
@@ -188,8 +207,15 @@ theorem haruta1987Candidate_links_reference_claims
   intro link hlink
   simp only [haruta1987CandidateCaseStudy, List.mem_singleton] at hlink ⊢
   subst link
-  simp only [haruta1987CandidateClaims, List.mem_append, List.mem_map, List.mem_singleton]
-  exact Or.inr True.intro
+  simp [haruta1987CandidateClaims]
+
+theorem haruta1987Candidate_links_reference_characterizations
+    (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).linksReferenceCharacterizations := by
+  intro link hlink
+  simp only [haruta1987CandidateCaseStudy, List.mem_singleton] at hlink
+  subst link
+  simp [haruta1987CandidateCaseStudy, haruta1987CandidateClaims]
 
 theorem haruta1987Candidate_records_catalyst_free_control
     (A Rgas T : ℝ) (s : State) (h : canReact s) :
@@ -244,7 +270,9 @@ def paperCaseStudy (A Rgas T : ℝ) (s : State) (h : canReact s) : PaperCaseStud
     characterizations := []
     spectra := []
     claims := conservationClaims s h ++ [reportedReactionDomainClaim s]
-    measurementLinks := [] }
+    measurementLinks := []
+    characterizationLinks := []
+    spectralLinks := [] }
 
 theorem paperCaseStudy_has_missing_reference
     (A Rgas T : ℝ) (s : State) (h : canReact s) :

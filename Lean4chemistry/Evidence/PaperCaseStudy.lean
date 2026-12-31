@@ -108,6 +108,18 @@ structure MeasurementClaimLink where
   relation : EvidenceRelation
   notes : String
 
+structure CharacterizationClaimLink where
+  claim : PaperClaim
+  evidence : AnyCharacterizationRecord
+  relation : EvidenceRelation
+  notes : String
+
+structure SpectralClaimLink where
+  claim : PaperClaim
+  evidence : AnySpectralRecord
+  relation : EvidenceRelation
+  notes : String
+
 structure PaperCaseStudy where
   label : String
   references : List PaperReference
@@ -119,6 +131,8 @@ structure PaperCaseStudy where
   spectra : List AnySpectralRecord
   claims : ClaimSet
   measurementLinks : List MeasurementClaimLink
+  characterizationLinks : List CharacterizationClaimLink
+  spectralLinks : List SpectralClaimLink
 
 def PaperCaseStudy.claimsByStatus
     (study : PaperCaseStudy) (status : ClaimStatus) : ClaimSet :=
@@ -161,6 +175,12 @@ def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
 
 def PaperCaseStudy.linksReferenceClaims (study : PaperCaseStudy) : Prop :=
   ∀ link ∈ study.measurementLinks, link.claim ∈ study.claims
+
+def PaperCaseStudy.linksReferenceCharacterizations (study : PaperCaseStudy) : Prop :=
+  ∀ link ∈ study.characterizationLinks, link.claim ∈ study.claims
+
+def PaperCaseStudy.linksReferenceSpectra (study : PaperCaseStudy) : Prop :=
+  ∀ link ∈ study.spectralLinks, link.claim ∈ study.claims
 
 theorem PaperCaseStudy.claimsByStatus_mem_iff
     (study : PaperCaseStudy) (status : ClaimStatus) (claim : PaperClaim) :

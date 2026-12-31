@@ -477,8 +477,9 @@ record-level coverage predicate. Chemical peak interpretation remains an
 evidence claim with confidence and basis rather than an automatic theorem.
 `Lean4chemistry/Evidence/PaperCaseStudy.lean` now stores characterization and
 spectral records alongside measurements. The Haruta candidate demonstrates an
-abstract-level temperature record and characterization observation, while its
-spectral list remains empty. `Lean4chemistry/Evidence/ComputationalEvidence.lean`
+abstract-level temperature record and characterization observation, and links
+the latter to a reported preparation claim. Its spectral list and spectral-
+link list remain empty. `Lean4chemistry/Evidence/ComputationalEvidence.lean`
 now adds provenance-checked records for computational results and fitted
 parameters on top of the dimensional measurement intervals. Fitted records
 also retain the fitting method and software version.

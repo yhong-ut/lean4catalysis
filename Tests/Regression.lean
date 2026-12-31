@@ -187,7 +187,9 @@ example (claim : PaperClaim) :
        characterizations := []
        spectra := []
        claims := [claim]
-       measurementLinks := [] } : PaperCaseStudy).claims = [claim] := by
+       measurementLinks := []
+       characterizationLinks := []
+       spectralLinks := [] } : PaperCaseStudy).claims = [claim] := by
   rfl
 
 example (s : State) (h : canReact s) :
@@ -237,8 +239,16 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
   rfl
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).spectralLinks = [] := by
+  rfl
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).linksReferenceClaims := by
   exact haruta1987Candidate_links_reference_claims A Rgas T s h
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).linksReferenceCharacterizations := by
+  exact haruta1987Candidate_links_reference_characterizations A Rgas T s h
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).controlKindRecorded .catalystFree := by
