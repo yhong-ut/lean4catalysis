@@ -156,6 +156,27 @@ example (s : State) (h : canReact s) :
   rfl
 
 example (s : State) (h : canReact s) :
+    (carbonConservationClaim s h).reference = none := by
+  rfl
+
+example (p : Prop) (hp : p) :
+    (PaperClaim.withReference
+      { label := "claim"
+        statement := p
+        evidence := .proved hp
+        source := "adapter"
+        notes := "proved from model"
+        reference := none }
+      { citationKey := "example"
+        title := "Example paper"
+        authors := "Example authors"
+        venue := "Example venue"
+        year := 2026
+        doi := none
+        url := none }).reference.isSome := by
+  rfl
+
+example (s : State) (h : canReact s) :
     ∀ claim ∈ conservationClaims s h, claim.status = .proved := by
   exact conservationClaims_all_proved s h
 

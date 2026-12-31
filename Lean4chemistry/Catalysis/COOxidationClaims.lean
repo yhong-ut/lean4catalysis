@@ -20,28 +20,32 @@ def carbonConservationClaim (s : State) (h : canReact s) : PaperClaim :=
     statement := carbonAtoms (react s) = carbonAtoms s
     evidence := .proved (carbon_conserved s h)
     source := "CO oxidation adapter"
-    notes := "Derived from the explicit legality condition for CO* + O* -> CO₂*." }
+    notes := "Derived from the explicit legality condition for CO* + O* -> CO₂*."
+    reference := none }
 
 def oxygenConservationClaim (s : State) (h : canReact s) : PaperClaim :=
   { label := "surface reaction preserves oxygen"
     statement := oxygenAtoms (react s) = oxygenAtoms s
     evidence := .proved (oxygen_conserved s h)
     source := "CO oxidation adapter"
-    notes := "Derived from the explicit legality condition for CO* + O* -> CO₂*." }
+    notes := "Derived from the explicit legality condition for CO* + O* -> CO₂*."
+    reference := none }
 
 def atomInvariantClaim (s : State) (h : canReact s) : PaperClaim :=
   { label := "surface reaction preserves the atom invariant"
     statement := atomInvariant (react s) = atomInvariant s
     evidence := .proved (atomInvariant_conserved s h)
     source := "CO oxidation adapter"
-    notes := "Combines the carbon and oxygen conservation theorems." }
+    notes := "Combines the carbon and oxygen conservation theorems."
+    reference := none }
 
 def reportedReactionDomainClaim (s : State) : PaperClaim :=
   { label := "reported surface reaction domain"
     statement := canReact s
     evidence := .reported
     source := "paper-reported CO oxidation mechanism"
-    notes := "The reported mechanism is retained as evidence and is not treated as a Lean proof." }
+    notes := "The reported mechanism is retained as evidence and is not treated as a Lean proof."
+    reference := none }
 
 def conservationClaims (s : State) (h : canReact s) : ClaimSet :=
   [ carbonConservationClaim s h

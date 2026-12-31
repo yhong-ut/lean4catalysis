@@ -98,6 +98,8 @@ statuses and dependent evidence records, so only a `proved` claim carries a
 Lean proof of its proposition. The CO oxidation adapter now exposes a small
 claim bundle in `Lean4chemistry/Catalysis/COOxidationClaims.lean` that keeps
 proved conservation claims separate from a reported mechanism-domain claim.
+`PaperClaim` now has an optional typed `PaperReference`; the current adapter
+leaves it empty until a concrete paper citation is selected.
 
 ## Phase 1 — Reusable chemical and physical core
 

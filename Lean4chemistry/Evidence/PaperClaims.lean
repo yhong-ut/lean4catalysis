@@ -26,6 +26,15 @@ inductive ClaimEvidence (statement : Prop) : Type
   | hypothesis
   | outOfScope
 
+structure PaperReference where
+  citationKey : String
+  title : String
+  authors : String
+  venue : String
+  year : Nat
+  doi : Option String
+  url : Option String
+
 def ClaimEvidence.status {statement : Prop} : ClaimEvidence statement → ClaimStatus
   | .proved _ => .proved
   | .assumed => .assumed
@@ -46,9 +55,13 @@ structure PaperClaim where
   evidence : ClaimEvidence statement
   source : String
   notes : String
+  reference : Option PaperReference
 
 def PaperClaim.status (claim : PaperClaim) : ClaimStatus :=
   claim.evidence.status
+
+def PaperClaim.withReference (claim : PaperClaim) (reference : PaperReference) : PaperClaim :=
+  { claim with reference := some reference }
 
 abbrev ClaimSet := List PaperClaim
 
