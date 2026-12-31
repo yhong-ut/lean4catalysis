@@ -28,6 +28,54 @@ abbrev AnyEvidenceRecord := Σ d : Dimension, EvidenceRecord d
 abbrev AnyCharacterizationRecord := CharacterizationRecord String String
 abbrev AnySpectralRecord := Σ d : Dimension, SpectralRecord String String d
 
+inductive ReactionNature
+  | catalytic
+  | stoichiometric
+  | mixed
+  | undetermined
+  deriving DecidableEq, Repr
+
+inductive CatalystRole
+  | catalyst
+  | cocatalyst
+  | promoter
+  | support
+  | reagent
+  | none
+  | undetermined
+  deriving DecidableEq, Repr
+
+inductive ControlExperimentKind
+  | catalystFree
+  | supportOnly
+  | promoterOnly
+  | substrateOnly
+  | other (name : String)
+  deriving DecidableEq, Repr
+
+inductive ControlResult
+  | positive
+  | negative
+  | inconclusive
+  | unreported
+  deriving DecidableEq, Repr
+
+structure ReactionAssessment where
+  reportedNature : ReactionNature
+  formalNature : ReactionNature
+  catalystIdentity : String
+  catalystRole : CatalystRole
+  basis : String
+  source : String
+  confidence : CharacterizationConfidence
+
+structure ControlExperiment where
+  kind : ControlExperimentKind
+  result : ControlResult
+  observation : String
+  source : String
+  notes : String
+
 inductive EvidenceRelation
   | supports
   | reports
@@ -45,6 +93,8 @@ structure PaperCaseStudy where
   label : String
   references : List PaperReference
   assumptions : AssumptionLedger
+  reactionAssessment : ReactionAssessment
+  controls : List ControlExperiment
   measurements : List AnyEvidenceRecord
   characterizations : List AnyCharacterizationRecord
   spectra : List AnySpectralRecord
@@ -61,8 +111,18 @@ def PaperCaseStudy.claimReferencesComplete (study : PaperCaseStudy) : Prop :=
 def PaperCaseStudy.assumptionsSatisfied (study : PaperCaseStudy) : Prop :=
   AssumptionLedger.Satisfies study.assumptions
 
+def PaperCaseStudy.controlKindRecorded
+    (study : PaperCaseStudy) (kind : ControlExperimentKind) : Prop :=
+  ∃ control ∈ study.controls, control.kind = kind
+
+def PaperCaseStudy.reactionAuditRecorded (study : PaperCaseStudy) : Prop :=
+  study.reactionAssessment.source ≠ "" ∧
+    study.reactionAssessment.basis ≠ "" ∧
+    study.controls ≠ []
+
 def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
-  study.assumptionsSatisfied ∧ study.claimReferencesComplete
+  study.assumptionsSatisfied ∧ study.claimReferencesComplete ∧
+    study.reactionAuditRecorded
 
 def PaperCaseStudy.linksReferenceClaims (study : PaperCaseStudy) : Prop :=
   ∀ link ∈ study.measurementLinks, link.claim ∈ study.claims

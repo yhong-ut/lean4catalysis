@@ -168,6 +168,15 @@ example (claim : PaperClaim) :
     ({ label := "case study"
        references := []
        assumptions := []
+       reactionAssessment :=
+         { reportedNature := .undetermined
+           formalNature := .undetermined
+           catalystIdentity := ""
+           catalystRole := .undetermined
+           basis := ""
+           source := ""
+           confidence := .unreported }
+       controls := []
        measurements := []
        characterizations := []
        spectra := []
@@ -224,6 +233,24 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).linksReferenceClaims := by
   exact haruta1987Candidate_links_reference_claims A Rgas T s h
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).controlKindRecorded .catalystFree := by
+  exact haruta1987Candidate_records_catalyst_free_control A Rgas T s h
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).reactionAssessment.formalNature =
+      .undetermined := by
+  rfl
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).reactionAuditRecorded := by
+  simp [PaperCaseStudy.reactionAuditRecorded, haruta1987CandidateCaseStudy,
+    haruta1987ReactionAssessment]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    ¬ (paperCaseStudy A Rgas T s h).reactionAuditRecorded := by
+  simp [PaperCaseStudy.reactionAuditRecorded, paperCaseStudy]
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     ¬ (paperCaseStudy A Rgas T s h).claimReferencesComplete := by

@@ -99,6 +99,24 @@ def haruta1987PreparationCharacterization : AnyCharacterizationRecord :=
     processing := "Manual transcription from the abstract. The full PDF and \
       particle-size values were not reviewed." }
 
+def haruta1987ReactionAssessment : ReactionAssessment :=
+  { reportedNature := .catalytic
+    formalNature := .undetermined
+    catalystIdentity := "ultra-fine gold particles with oxides of Fe, Co, or Ni"
+    catalystRole := .catalyst
+    basis := "The abstract calls the materials gold catalysts, but catalyst-free and \
+      support-only controls were not available."
+    source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
+    confidence := .medium }
+
+def haruta1987CatalystFreeControl : ControlExperiment :=
+  { kind := .catalystFree
+    result := .unreported
+    observation := "The accessible abstract does not report a catalyst-free blank experiment."
+    source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
+    notes := "The full paper must be checked before formally classifying the reaction as \
+      catalytic." }
+
 def haruta1987CandidateClaims (s : State) (h : canReact s) : ClaimSet :=
   (conservationClaims s h).map attachHaruta1987Reference ++
     [attachHaruta1987Reference (reportedReactionDomainClaim s)]
@@ -108,6 +126,8 @@ def haruta1987CandidateCaseStudy
   { label := "Haruta et al. 1987 supported-gold CO oxidation candidate"
     references := [haruta1987Reference]
     assumptions := rateAssumptions A Rgas T
+    reactionAssessment := haruta1987ReactionAssessment
+    controls := [haruta1987CatalystFreeControl]
     measurements := [haruta1987TemperatureMeasurement]
     characterizations := [haruta1987PreparationCharacterization]
     spectra := []
@@ -145,6 +165,12 @@ theorem haruta1987Candidate_links_reference_claims
   simp only [haruta1987CandidateClaims, List.mem_append, List.mem_map, List.mem_singleton]
   exact Or.inr True.intro
 
+theorem haruta1987Candidate_records_catalyst_free_control
+    (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).controlKindRecorded .catalystFree := by
+  exact ⟨haruta1987CatalystFreeControl, by
+    simp [haruta1987CandidateCaseStudy], rfl⟩
+
 theorem conservationClaims_all_proved (s : State) (h : canReact s) :
     ∀ claim ∈ conservationClaims s h, claim.status = .proved := by
   intro claim hclaim
@@ -159,6 +185,15 @@ def paperCaseStudy (A Rgas T : ℝ) (s : State) (h : canReact s) : PaperCaseStud
   { label := "bounded CO oxidation adapter"
     references := []
     assumptions := rateAssumptions A Rgas T
+    reactionAssessment :=
+      { reportedNature := .undetermined
+        formalNature := .undetermined
+        catalystIdentity := "not supplied by the generic adapter"
+        catalystRole := .undetermined
+        basis := "The generic adapter has no paper-specific catalyst or control records."
+        source := "CO oxidation adapter"
+        confidence := .unreported }
+    controls := []
     measurements := []
     characterizations := []
     spectra := []

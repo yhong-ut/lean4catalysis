@@ -148,7 +148,11 @@ Case-study review predicates now also expose assumption-ledger satisfaction and
 the list of claims missing references.
 Measurement records can now be linked to typed claims with an explicit
 supports/reports/calibrates/contradicts relation, and case studies can check
-that every link points to one of their claims.
+that every link points to one of their claims. `PaperCaseStudy` also records a
+reported versus formal reaction nature, the proposed catalyst role, and a list
+of control experiments. The Haruta candidate is reported as catalytic, while
+its formal classification remains undetermined because the accessible abstract
+does not report a catalyst-free blank or support-only control.
 
 ## Phase 1 — Reusable chemical and physical core
 
@@ -351,18 +355,32 @@ and state-dependent paper laws remain follow-up work.
 
 ## Phase 5 — Paper adapters and formal case studies
 
+The first artifact for every paper is a reaction audit. It must determine
+whether the reported conversion is catalytic, stoichiometric, mixed, or still
+undetermined. It must also identify the material proposed to catalyze the
+reaction, its role as catalyst, cocatalyst, promoter, support, or reagent, and
+the controls that distinguish catalysis from a stoichiometric reaction.
+
+The audit records catalyst-free blank experiments and other relevant controls,
+such as support-only, promoter-only, and substrate-only runs. A missing control
+is recorded as `unreported`. A paper's use of the word catalyst does not by
+itself set the formal reaction classification to catalytic. The formal status
+can remain `undetermined` until turnover evidence and suitable controls are
+available.
+
 Each paper is formalized through the same sequence.
 
-1. Extract the mechanism, state variables, parameters, and paper claims.
-2. Encode the physical assumptions and the source of every parameter.
-3. Define the phases, surface sites, occupancy constraints, and elementary
+1. Complete the reaction audit and record the blank or control experiments.
+2. Extract the mechanism, state variables, parameters, and paper claims.
+3. Encode the physical assumptions and the source of every parameter.
+4. Define the phases, surface sites, occupancy constraints, and elementary
    steps.
-4. Define thermodynamic and kinetic laws with their domains.
-5. Prove conservation, equilibrium, pathway, or rate claims that follow
+5. Define thermodynamic and kinetic laws with their domains.
+6. Prove conservation, equilibrium, pathway, or rate claims that follow
    from the model.
-6. Represent measurements, characterization records, and spectra as evidence
+7. Represent measurements, characterization records, and spectra as evidence
    records with units, provenance, processing metadata, and uncertainty.
-7. Mark claims that remain hypotheses, numerical fits, or outside the
+8. Mark claims that remain hypotheses, numerical fits, or outside the
    formal model.
 
 The first case study should be a bounded mechanism such as CO oxidation,
