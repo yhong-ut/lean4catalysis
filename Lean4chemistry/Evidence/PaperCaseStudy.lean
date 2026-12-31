@@ -1,6 +1,8 @@
 import Lean4chemistry.Evidence.Assumptions
+import Lean4chemistry.Evidence.Characterization
 import Lean4chemistry.Evidence.Measurements
 import Lean4chemistry.Evidence.PaperClaims
+import Lean4chemistry.Evidence.Spectroscopy
 
 set_option linter.style.header false
 
@@ -16,11 +18,15 @@ claims are true.
 namespace Lean4Chemistry.Evidence.PaperCaseStudies
 
 open Lean4Chemistry.Evidence.Assumptions
+open Lean4Chemistry.Evidence.Characterization
 open Lean4Chemistry.Evidence.Measurements
 open Lean4Chemistry.Evidence.PaperClaims
+open Lean4Chemistry.Evidence.Spectroscopy
 open Lean4Chemistry.Foundations.Units
 
 abbrev AnyEvidenceRecord := Σ d : Dimension, EvidenceRecord d
+abbrev AnyCharacterizationRecord := CharacterizationRecord String String
+abbrev AnySpectralRecord := Σ d : Dimension, SpectralRecord String String d
 
 inductive EvidenceRelation
   | supports
@@ -40,6 +46,8 @@ structure PaperCaseStudy where
   references : List PaperReference
   assumptions : AssumptionLedger
   measurements : List AnyEvidenceRecord
+  characterizations : List AnyCharacterizationRecord
+  spectra : List AnySpectralRecord
   claims : ClaimSet
   measurementLinks : List MeasurementClaimLink
 

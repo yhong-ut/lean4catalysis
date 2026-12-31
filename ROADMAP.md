@@ -89,8 +89,9 @@ studies**, supported by the evidence work in **Phase 6**.
   still outside the current model.
 - **Phase 5** has the CO oxidation claim bundle and a paper case-study
   container. A verified shortlist of classic papers is documented below, and
-  the Haruta 1987 candidate now has a DOI-backed citation in code. Measured
-  inputs and linked evidence are still the next concrete deliverables.
+  the Haruta 1987 candidate now has a DOI-backed citation, one abstract-derived
+  measurement, one characterization record, and one evidence link in code.
+  Full-paper measured inputs and spectral evidence remain to be transcribed.
 - **Phase 6** has measurement, characterization, spectroscopy, computational,
   fitted-parameter, and claim-status records. Instrument models, peak fitting,
   validated chemical assignments, and sensitivity reports remain incomplete.
@@ -133,14 +134,16 @@ proved conservation claims separate from a reported mechanism-domain claim.
 leaves it empty, while the Haruta 1987 candidate adapter supplies a DOI-backed
 reference. The CO adapter also exposes a `PaperCaseStudy` instance with
 explicit empty references and measurements, so its incomplete review state is
-visible. The Haruta candidate exposes a referenced claim set, while its
-measurement and measurement-link lists remain empty until source data are
-transcribed.
+visible. The Haruta candidate exposes a referenced claim set, one abstract-
+level temperature record, one characterization record, and one
+measurement-to-claim link. Its spectral list remains empty because the
+accessible abstract does not report a spectrum.
 `ClaimSet.byStatus` and its membership theorem support automated reports of
 claims grouped by proof and evidence status.
 `Lean4chemistry/Evidence/PaperCaseStudy.lean` now provides a container for
-references, assumption ledgers, dimensional measurements, and claim bundles,
-including a predicate for checking that every claim has a citation.
+references, assumption ledgers, dimensional measurements, characterization
+records, spectral records, and claim bundles, including a predicate for
+checking that every claim has a citation.
 Case-study review predicates now also expose assumption-ledger satisfaction and
 the list of claims missing references.
 Measurement records can now be linked to typed claims with an explicit
@@ -389,13 +392,12 @@ No paper has been selected as the project anchor yet.
 | Spillover review, 1995 | W. Curtis Conner Jr. and John L. Falconer, “Spillover in Heterogeneous Catalysis,” *Chemical Reviews* **95**(3) (1995), 759--788. [DOI 10.1021/cr00035a014](https://doi.org/10.1021/cr00035a014) | Graph-based spillover transitions, support boundaries, and the distinction between mechanism evidence and hypothesis | Isotope exchange, adsorption or desorption measurements, and support characterization as reported |
 
 The best first candidate for the current code is the Haruta paper because the
-repository already contains a bounded CO oxidation adapter. That recommendation
-is a planning aid only. Before formalization starts, the case-study record must
-still receive a `PaperReference`, source-specific measurements, characterization
-or spectral records when present, and explicit links from those records to the
-claim bundle. The Eischens and Delgass--Boudart papers are useful companion
-examples for testing the Phase 6 spectroscopy layer even if the first reaction
-paper does not report spectra.
+repository already contains a bounded CO oxidation adapter. Its candidate
+record now contains the abstract-reported temperature point, a preparation and
+composition observation, and a link to the reported reaction-domain claim.
+The record still has no spectrum and does not include the full paper's
+particle-size or conversion table. The Eischens and Delgass--Boudart papers are
+useful companion examples for testing the Phase 6 spectroscopy layer.
 
 ## Phase 6 — Evidence and uncertainty
 
@@ -441,10 +443,13 @@ hypothetical, or outside the formal scope, while retaining source and notes.
 Peak assignments now also expose an explicit sample-window predicate and a
 record-level coverage predicate. Chemical peak interpretation remains an
 evidence claim with confidence and basis rather than an automatic theorem.
-`Lean4Chemistry/Evidence/ComputationalEvidence.lean` now adds provenance-
-checked records for computational results and fitted parameters on top of the
-dimensional measurement intervals. Fitted records also retain the fitting
-method and software version.
+`Lean4chemistry/Evidence/PaperCaseStudy.lean` now stores characterization and
+spectral records alongside measurements. The Haruta candidate demonstrates an
+abstract-level temperature record and characterization observation, while its
+spectral list remains empty. `Lean4chemistry/Evidence/ComputationalEvidence.lean`
+now adds provenance-checked records for computational results and fitted
+parameters on top of the dimensional measurement intervals. Fitted records
+also retain the fitting method and software version.
 
 ## Optional Phase 7 — Quantum chemistry backend
 
@@ -498,6 +503,7 @@ Lean4chemistry/
 │   ├── Assumptions.lean
 │   ├── Characterization.lean
 │   ├── Measurements.lean
+│   ├── PaperCaseStudy.lean
 │   ├── PaperClaims.lean
 │   ├── Spectroscopy.lean
 │   ├── Uncertainty.lean

@@ -1,4 +1,5 @@
 import Lean4chemistry.Catalysis.COOxidation
+import Lean4chemistry.Evidence.Characterization
 import Lean4chemistry.Evidence.PaperClaims
 import Lean4chemistry.Evidence.PaperCaseStudy
 
@@ -14,8 +15,11 @@ while a reported mechanism statement remains explicitly unproved.
 
 namespace Lean4Chemistry.Catalysis.COOxidation
 
+open Lean4Chemistry.Evidence.Characterization
+open Lean4Chemistry.Evidence.Measurements
 open Lean4Chemistry.Evidence.PaperClaims
 open Lean4Chemistry.Evidence.PaperCaseStudies
+open Lean4Chemistry.Foundations.Units
 
 def carbonConservationClaim (s : State) (h : canReact s) : PaperClaim :=
   { label := "surface reaction preserves carbon"
@@ -72,6 +76,29 @@ def haruta1987Reference : PaperReference :=
 def attachHaruta1987Reference (claim : PaperClaim) : PaperClaim :=
   claim.withReference haruta1987Reference
 
+def haruta1987LowTemperature : Temperature :=
+  kelvin.measure 203.15
+
+def haruta1987TemperatureMeasurement : AnyEvidenceRecord :=
+  ⟨temperatureDim,
+    exactEvidence haruta1987LowTemperature .experimental
+      "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
+      "The abstract reports CO oxidation at temperatures as low as -70 °C. \
+      The reported point is converted to 203.15 K. The exact interval records the \
+      reported point, not an uncertainty estimate."⟩
+
+def haruta1987PreparationCharacterization : AnyCharacterizationRecord :=
+  { method := .other "coprecipitation and catalyst composition"
+    target := .phase .bulkSolid
+    kind := .experimental
+    status := .observation
+    confidence := .medium
+    observation := "The abstract reports coprecipitated ultra-fine gold particles with \
+      oxides of Fe, Co, or Ni."
+    source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
+    processing := "Manual transcription from the abstract. The full PDF and \
+      particle-size values were not reviewed." }
+
 def haruta1987CandidateClaims (s : State) (h : canReact s) : ClaimSet :=
   (conservationClaims s h).map attachHaruta1987Reference ++
     [attachHaruta1987Reference (reportedReactionDomainClaim s)]
@@ -81,9 +108,16 @@ def haruta1987CandidateCaseStudy
   { label := "Haruta et al. 1987 supported-gold CO oxidation candidate"
     references := [haruta1987Reference]
     assumptions := rateAssumptions A Rgas T
-    measurements := []
+    measurements := [haruta1987TemperatureMeasurement]
+    characterizations := [haruta1987PreparationCharacterization]
+    spectra := []
     claims := haruta1987CandidateClaims s h
-    measurementLinks := [] }
+    measurementLinks :=
+      [{ claim := attachHaruta1987Reference (reportedReactionDomainClaim s)
+         evidence := haruta1987TemperatureMeasurement
+         relation := .reports
+         notes := "The abstract-level low-temperature record is linked to the \
+           reported CO oxidation domain." }] }
 
 theorem haruta1987Candidate_claimReferencesComplete
     (A Rgas T : ℝ) (s : State) (h : canReact s) :
@@ -96,10 +130,20 @@ theorem haruta1987Candidate_claimReferencesComplete
   · rfl
   · rfl
 
-theorem haruta1987Candidate_measurements_are_empty
+theorem haruta1987Candidate_measurements_include_low_temperature
     (A Rgas T : ℝ) (s : State) (h : canReact s) :
-    (haruta1987CandidateCaseStudy A Rgas T s h).measurements = [] := by
+    (haruta1987CandidateCaseStudy A Rgas T s h).measurements =
+      [haruta1987TemperatureMeasurement] := by
   rfl
+
+theorem haruta1987Candidate_links_reference_claims
+    (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).linksReferenceClaims := by
+  intro link hlink
+  simp only [haruta1987CandidateCaseStudy, List.mem_singleton] at hlink ⊢
+  subst link
+  simp only [haruta1987CandidateClaims, List.mem_append, List.mem_map, List.mem_singleton]
+  exact Or.inr True.intro
 
 theorem conservationClaims_all_proved (s : State) (h : canReact s) :
     ∀ claim ∈ conservationClaims s h, claim.status = .proved := by
@@ -116,6 +160,8 @@ def paperCaseStudy (A Rgas T : ℝ) (s : State) (h : canReact s) : PaperCaseStud
     references := []
     assumptions := rateAssumptions A Rgas T
     measurements := []
+    characterizations := []
+    spectra := []
     claims := conservationClaims s h ++ [reportedReactionDomainClaim s]
     measurementLinks := [] }
 

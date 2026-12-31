@@ -169,6 +169,8 @@ example (claim : PaperClaim) :
        references := []
        assumptions := []
        measurements := []
+       characterizations := []
+       spectra := []
        claims := [claim]
        measurementLinks := [] } : PaperCaseStudy).claims = [claim] := by
   rfl
@@ -211,8 +213,17 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
   exact haruta1987Candidate_claimReferencesComplete A Rgas T s h
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
-    (haruta1987CandidateCaseStudy A Rgas T s h).measurements = [] := by
-  exact haruta1987Candidate_measurements_are_empty A Rgas T s h
+    (haruta1987CandidateCaseStudy A Rgas T s h).measurements =
+      [haruta1987TemperatureMeasurement] := by
+  exact haruta1987Candidate_measurements_include_low_temperature A Rgas T s h
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).spectra = [] := by
+  rfl
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).linksReferenceClaims := by
+  exact haruta1987Candidate_links_reference_claims A Rgas T s h
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     ¬ (paperCaseStudy A Rgas T s h).claimReferencesComplete := by
