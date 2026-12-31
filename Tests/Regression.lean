@@ -249,6 +249,13 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
   exact haruta1987Candidate_records_support_only_control A Rgas T s h
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).controlResultRecorded
+      .catalystFree .unreported := by
+  simp [PaperCaseStudy.controlResultRecorded, haruta1987CandidateCaseStudy,
+    haruta1987Controls, haruta1987CatalystFreeControl,
+    haruta1987SupportOnlyControl, haruta1987SubstrateOnlyControl]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).reactionAssessment.formalNature =
       .undetermined := by
   rfl
