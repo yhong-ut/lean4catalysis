@@ -138,7 +138,9 @@ remain to be implemented.
 The same module exposes atom and element composition projections for molecular
 graphs. It now also exposes an explicit optional typical-valence convention
 for H, C, and O, with unknown limits represented by `none`, plus a bridge from
-generic `ValenceBound` assumptions to the element-specific predicate.
+generic `ValenceBound` assumptions to the element-specific predicate. Weighted
+atom and isotope-element counts now have label-preservation invariance
+theorems for finite molecular graphs.
 
 ## Phase 2 — Multiphase surface model
 

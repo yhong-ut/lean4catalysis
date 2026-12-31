@@ -333,6 +333,34 @@ theorem elementCount_nonneg [Fintype V] [DecidableEq V] [DecidableEq E]
     (M : MolecularGraph V (Isotope E)) (e : E) :
     0 ≤ elementCount M e := Nat.zero_le _
 
+/-- A finite molecular graph count weighted by its atom labels. -/
+def weightedAtomCount [Fintype V] [DecidableEq V]
+    (M : MolecularGraph V A) (weight : A → ℕ) : ℕ :=
+  ∑ v, weight (M.atom v)
+
+theorem weightedAtomCount_eq_of_atom_eq [Fintype V] [DecidableEq V]
+    (M N : MolecularGraph V A) (weight : A → ℕ)
+    (hlabels : ∀ v, M.atom v = N.atom v) :
+    weightedAtomCount M weight = weightedAtomCount N weight := by
+  unfold weightedAtomCount
+  apply Finset.sum_congr rfl
+  intro v _
+  rw [hlabels v]
+
+/-- A finite isotopic molecule count weighted by its element labels. -/
+def weightedElementCount [Fintype V] [DecidableEq V]
+    (M : MolecularGraph V (Isotope E)) (weight : E → ℕ) : ℕ :=
+  ∑ v, weight (M.atom v).element
+
+theorem weightedElementCount_eq_of_element_eq [Fintype V] [DecidableEq V]
+    (M N : MolecularGraph V (Isotope E)) (weight : E → ℕ)
+    (hlabels : ∀ v, (M.atom v).element = (N.atom v).element) :
+    weightedElementCount M weight = weightedElementCount N weight := by
+  unfold weightedElementCount
+  apply Finset.sum_congr rfl
+  intro v _
+  rw [hlabels v]
+
 theorem bonded_iff_symmetric [Fintype V] [DecidableEq V]
     (M : MolecularGraph V A) (u v : V) :
     bonded M u v ↔ bonded M v u := by

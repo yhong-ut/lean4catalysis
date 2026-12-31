@@ -239,6 +239,16 @@ example [DecidableEq E] (M : IsotopicMolecule V E) (e : E) :
     0 ≤ elementCount M e := by
   exact elementCount_nonneg M e
 
+example (M N : MolecularGraph V A) (weight : A → ℕ)
+    (hlabels : ∀ v, M.atom v = N.atom v) :
+    weightedAtomCount M weight = weightedAtomCount N weight := by
+  exact weightedAtomCount_eq_of_atom_eq M N weight hlabels
+
+example [DecidableEq E] (M N : IsotopicMolecule V E) (weight : E → ℕ)
+    (hlabels : ∀ v, (M.atom v).element = (N.atom v).element) :
+    weightedElementCount M weight = weightedElementCount N weight := by
+  exact weightedElementCount_eq_of_element_eq M N weight hlabels
+
 example {T : Type} (G : SiteGraph V T)
     (s : SurfaceState (V := V) (A := A)) (u v : V) (a : A)
     (hlegal : canDiffuse G s u v a) :
