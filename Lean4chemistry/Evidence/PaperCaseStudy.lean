@@ -153,7 +153,7 @@ def PaperCaseStudy.reactionAuditRecorded (study : PaperCaseStudy) : Prop :=
     study.reactionAssessment.catalystRole ≠ .undetermined ∧
     study.reactionAssessment.catalyticEvidence.source ≠ "" ∧
     study.reactionAssessment.catalyticEvidence.notes ≠ "" ∧
-    study.controls ≠ []
+    study.controlKindRecorded .catalystFree
 
 def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
   study.assumptionsSatisfied ∧ study.claimReferencesComplete ∧

@@ -256,7 +256,9 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).reactionAuditRecorded := by
   simp [PaperCaseStudy.reactionAuditRecorded, haruta1987CandidateCaseStudy,
-    haruta1987ReactionAssessment, haruta1987Controls]
+    PaperCaseStudy.controlKindRecorded, haruta1987ReactionAssessment,
+    haruta1987Controls, haruta1987CatalystFreeControl,
+    haruta1987SupportOnlyControl, haruta1987SubstrateOnlyControl]
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).reactionAssessment.catalyticEvidence.stability =
