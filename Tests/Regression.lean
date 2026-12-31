@@ -259,6 +259,23 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     haruta1987ReactionAssessment, haruta1987Controls]
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).reactionAssessment.catalyticEvidence.stability =
+      .reported := by
+  rfl
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    let study := haruta1987CandidateCaseStudy A Rgas T s h
+    ¬ study.reactionAssessment.catalyticEvidence.turnover.isAvailable := by
+  simp [haruta1987CandidateCaseStudy, haruta1987ReactionAssessment,
+    CatalyticEvidenceStatus.isAvailable]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    let study := haruta1987CandidateCaseStudy A Rgas T s h
+    ¬ study.reactionAssessment.catalyticEvidence.nonConsumption.isAvailable := by
+  simp [haruta1987CandidateCaseStudy, haruta1987ReactionAssessment,
+    CatalyticEvidenceStatus.isAvailable]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     ¬ (paperCaseStudy A Rgas T s h).reactionAuditRecorded := by
   simp [PaperCaseStudy.reactionAuditRecorded, paperCaseStudy]
 

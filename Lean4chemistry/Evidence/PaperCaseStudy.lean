@@ -149,6 +149,10 @@ def PaperCaseStudy.catalyticClassificationGate (study : PaperCaseStudy) : Prop :
 def PaperCaseStudy.reactionAuditRecorded (study : PaperCaseStudy) : Prop :=
   study.reactionAssessment.source ≠ "" ∧
     study.reactionAssessment.basis ≠ "" ∧
+    study.reactionAssessment.catalystIdentity ≠ "" ∧
+    study.reactionAssessment.catalystRole ≠ .undetermined ∧
+    study.reactionAssessment.catalyticEvidence.source ≠ "" ∧
+    study.reactionAssessment.catalyticEvidence.notes ≠ "" ∧
     study.controls ≠ []
 
 def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
