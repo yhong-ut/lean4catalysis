@@ -294,8 +294,9 @@ the state argument. `Microkinetics.lean` now also provides a nonnegative-state
 predicate, an explicit Euler adapter, and a decay-bound theorem that preserves
 nonnegativity under a step-size condition. It also provides an `ODESolution`
 interface for supplied differentiable trajectories and a derivative-level
-conservation theorem. ODE existence, continuous-time positivity, and
-state-dependent paper laws remain follow-up work.
+conservation theorem. It also proves constancy of a conserved linear quantity
+along such a supplied trajectory. ODE existence, continuous-time positivity,
+and state-dependent paper laws remain follow-up work.
 
 ## Phase 5 — Paper adapters and formal case studies
 

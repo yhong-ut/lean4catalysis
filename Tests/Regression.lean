@@ -360,6 +360,12 @@ example {n m : ℕ} (R : RateLaw n m) (solution : ODESolution R)
     HasDerivAt (fun τ => ∑ i, weight i * solution.state τ i) 0 t := by
   exact solution.invariant_hasDerivAt weight hcon t
 
+example {n m : ℕ} (R : RateLaw n m) (solution : ODESolution R)
+    (weight : Fin n → ℝ) (hcon : IsConserved R weight) (t : ℝ) :
+    (∑ i, weight i * solution.state t i) =
+      ∑ i, weight i * solution.initialState i := by
+  exact solution.invariant_constant_of_isConserved weight hcon t
+
 example (A Rgas T : ℝ)
     (h : AssumptionLedger.Satisfies (rateAssumptions A Rgas T)) :
     0 ≤ A ∧ 0 < Rgas ∧ 0 < T := by

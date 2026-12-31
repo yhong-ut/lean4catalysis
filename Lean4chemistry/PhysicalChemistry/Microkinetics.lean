@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic
 
@@ -146,6 +147,20 @@ theorem ODESolution.invariant_hasDerivAt
   · funext τ
     simp only [Finset.sum_apply]
   · exact (vectorField_conserved R (solution.state t) weight hcon).symm
+
+theorem ODESolution.invariant_constant_of_isConserved
+    (solution : ODESolution (n := n) (m := m) R) (weight : Fin n → ℝ)
+    (hcon : IsConserved R weight) (t : ℝ) :
+    (∑ i, weight i * solution.state t i) =
+      ∑ i, weight i * solution.initialState i := by
+  have hdiff : Differentiable ℝ (fun τ => ∑ i, weight i * solution.state τ i) := by
+    intro τ
+    exact (solution.invariant_hasDerivAt weight hcon τ).differentiableAt
+  have hderiv : ∀ τ, deriv (fun x => ∑ i, weight i * solution.state x i) τ = 0 := by
+    intro τ
+    exact (solution.invariant_hasDerivAt weight hcon τ).deriv
+  have hconst := is_const_of_deriv_eq_zero hdiff hderiv t solution.initialTime
+  simpa [solution.initial_condition] using hconst
 
 theorem vectorField_conserved_of_zero_weight (R : RateLaw n m) (c : Concentration n) :
     ∑ i, (0 : ℝ) * vectorField R c i = 0 := by simp
