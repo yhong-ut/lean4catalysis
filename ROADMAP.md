@@ -88,8 +88,9 @@ studies**, supported by the evidence work in **Phase 6**.
   interface. ODE existence, uniqueness, and continuous-time positivity are
   still outside the current model.
 - **Phase 5** has the CO oxidation claim bundle and a paper case-study
-  container. A selected paper, citation, measured inputs, and linked evidence
-  are the next concrete deliverables.
+  container. A verified shortlist of classic papers is now documented below.
+  A selected paper, citation, measured inputs, and linked evidence are still
+  the next concrete deliverables.
 - **Phase 6** has measurement, characterization, spectroscopy, computational,
   fitted-parameter, and claim-status records. Instrument models, peak fitting,
   validated chemical assignments, and sensitivity reports remain incomplete.
@@ -362,6 +363,36 @@ The first case study should be a bounded mechanism such as CO oxidation,
 water-gas shift, ammonia synthesis, or hydrogen spillover. A case study is
 complete only when the formal assumptions and the paper's main derived
 claims can be read side by side.
+
+## Suggested classic paper case studies
+
+The following papers are candidate anchors for the first formal case studies.
+They cover adsorption, non-ideal kinetics, supported metals, structure
+sensitivity, spillover, and characterization or spectroscopy. The entries with
+DOIs were checked against Crossref metadata. The Temkin--Pyzhev entry keeps the
+printed volume and page range but is marked as a translation-sensitive record.
+No paper has been selected as the project anchor yet.
+
+| Candidate | Bibliographic record | Formalization target | Evidence and spectroscopy focus |
+| --- | --- | --- | --- |
+| Langmuir adsorption, 1916 | Irving Langmuir, “The Constitution and Fundamental Properties of Solids and Liquids. Part I. Solids,” *Journal of the American Chemical Society* **38** (1916), 2221--2295. [DOI 10.1021/ja02268a002](https://doi.org/10.1021/ja02268a002) | Monolayer adsorption, site occupancy, coverage, and the assumptions behind a Langmuir isotherm | Pressure and coverage measurements with explicit units and uncertainty |
+| Langmuir plane surfaces, 1918 | Irving Langmuir, “The Adsorption of Gases on Plane Surfaces of Glass, Mica and Platinum,” *Journal of the American Chemical Society* **40** (1918), 1361--1403. [DOI 10.1021/ja02242a004](https://doi.org/10.1021/ja02242a004) | Gas--surface exchange and adsorption data linked to a finite site model | Material identity, adsorption conditions, and reported surface observations |
+| Temkin--Pyzhev ammonia synthesis, 1940 | M. I. Temkin and V. Pyzhev, “Kinetics of Ammonia Synthesis on Promoted Iron Catalysts,” *Acta Physicochimica U.R.S.S.* **12** (1940), 327--356. The original Russian publication is commonly indexed as 1939, and the English translation record is used here. No DOI is assigned until a primary library record is checked. | Coverage-dependent adsorption heat, promoted-iron kinetics, and a non-ideal rate law | Ammonia rate measurements, promoter and catalyst-state records, and any reported phase or surface assignments |
+| Supported metals, 1969 | Michel Boudart, “Catalysis by Supported Metals,” *Advances in Catalysis* (1969), 153--166. [DOI 10.1016/S0360-0564(08)60271-0](https://doi.org/10.1016/S0360-0564(08)60271-0) | Metal dispersion, site density, support assumptions, and structure--activity bookkeeping | Particle-size, dispersion, chemisorption, and support-characterization records when reported |
+| Chemisorbed CO infrared spectroscopy, 1954 | R. P. Eischens, W. A. Pliskin, and S. A. Francis, “Infrared Spectra of Chemisorbed Carbon Monoxide,” *The Journal of Chemical Physics* **22**(10) (1954), 1786--1787. [DOI 10.1063/1.1739911](https://doi.org/10.1063/1.1739911) | Adsorbate-state records and the separation of spectral observation from peak assignment | Calibrated IR axis, peak windows, processing notes, and assignment confidence |
+| Mössbauer spectroscopy, 1969 | W. Nicholas Delgass and Michel Boudart, “Application of Mössbauer Spectroscopy to the Study of Adsorption and Catalysis,” *Catalysis Reviews* **2**(1) (1969), 129--160. [DOI 10.1080/01614946908066542](https://doi.org/10.1080/01614946908066542) | Characterization evidence for catalyst phases and adsorption states | Mössbauer energy axis, line-shape or peak records, provenance, and interpretation confidence |
+| Structure sensitivity, 1986 | Gabor A. Somorjai and Jose Carrazza, “Structure Sensitivity of Catalytic Reactions,” *Industrial & Engineering Chemistry Fundamentals* **25**(1) (1986), 63--69. [DOI 10.1021/i100021a009](https://doi.org/10.1021/i100021a009) | Facet or site-type assumptions, structure-sensitive rates, and model-to-paper claim links | Surface structure characterization and rate comparisons with tolerance-aware records |
+| Supported gold CO oxidation, 1987 | Masatake Haruta, Tetsuhiko Kobayashi, Hiroshi Sano, and Nobumasa Yamada, “Novel Gold Catalysts for the Oxidation of Carbon Monoxide at a Temperature far Below 0 °C,” *Chemistry Letters* **16**(2) (1987), 405--408. [DOI 10.1246/cl.1987.405](https://doi.org/10.1246/cl.1987.405) | The existing bounded CO oxidation adapter, supported-metal interfaces, and particle-size or support effects | CO conversion and temperature records, catalyst preparation metadata, and only the characterization methods reported by the selected source |
+| Spillover review, 1995 | W. Curtis Conner Jr. and John L. Falconer, “Spillover in Heterogeneous Catalysis,” *Chemical Reviews* **95**(3) (1995), 759--788. [DOI 10.1021/cr00035a014](https://doi.org/10.1021/cr00035a014) | Graph-based spillover transitions, support boundaries, and the distinction between mechanism evidence and hypothesis | Isotope exchange, adsorption or desorption measurements, and support characterization as reported |
+
+The best first candidate for the current code is the Haruta paper because the
+repository already contains a bounded CO oxidation adapter. That recommendation
+is a planning aid only. Before formalization starts, the case-study record must
+still receive a `PaperReference`, source-specific measurements, characterization
+or spectral records when present, and explicit links from those records to the
+claim bundle. The Eischens and Delgass--Boudart papers are useful companion
+examples for testing the Phase 6 spectroscopy layer even if the first reaction
+paper does not report spectra.
 
 ## Phase 6 — Evidence and uncertainty
 
