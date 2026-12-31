@@ -353,6 +353,9 @@ peak-fitting algorithms, and validated chemical assignments remain outside
 this first evidence layer. `Lean4chemistry/Evidence/PaperClaims.lean` records
 whether a paper-facing statement is proved, assumed, reported, fitted,
 hypothetical, or outside the formal scope, while retaining source and notes.
+Peak assignments now also expose an explicit sample-window predicate and a
+record-level coverage predicate. Chemical peak interpretation remains an
+evidence claim with confidence and basis rather than an automatic theorem.
 
 ## Optional Phase 7 — Quantum chemistry backend
 

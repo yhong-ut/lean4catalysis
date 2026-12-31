@@ -147,6 +147,12 @@ example (s : State) :
     (reportedReactionDomainClaim s).status = .reported := by
   rfl
 
+example {E S : Type} {d : Dimension} (assignment : PeakAssignment E S d) (spectrum : Spectrum d)
+    (sample : SpectralSample d) (hmem : sample ∈ spectrum.samples)
+    (hin : assignment.sampleInWindow spectrum sample) :
+    assignment.hasSample spectrum := by
+  exact PeakAssignment.hasSample_of_mem assignment spectrum sample hmem hin
+
 example (protonNumber : E → ℕ) (x : Isotope E)
     (hvalid : Isotope.Valid protonNumber x) :
     Isotope.neutronCount protonNumber x + protonNumber x.element = x.massNumber := by

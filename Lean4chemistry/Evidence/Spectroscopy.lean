@@ -81,11 +81,36 @@ structure PeakAssignment (E S : Type) (d : Dimension) where
   confidence : CharacterizationConfidence
   basis : String
 
+def PeakAssignment.sampleInWindow (assignment : PeakAssignment E S d)
+    (spectrum : Spectrum d) (sample : SpectralSample d) : Prop :=
+  assignment.window.contains (spectrum.sampleCoordinate sample)
+
+def PeakAssignment.hasSample (assignment : PeakAssignment E S d)
+    (spectrum : Spectrum d) : Prop :=
+  ∃ sample ∈ spectrum.samples, assignment.sampleInWindow spectrum sample
+
+theorem PeakAssignment.hasSample_of_mem
+    (assignment : PeakAssignment E S d) (spectrum : Spectrum d)
+    (sample : SpectralSample d) (hmem : sample ∈ spectrum.samples)
+    (hin : assignment.sampleInWindow spectrum sample) :
+    assignment.hasSample spectrum := by
+  exact ⟨sample, hmem, hin⟩
+
 structure SpectralRecord (E S : Type) (d : Dimension) where
   spectrum : Spectrum d
   characterization : CharacterizationRecord E S
   assignments : List (PeakAssignment E S d)
   spectroscopic : characterization.method.isSpectroscopic
+
+def SpectralRecord.assignmentsHaveSamples
+    (record : SpectralRecord E S d) : Prop :=
+  ∀ assignment ∈ record.assignments, assignment.hasSample record.spectrum
+
+theorem SpectralRecord.assignmentsHaveSamples_of_all
+    (record : SpectralRecord E S d)
+    (h : ∀ assignment ∈ record.assignments, assignment.hasSample record.spectrum) :
+    record.assignmentsHaveSamples :=
+  h
 
 theorem SpectralRecord.method_is_spectroscopic
     (record : SpectralRecord E S d) :
