@@ -65,6 +65,36 @@ Quantum chemistry is an optional input backend. It may depend on the lower
 layers, but the catalytic mechanism library must not depend on a complete
 quantum chemistry implementation.
 
+## Current implementation position
+
+The active delivery phase is **Phase 5 — Paper adapters and formal case
+studies**, supported by the evidence work in **Phase 6**.
+
+- **Phase 0** is substantially implemented. Builds, CI, regression tests,
+  assumption ledgers, typed claim statuses, citation fields, and AxiomAudit are
+  present. A concrete paper citation is still pending.
+- **Phase 1** is implemented for the current finite-dimensional scope. Units,
+  isotopes, molecular graphs, weighted graph invariants, and optional H/C/O
+  valence conventions are available. Broader element-specific chemistry is
+  still limited.
+- **Phase 2** has graph-based occupancy, adsorption, diffusion, spillover,
+  vacancy, defect, and capacity-preservation transitions. Lateral interactions
+  and richer site requirements remain future work.
+- **Phase 3** has a generic elementary-step runner, path bridges, barriers,
+  and a bounded CO oxidation adapter. Full mechanism equivalence, cycle, and
+  intermediate-necessity results are incomplete.
+- **Phase 4** has rate laws, detailed balance, dimensional Arrhenius wrappers,
+  discrete Euler positivity, and a supplied differentiable `ODESolution`
+  interface. ODE existence, uniqueness, and continuous-time positivity are
+  still outside the current model.
+- **Phase 5** has the CO oxidation claim bundle and a paper case-study
+  container. A selected paper, citation, measured inputs, and linked evidence
+  are the next concrete deliverables.
+- **Phase 6** has measurement, characterization, spectroscopy, computational,
+  fitted-parameter, and claim-status records. Instrument models, peak fitting,
+  validated chemical assignments, and sensitivity reports remain incomplete.
+- **Phase 7** is optional and has not started as a required dependency.
+
 ## Phase 0 — Infrastructure and conventions
 
 Deliverables
