@@ -100,6 +100,8 @@ claim bundle in `Lean4chemistry/Catalysis/COOxidationClaims.lean` that keeps
 proved conservation claims separate from a reported mechanism-domain claim.
 `PaperClaim` now has an optional typed `PaperReference`; the current adapter
 leaves it empty until a concrete paper citation is selected.
+`ClaimSet.byStatus` and its membership theorem support automated reports of
+claims grouped by proof and evidence status.
 
 ## Phase 1 — Reusable chemical and physical core
 

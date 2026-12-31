@@ -155,6 +155,10 @@ example (s : State) (h : canReact s) :
     (carbonConservationClaim s h).status = .proved := by
   rfl
 
+example (claim : PaperClaim) :
+    claim ∈ ClaimSet.byStatus [claim] claim.status := by
+  exact (ClaimSet.mem_byStatus_iff [claim] claim.status claim).mpr ⟨by simp, rfl⟩
+
 example (s : State) (h : canReact s) :
     (carbonConservationClaim s h).reference = none := by
   rfl

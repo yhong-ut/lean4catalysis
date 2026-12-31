@@ -65,6 +65,14 @@ def PaperClaim.withReference (claim : PaperClaim) (reference : PaperReference) :
 
 abbrev ClaimSet := List PaperClaim
 
+def ClaimSet.byStatus (claims : ClaimSet) (status : ClaimStatus) : ClaimSet :=
+  claims.filter (fun claim => claim.status = status)
+
+theorem ClaimSet.mem_byStatus_iff (claims : ClaimSet) (status : ClaimStatus)
+    (claim : PaperClaim) :
+    claim ∈ claims.byStatus status ↔ claim ∈ claims ∧ claim.status = status := by
+  simp [ClaimSet.byStatus]
+
 theorem ClaimEvidence.proof?_proved (statement : Prop) (proof : statement) :
     (ClaimEvidence.proved proof : ClaimEvidence statement).proof? = some ⟨proof⟩ := by
   rfl
