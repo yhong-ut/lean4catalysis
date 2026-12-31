@@ -88,9 +88,9 @@ studies**, supported by the evidence work in **Phase 6**.
   interface. ODE existence, uniqueness, and continuous-time positivity are
   still outside the current model.
 - **Phase 5** has the CO oxidation claim bundle and a paper case-study
-  container. A verified shortlist of classic papers is now documented below.
-  A selected paper, citation, measured inputs, and linked evidence are still
-  the next concrete deliverables.
+  container. A verified shortlist of classic papers is documented below, and
+  the Haruta 1987 candidate now has a DOI-backed citation in code. Measured
+  inputs and linked evidence are still the next concrete deliverables.
 - **Phase 6** has measurement, characterization, spectroscopy, computational,
   fitted-parameter, and claim-status records. Instrument models, peak fitting,
   validated chemical assignments, and sensitivity reports remain incomplete.
@@ -129,10 +129,13 @@ statuses and dependent evidence records, so only a `proved` claim carries a
 Lean proof of its proposition. The CO oxidation adapter now exposes a small
 claim bundle in `Lean4chemistry/Catalysis/COOxidationClaims.lean` that keeps
 proved conservation claims separate from a reported mechanism-domain claim.
-`PaperClaim` now has an optional typed `PaperReference`; the current adapter
-leaves it empty until a concrete paper citation is selected.
-The CO adapter also exposes a `PaperCaseStudy` instance with explicit empty
-references and measurements, so its incomplete review state is visible.
+`PaperClaim` now has an optional typed `PaperReference`; the generic adapter
+leaves it empty, while the Haruta 1987 candidate adapter supplies a DOI-backed
+reference. The CO adapter also exposes a `PaperCaseStudy` instance with
+explicit empty references and measurements, so its incomplete review state is
+visible. The Haruta candidate exposes a referenced claim set, while its
+measurement and measurement-link lists remain empty until source data are
+transcribed.
 `ClaimSet.byStatus` and its membership theorem support automated reports of
 claims grouped by proof and evidence status.
 `Lean4chemistry/Evidence/PaperCaseStudy.lean` now provides a container for
@@ -523,9 +526,9 @@ The first paper formalization is complete when:
 
 ## Immediate next steps
 
-1. Choose one concrete multiphase catalysis paper and attach its citation,
-   mechanism, measured inputs, and main claims to the CO-oxidation-style
-   adapter workflow.
+1. Decide whether to promote the Haruta 1987 candidate to the first selected
+   paper, then transcribe its mechanism, measured inputs, and main claims into
+   the CO-oxidation-style adapter workflow.
 2. Add element-specific valence semantics and weighted atom invariants where a
    selected paper needs them.
 3. Review the transition bridges so adsorption, diffusion, spillover, and

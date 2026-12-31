@@ -202,6 +202,18 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (paperCaseStudy A Rgas T s h).measurements = [] := by
   rfl
 
+example :
+    haruta1987Reference.doi = some "10.1246/cl.1987.405" := by
+  rfl
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).claimReferencesComplete := by
+  exact haruta1987Candidate_claimReferencesComplete A Rgas T s h
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).measurements = [] := by
+  exact haruta1987Candidate_measurements_are_empty A Rgas T s h
+
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     ¬ (paperCaseStudy A Rgas T s h).claimReferencesComplete := by
   exact paperCaseStudy_has_missing_reference A Rgas T s h
