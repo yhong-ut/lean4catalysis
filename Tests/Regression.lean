@@ -188,6 +188,9 @@ example :
       "Arrhenius model"
       "least-squares"
       "temperature sweep"
+      "bounded nonlinear least squares"
+      "SciPy"
+      "1.13"
       "confidence interval retained").evidence.kind = .fitted := by
   rfl
 

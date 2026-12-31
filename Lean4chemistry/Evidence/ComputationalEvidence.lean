@@ -55,6 +55,9 @@ structure FittedParameter (d : Dimension) where
   model : String
   objective : String
   dataset : String
+  fitMethod : String
+  software : String
+  version : String
   notes : String
   kind_is_fitted : evidence.kind = .fitted
 
@@ -63,7 +66,8 @@ def FittedParameter.contains (parameter : FittedParameter d)
   parameter.evidence.contains x
 
 def fittedParameter (interval : Interval d) (source description : String)
-    (model objective dataset notes : String) : FittedParameter d :=
+    (model objective dataset fitMethod software version notes : String) :
+    FittedParameter d :=
   { evidence :=
       { interval := interval
         kind := .fitted
@@ -72,6 +76,9 @@ def fittedParameter (interval : Interval d) (source description : String)
     model := model
     objective := objective
     dataset := dataset
+    fitMethod := fitMethod
+    software := software
+    version := version
     notes := notes
     kind_is_fitted := rfl }
 

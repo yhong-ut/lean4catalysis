@@ -360,7 +360,8 @@ record-level coverage predicate. Chemical peak interpretation remains an
 evidence claim with confidence and basis rather than an automatic theorem.
 `Lean4Chemistry/Evidence/ComputationalEvidence.lean` now adds provenance-
 checked records for computational results and fitted parameters on top of the
-dimensional measurement intervals.
+dimensional measurement intervals. Fitted records also retain the fitting
+method and software version.
 
 ## Optional Phase 7 — Quantum chemistry backend
 
