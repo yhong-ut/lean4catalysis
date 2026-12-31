@@ -173,6 +173,12 @@ example (claim : PaperClaim) :
            formalNature := .undetermined
            catalystIdentity := ""
            catalystRole := .undetermined
+           catalyticEvidence :=
+             { turnover := .unreported
+               stability := .unreported
+               nonConsumption := .unreported
+               source := ""
+               notes := "" }
            basis := ""
            source := ""
            confidence := .unreported }

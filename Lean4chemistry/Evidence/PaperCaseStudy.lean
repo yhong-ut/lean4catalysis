@@ -60,11 +60,30 @@ inductive ControlResult
   | unreported
   deriving DecidableEq, Repr
 
+inductive CatalyticEvidenceStatus
+  | measured
+  | reported
+  | inconclusive
+  | unreported
+  deriving DecidableEq, Repr
+
+def CatalyticEvidenceStatus.isAvailable : CatalyticEvidenceStatus → Prop
+  | .measured | .reported => True
+  | .inconclusive | .unreported => False
+
+structure CatalyticEvidence where
+  turnover : CatalyticEvidenceStatus
+  stability : CatalyticEvidenceStatus
+  nonConsumption : CatalyticEvidenceStatus
+  source : String
+  notes : String
+
 structure ReactionAssessment where
   reportedNature : ReactionNature
   formalNature : ReactionNature
   catalystIdentity : String
   catalystRole : CatalystRole
+  catalyticEvidence : CatalyticEvidence
   basis : String
   source : String
   confidence : CharacterizationConfidence
@@ -123,7 +142,9 @@ def PaperCaseStudy.controlResultRecorded
 def PaperCaseStudy.catalyticClassificationGate (study : PaperCaseStudy) : Prop :=
   study.reactionAssessment.formalNature = .catalytic ∧
     study.reactionAssessment.catalystRole = .catalyst ∧
-    study.controlResultRecorded .catalystFree .negative
+    study.controlResultRecorded .catalystFree .negative ∧
+    study.reactionAssessment.catalyticEvidence.turnover.isAvailable ∧
+    study.reactionAssessment.catalyticEvidence.nonConsumption.isAvailable
 
 def PaperCaseStudy.reactionAuditRecorded (study : PaperCaseStudy) : Prop :=
   study.reactionAssessment.source ≠ "" ∧

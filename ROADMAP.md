@@ -153,7 +153,9 @@ reported versus formal reaction nature, the proposed catalyst role, and a list
 of control experiments, with queries for control kinds and results. The Haruta
 candidate records catalyst-free, support-only, and substrate-only controls as
 `unreported`. It is reported as catalytic, while its formal classification
-remains undetermined and the initial catalytic gate does not pass.
+remains undetermined and the initial catalytic gate does not pass. Its abstract
+reports stability in a moistened gas atmosphere, but turnover and non-
+consumption evidence remain `unreported`.
 
 ## Phase 1 — Reusable chemical and physical core
 
@@ -373,7 +375,9 @@ The initial catalytic-classification gate requires a formal catalytic status, a
 catalyst role, and a negative catalyst-free control. This gate is an audit
 checkpoint rather than a complete proof of a catalytic cycle. Turnover,
 catalyst stability, and any stoichiometric consumption still require their own
-evidence.
+evidence. The audit therefore records turnover, stability, and
+non-consumption separately. Reported stability alone does not establish
+turnover or prove that the catalyst is not consumed.
 
 Each paper is formalized through the same sequence.
 

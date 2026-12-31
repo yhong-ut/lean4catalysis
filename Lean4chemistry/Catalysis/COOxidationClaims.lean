@@ -104,6 +104,13 @@ def haruta1987ReactionAssessment : ReactionAssessment :=
     formalNature := .undetermined
     catalystIdentity := "ultra-fine gold particles with oxides of Fe, Co, or Ni"
     catalystRole := .catalyst
+    catalyticEvidence :=
+      { turnover := .unreported
+        stability := .reported
+        nonConsumption := .unreported
+        source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
+        notes := "The abstract reports stability in a moistened gas atmosphere, but does not \
+          establish turnover or non-consumption." }
     basis := "The abstract calls the materials gold catalysts, but catalyst-free and \
       support-only controls were not available."
     source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
@@ -222,6 +229,13 @@ def paperCaseStudy (A Rgas T : ℝ) (s : State) (h : canReact s) : PaperCaseStud
         formalNature := .undetermined
         catalystIdentity := "not supplied by the generic adapter"
         catalystRole := .undetermined
+        catalyticEvidence :=
+          { turnover := .unreported
+            stability := .unreported
+            nonConsumption := .unreported
+            source := "CO oxidation adapter"
+            notes := "No paper-specific turnover, stability, or non-consumption evidence \
+              is supplied." }
         basis := "The generic adapter has no paper-specific catalyst or control records."
         source := "CO oxidation adapter"
         confidence := .unreported }
