@@ -102,6 +102,9 @@ proved conservation claims separate from a reported mechanism-domain claim.
 leaves it empty until a concrete paper citation is selected.
 `ClaimSet.byStatus` and its membership theorem support automated reports of
 claims grouped by proof and evidence status.
+`Lean4chemistry/Evidence/PaperCaseStudy.lean` now provides a container for
+references, assumption ledgers, dimensional measurements, and claim bundles,
+including a predicate for checking that every claim has a citation.
 
 ## Phase 1 — Reusable chemical and physical core
 

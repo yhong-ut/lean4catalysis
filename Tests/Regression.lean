@@ -30,6 +30,7 @@ open Lean4Chemistry.Evidence.Assumptions
 open Lean4Chemistry.Evidence.Characterization
 open Lean4Chemistry.Evidence.ComputationalEvidence
 open Lean4Chemistry.Evidence.Measurements
+open Lean4Chemistry.Evidence.PaperCaseStudies
 open Lean4Chemistry.Evidence.PaperClaims
 open Lean4Chemistry.Evidence.Spectroscopy
 open Lean4Chemistry.PhysicalChemistry.Microkinetics
@@ -158,6 +159,14 @@ example (s : State) (h : canReact s) :
 example (claim : PaperClaim) :
     claim ∈ ClaimSet.byStatus [claim] claim.status := by
   exact (ClaimSet.mem_byStatus_iff [claim] claim.status claim).mpr ⟨by simp, rfl⟩
+
+example (claim : PaperClaim) :
+    ({ label := "case study"
+       references := []
+       assumptions := []
+       measurements := []
+       claims := [claim] } : PaperCaseStudy).claims = [claim] := by
+  rfl
 
 example (s : State) (h : canReact s) :
     (carbonConservationClaim s h).reference = none := by
