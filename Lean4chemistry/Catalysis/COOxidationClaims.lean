@@ -117,6 +117,25 @@ def haruta1987CatalystFreeControl : ControlExperiment :=
     notes := "The full paper must be checked before formally classifying the reaction as \
       catalytic." }
 
+def haruta1987SupportOnlyControl : ControlExperiment :=
+  { kind := .supportOnly
+    result := .unreported
+    observation := "The accessible abstract does not report a support-only control."
+    source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
+    notes := "No support-only result is inferred from the catalyst composition statement." }
+
+def haruta1987SubstrateOnlyControl : ControlExperiment :=
+  { kind := .substrateOnly
+    result := .unreported
+    observation := "The accessible abstract does not report a substrate-only control."
+    source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
+    notes := "The full paper must be checked for the feed-only experiment." }
+
+def haruta1987Controls : List ControlExperiment :=
+  [ haruta1987CatalystFreeControl
+  , haruta1987SupportOnlyControl
+  , haruta1987SubstrateOnlyControl ]
+
 def haruta1987CandidateClaims (s : State) (h : canReact s) : ClaimSet :=
   (conservationClaims s h).map attachHaruta1987Reference ++
     [attachHaruta1987Reference (reportedReactionDomainClaim s)]
@@ -127,7 +146,7 @@ def haruta1987CandidateCaseStudy
     references := [haruta1987Reference]
     assumptions := rateAssumptions A Rgas T
     reactionAssessment := haruta1987ReactionAssessment
-    controls := [haruta1987CatalystFreeControl]
+    controls := haruta1987Controls
     measurements := [haruta1987TemperatureMeasurement]
     characterizations := [haruta1987PreparationCharacterization]
     spectra := []
@@ -169,7 +188,20 @@ theorem haruta1987Candidate_records_catalyst_free_control
     (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).controlKindRecorded .catalystFree := by
   exact ⟨haruta1987CatalystFreeControl, by
-    simp [haruta1987CandidateCaseStudy], rfl⟩
+    simp [haruta1987CandidateCaseStudy, haruta1987Controls], rfl⟩
+
+theorem haruta1987Candidate_records_support_only_control
+    (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).controlKindRecorded .supportOnly := by
+  exact ⟨haruta1987SupportOnlyControl, by
+    simp [haruta1987CandidateCaseStudy, haruta1987Controls], rfl⟩
+
+theorem haruta1987Candidate_catalytic_gate_not_passed
+    (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    ¬ (haruta1987CandidateCaseStudy A Rgas T s h).catalyticClassificationGate := by
+  intro hgate
+  have hformal := hgate.1
+  simp [haruta1987CandidateCaseStudy, haruta1987ReactionAssessment] at hformal
 
 theorem conservationClaims_all_proved (s : State) (h : canReact s) :
     ∀ claim ∈ conservationClaims s h, claim.status = .proved := by

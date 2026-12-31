@@ -239,6 +239,10 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
   exact haruta1987Candidate_records_catalyst_free_control A Rgas T s h
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).controlKindRecorded .supportOnly := by
+  exact haruta1987Candidate_records_support_only_control A Rgas T s h
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).reactionAssessment.formalNature =
       .undetermined := by
   rfl
@@ -246,11 +250,15 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).reactionAuditRecorded := by
   simp [PaperCaseStudy.reactionAuditRecorded, haruta1987CandidateCaseStudy,
-    haruta1987ReactionAssessment]
+    haruta1987ReactionAssessment, haruta1987Controls]
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     ¬ (paperCaseStudy A Rgas T s h).reactionAuditRecorded := by
   simp [PaperCaseStudy.reactionAuditRecorded, paperCaseStudy]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    ¬ (haruta1987CandidateCaseStudy A Rgas T s h).catalyticClassificationGate := by
+  exact haruta1987Candidate_catalytic_gate_not_passed A Rgas T s h
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     ¬ (paperCaseStudy A Rgas T s h).claimReferencesComplete := by

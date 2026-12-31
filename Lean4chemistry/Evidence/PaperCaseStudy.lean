@@ -115,6 +115,16 @@ def PaperCaseStudy.controlKindRecorded
     (study : PaperCaseStudy) (kind : ControlExperimentKind) : Prop :=
   ∃ control ∈ study.controls, control.kind = kind
 
+def PaperCaseStudy.controlResultRecorded
+    (study : PaperCaseStudy) (kind : ControlExperimentKind)
+    (result : ControlResult) : Prop :=
+  ∃ control ∈ study.controls, control.kind = kind ∧ control.result = result
+
+def PaperCaseStudy.catalyticClassificationGate (study : PaperCaseStudy) : Prop :=
+  study.reactionAssessment.formalNature = .catalytic ∧
+    study.reactionAssessment.catalystRole = .catalyst ∧
+    study.controlResultRecorded .catalystFree .negative
+
 def PaperCaseStudy.reactionAuditRecorded (study : PaperCaseStudy) : Prop :=
   study.reactionAssessment.source ≠ "" ∧
     study.reactionAssessment.basis ≠ "" ∧

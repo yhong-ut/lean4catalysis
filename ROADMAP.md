@@ -150,9 +150,10 @@ Measurement records can now be linked to typed claims with an explicit
 supports/reports/calibrates/contradicts relation, and case studies can check
 that every link points to one of their claims. `PaperCaseStudy` also records a
 reported versus formal reaction nature, the proposed catalyst role, and a list
-of control experiments. The Haruta candidate is reported as catalytic, while
-its formal classification remains undetermined because the accessible abstract
-does not report a catalyst-free blank or support-only control.
+of control experiments, with queries for control kinds and results. The Haruta
+candidate records catalyst-free, support-only, and substrate-only controls as
+`unreported`. It is reported as catalytic, while its formal classification
+remains undetermined and the initial catalytic gate does not pass.
 
 ## Phase 1 — Reusable chemical and physical core
 
@@ -367,6 +368,12 @@ is recorded as `unreported`. A paper's use of the word catalyst does not by
 itself set the formal reaction classification to catalytic. The formal status
 can remain `undetermined` until turnover evidence and suitable controls are
 available.
+
+The initial catalytic-classification gate requires a formal catalytic status, a
+catalyst role, and a negative catalyst-free control. This gate is an audit
+checkpoint rather than a complete proof of a catalytic cycle. Turnover,
+catalyst stability, and any stoichiometric consumption still require their own
+evidence.
 
 Each paper is formalized through the same sequence.
 
