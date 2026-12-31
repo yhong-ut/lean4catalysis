@@ -350,6 +350,16 @@ example {n m : ℕ} (R : RateLaw n m) (c : Concentration n)
     NonnegativeState (eulerStep R dt c) := by
   exact eulerStep_nonnegative_of_decayBound R c dt bound hc hdt hstep hdecay
 
+example {n m : ℕ} (R : RateLaw n m) (solution : ODESolution R)
+    (weight : Fin n → ℝ) (hcon : IsConserved R weight) :
+    solution.hasConservedDerivative weight := by
+  exact solution.hasConservedDerivative_of_isConserved weight hcon
+
+example {n m : ℕ} (R : RateLaw n m) (solution : ODESolution R)
+    (weight : Fin n → ℝ) (hcon : IsConserved R weight) (t : ℝ) :
+    HasDerivAt (fun τ => ∑ i, weight i * solution.state τ i) 0 t := by
+  exact solution.invariant_hasDerivAt weight hcon t
+
 example (A Rgas T : ℝ)
     (h : AssumptionLedger.Satisfies (rateAssumptions A Rgas T)) :
     0 ≤ A ∧ 0 < Rgas ∧ 0 < T := by

@@ -1,4 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Tactic
 
@@ -36,6 +38,27 @@ ODE solution.
 def eulerStep (R : RateLaw n m) (dt : ℝ) (c : Concentration n) :
     Concentration n :=
   fun i => c i + dt * vectorField R c i
+
+/-- A differentiable trajectory satisfying a microkinetic ODE pointwise.
+
+This structure is an interface for a supplied trajectory. It does not prove
+that a trajectory exists or is unique for a given rate law.
+-/
+structure ODESolution (R : RateLaw n m) where
+  state : ℝ → Concentration n
+  initialTime : ℝ
+  initialState : Concentration n
+  initial_condition : state initialTime = initialState
+  derivative : ∀ t i,
+    HasDerivAt (fun τ => state τ i) (vectorField R (state t) i) t
+
+def ODESolution.isNonnegative
+    (solution : ODESolution (n := n) (m := m) R) : Prop :=
+  ∀ t, NonnegativeState (solution.state t)
+
+def ODESolution.hasConservedDerivative
+    (solution : ODESolution (n := n) (m := m) R) (weight : Fin n → ℝ) : Prop :=
+  ∀ t, ∑ i, weight i * vectorField R (solution.state t) i = 0
 
 /-- A linear lower bound on every component of a vector field. -/
 def DecayBound (R : RateLaw n m) (bound : ℝ) : Prop :=
@@ -100,6 +123,29 @@ theorem vectorField_conserved (R : RateLaw n m) (c : Concentration n)
                 (Finset.mul_sum (Finset.univ : Finset (Fin n))
                   (fun i => weight i * (R.stoich j i : ℝ)) (R.rate c j)).symm
         _ = 0 := by rw [h, mul_zero]
+
+theorem ODESolution.hasConservedDerivative_of_isConserved
+    (solution : ODESolution (n := n) (m := m) R) (weight : Fin n → ℝ)
+    (hcon : IsConserved R weight) :
+    solution.hasConservedDerivative weight := by
+  intro t
+  exact vectorField_conserved R (solution.state t) weight hcon
+
+theorem ODESolution.invariant_hasDerivAt
+    (solution : ODESolution (n := n) (m := m) R) (weight : Fin n → ℝ)
+    (hcon : IsConserved R weight) (t : ℝ) :
+    HasDerivAt
+      (fun τ => ∑ i, weight i * solution.state τ i) 0 t := by
+  have hcomponents : ∀ i ∈ (Finset.univ : Finset (Fin n)),
+      HasDerivAt (fun τ => weight i * solution.state τ i)
+        (weight i * vectorField R (solution.state t) i) t := by
+    intro i _
+    exact (solution.derivative t i).const_mul (weight i)
+  have hsum := HasDerivAt.sum hcomponents
+  convert hsum using 1
+  · funext τ
+    simp only [Finset.sum_apply]
+  · exact (vectorField_conserved R (solution.state t) weight hcon).symm
 
 theorem vectorField_conserved_of_zero_weight (R : RateLaw n m) (c : Concentration n) :
     ∑ i, (0 : ℝ) * vectorField R c i = 0 := by simp

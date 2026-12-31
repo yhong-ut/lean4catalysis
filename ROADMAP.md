@@ -292,8 +292,10 @@ the legacy `speciesRate`. Balanced legacy steps also produce a microkinetic
 `IsConserved` weight through this adapter. The adapter deliberately ignores
 the state argument. `Microkinetics.lean` now also provides a nonnegative-state
 predicate, an explicit Euler adapter, and a decay-bound theorem that preserves
-nonnegativity under a step-size condition. ODE existence, continuous-time
-positivity, and state-dependent paper laws remain follow-up work.
+nonnegativity under a step-size condition. It also provides an `ODESolution`
+interface for supplied differentiable trajectories and a derivative-level
+conservation theorem. ODE existence, continuous-time positivity, and
+state-dependent paper laws remain follow-up work.
 
 ## Phase 5 — Paper adapters and formal case studies
 
@@ -453,9 +455,9 @@ The first paper formalization is complete when:
 3. Review the transition bridges so adsorption, diffusion, spillover, and
    defects share the validated graph-based occupancy transitions without
    breaking their legacy path APIs.
-4. Separate the remaining discrete extent-based rate examples from the
-   state-dependent rate laws and continuous-time vector fields, building on
-   the discrete positivity bridge already in `Microkinetics.lean`.
+4. Use the `ODESolution` interface to separate supplied continuous-time
+   trajectories from existence and uniqueness theorems, then develop
+   positivity and invariant results under explicit analytic assumptions.
 5. Expand the assumption ledger and review the axiom audit for each paper
    adapter.
 6. Connect spectral and computational evidence records to the selected paper's
