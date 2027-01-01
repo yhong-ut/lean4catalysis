@@ -304,6 +304,15 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     haruta1987BoundedMechanism]
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).hasMechanismRecord := by
+  simp [PaperCaseStudy.hasMechanismRecord, haruta1987CandidateCaseStudy,
+    haruta1987BoundedMechanism]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    ¬ (paperCaseStudy A Rgas T s h).hasMechanismRecord := by
+  simp [PaperCaseStudy.hasMechanismRecord, paperCaseStudy]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).controlKindRecorded .catalystFree := by
   exact haruta1987Candidate_records_catalyst_free_control A Rgas T s h
 

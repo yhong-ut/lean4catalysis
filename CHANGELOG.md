@@ -19,6 +19,7 @@ release yet.
   stage before mechanism and evidence checks.
 - Added mechanism records with explicit phases, site assumptions, model
   domains, and provenance for paper adapters.
+- Required review-ready paper cases to contain at least one mechanism record.
 - Added the Apache-2.0 license, package author metadata, and project-wide
   copyright headers with the header-style linter enabled.
 - Made case-study review readiness require claim links for every recorded

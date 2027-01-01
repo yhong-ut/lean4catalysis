@@ -232,7 +232,8 @@ from the later mechanism, evidence, and claim-link checks.
 Paper cases now also carry mechanism records with explicit phases, site
 assumptions, model domain, provenance, and notes. The Haruta adapter records
 its surface-only bounded model and states the gas-phase and site-geometry
-limitations directly.
+limitations directly. Review readiness now requires at least one mechanism
+record, so an empty mechanism cannot pass by vacuous list checks.
 
 ## Phase 1 — Reusable chemical and physical core
 

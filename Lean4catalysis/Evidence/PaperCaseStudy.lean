@@ -241,6 +241,9 @@ def PaperCaseStudy.mechanismRecordsComplete (study : PaperCaseStudy) : Prop :=
       mechanism.siteAssumptions ≠ [] ∧ mechanism.domain ≠ "" ∧
       mechanism.notes ≠ ""
 
+def PaperCaseStudy.hasMechanismRecord (study : PaperCaseStudy) : Prop :=
+  study.mechanisms ≠ []
+
 /- The reaction-audit stage can be complete even when the formal catalytic
    classification remains undetermined. -/
 def PaperCaseStudy.reactionAuditReady (study : PaperCaseStudy) : Prop :=
@@ -335,6 +338,7 @@ def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
     study.measurementSourcesRecorded ∧
     study.characterizationSourcesRecorded ∧
     study.characterizationRecordsComplete ∧
+    study.hasMechanismRecord ∧
     study.mechanismSourcesRecorded ∧
     study.mechanismRecordsComplete ∧
     study.spectralSourcesRecorded ∧ study.spectralRecordsComplete ∧
