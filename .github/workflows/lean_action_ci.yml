@@ -5,15 +5,38 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+# A new commit supersedes an older run on the same branch. This also prevents
+# a stalled documentation deployment from occupying the workflow indefinitely.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Keep the default token permissions minimal. The documentation job below
+# declares the extra permissions it needs for GitHub Pages deployment.
 permissions:
   contents: read # Read access to repository contents
-  pages: write # Write access to GitHub Pages
-  id-token: write # Write access to ID tokens
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+
+  docs:
+    name: Build and deploy documentation
+    needs: build
+    # Publishing is limited to the default branch. Pull requests and feature
+    # branch pushes still get the Lean build without trying to deploy Pages.
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
 
     steps:
       - uses: actions/checkout@v7
