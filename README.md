@@ -21,17 +21,25 @@ The current implementation covers the following areas.
 - Species, phases, molecular graphs, stoichiometry, and conservation
 - Finite site graphs, occupancy, adsorption, desorption, diffusion,
   spillover, and vacancy transitions
-- Elementary-step paths and a bounded CO-oxidation adapter
+- Elementary-step paths, bounded CO oxidation, and finite surface-capacity
+  bounds
 - Rate laws, detailed balance, dimensional Arrhenius wrappers, and supplied
   differentiable ODE trajectories
-- Measurements, uncertainty intervals, characterization, spectroscopy,
-  computational evidence, fitted parameters, and paper-claim status
+- Reaction-audit records for catalyst identity, catalyst role, and core
+  control experiments
+- Mechanism records with phase and site assumptions, claim links, measurements,
+  uncertainty intervals, characterization, spectroscopy, computational
+  evidence, fitted parameters, and paper-claim status
 
-The first paper-facing candidate is Haruta et al. (1987), supported by a
-bounded CO-oxidation model. Its current record deliberately contains only
-source-located abstract-level data and does not treat the paper as fully
-formalized. Missing conversion, particle-size, turnover, blank-control,
-spectral, and computational records remain open work.
+The provisional first paper anchor is Haruta et al. (1987), supported by a
+bounded CO-oxidation model. Its record deliberately contains only
+source-located abstract-level data. The catalyst-free, support-only, and
+substrate-only controls are recorded as `unreported` when the accessible
+source does not provide a result. The formal catalytic classification remains
+`undetermined`. The bounded forward-and-reverse surface path is a proved
+model-derived claim, not a complete transcription of the paper's mechanism.
+Missing conversion, particle-size, turnover, spectral, and computational
+records remain open work.
 
 ## Build and test
 
@@ -56,6 +64,8 @@ import Lean4catalysis
 
 #check Lean4Catalysis.Foundations.Units.Unit
 #check Lean4Catalysis.Catalysis.COOxidation.atomInvariant_conserved
+#check Lean4Catalysis.Catalysis.COOxidation.boundedSurfaceMechanism_restores_state
+#check Lean4Catalysis.Catalysis.COOxidation.capacityBound
 ```
 
 The source tree is organized by layer.
@@ -67,6 +77,25 @@ The source tree is organized by layer.
 | `Lean4catalysis/PhysicalChemistry` | Thermodynamics, kinetics, detailed balance, and microkinetics |
 | `Lean4catalysis/Evidence` | Assumptions, claims, measurements, characterization, spectra, and provenance |
 | `Tests` | Regression checks and the selected-theorem AxiomAudit |
+
+## Paper review workflow
+
+Each paper adapter follows the same staged review.
+
+1. Record whether the reported conversion is catalytic, stoichiometric, mixed,
+   or still undetermined. Record the proposed catalyst role and the
+   catalyst-free, support-only, and substrate-only controls.
+2. Define the phases, site assumptions, mechanism domain, and model limits.
+3. Record assumptions, measurements, characterization, spectra, computations,
+   and fitted parameters with source provenance and processing notes.
+4. Prove only the consequences of the encoded model, such as conservation,
+   valid paths, capacity bounds, and state restoration.
+5. Link each model and evidence record to the relevant paper claim, then keep
+   reported, fitted, assumed, hypothetical, and proved statuses distinct.
+
+An `unreported` control result is a recorded absence of source information. It
+does not count as a negative control and cannot pass the catalytic
+classification gate.
 
 ## Evidence discipline
 
