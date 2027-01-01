@@ -192,6 +192,10 @@ def PaperCaseStudy.spectralSourcesRecorded (study : PaperCaseStudy) : Prop :=
       record.2.characterization.source ≠ "" ∧
       record.2.characterization.sourceKind.isKnown
 
+def PaperCaseStudy.claimSourcesRecorded (study : PaperCaseStudy) : Prop :=
+  ∀ claim ∈ study.claims,
+    claim.source ≠ "" ∧ claim.sourceKind.isKnown
+
 def PaperCaseStudy.linksReferenceClaims (study : PaperCaseStudy) : Prop :=
   ∀ link ∈ study.measurementLinks, link.claim ∈ study.claims
 
@@ -206,7 +210,8 @@ def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
     study.reactionAuditRecorded ∧ study.linksReferenceClaims ∧
     study.linksReferenceCharacterizations ∧ study.linksReferenceSpectra ∧
     study.controlSourcesRecorded ∧ study.measurementSourcesRecorded ∧
-    study.characterizationSourcesRecorded ∧ study.spectralSourcesRecorded
+    study.characterizationSourcesRecorded ∧ study.spectralSourcesRecorded ∧
+    study.claimSourcesRecorded
 
 theorem PaperCaseStudy.claimsByStatus_mem_iff
     (study : PaperCaseStudy) (status : ClaimStatus) (claim : PaperClaim) :
