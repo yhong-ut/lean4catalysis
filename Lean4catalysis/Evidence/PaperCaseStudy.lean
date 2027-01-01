@@ -220,6 +220,13 @@ def PaperCaseStudy.controlRecordsComplete (study : PaperCaseStudy) : Prop :=
   ∀ control ∈ study.controls,
     control.observation ≠ "" ∧ control.notes ≠ ""
 
+/- The reaction-audit stage can be complete even when the formal catalytic
+   classification remains undetermined. -/
+def PaperCaseStudy.reactionAuditReady (study : PaperCaseStudy) : Prop :=
+  study.reactionAuditRecorded ∧
+    study.controlSourcesRecorded ∧
+    study.controlRecordsComplete
+
 def PaperCaseStudy.measurementSourcesRecorded (study : PaperCaseStudy) : Prop :=
   ∀ record ∈ study.measurements,
     record.2.source ≠ "" ∧ record.2.sourceKind.isKnown
@@ -296,7 +303,7 @@ def PaperCaseStudy.fittedParametersHaveClaimLinks (study : PaperCaseStudy) : Pro
 def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
   study.assumptionsSatisfied ∧ study.assumptionSourcesRecorded ∧
     study.claimReferencesComplete ∧
-    study.reactionAuditRecorded ∧ study.linksReferenceClaims ∧
+    study.reactionAuditReady ∧ study.linksReferenceClaims ∧
     study.linksReferenceCharacterizations ∧ study.linksReferenceSpectra ∧
     study.linksReferenceComputations ∧ study.linksReferenceFittedParameters ∧
     study.measurementsHaveClaimLinks ∧
@@ -304,7 +311,6 @@ def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
     study.spectraHaveClaimLinks ∧
     study.computationsHaveClaimLinks ∧
     study.fittedParametersHaveClaimLinks ∧
-    study.controlSourcesRecorded ∧ study.controlRecordsComplete ∧
     study.measurementSourcesRecorded ∧
     study.characterizationSourcesRecorded ∧
     study.characterizationRecordsComplete ∧

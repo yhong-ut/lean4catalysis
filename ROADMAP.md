@@ -227,6 +227,8 @@ also requires a recorded catalyst identity and role, evidence provenance,
 evidence notes, and all three core controls catalyst-free, support-only, and
 substrate-only before the audit is considered complete. Each control can still
 be recorded as `unreported`.
+The separate `reactionAuditReady` predicate isolates this first-stage review
+from the later mechanism, evidence, and claim-link checks.
 
 ## Phase 1 — Reusable chemical and physical core
 

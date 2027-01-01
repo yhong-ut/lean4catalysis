@@ -326,6 +326,24 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     EvidenceSourceKind.isKnown]
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).reactionAuditReady := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact by
+      simp [PaperCaseStudy.reactionAuditRecorded, haruta1987CandidateCaseStudy,
+        PaperCaseStudy.coreControlsRecorded, PaperCaseStudy.controlsRecordKinds,
+        PaperCaseStudy.coreControlKinds, PaperCaseStudy.controlKindRecorded,
+        haruta1987ReactionAssessment, haruta1987Controls,
+        haruta1987CatalystFreeControl, haruta1987SupportOnlyControl,
+        haruta1987SubstrateOnlyControl, EvidenceSourceKind.isKnown]
+  · simp [PaperCaseStudy.controlSourcesRecorded, haruta1987CandidateCaseStudy,
+      haruta1987Controls, haruta1987CatalystFreeControl,
+      haruta1987SupportOnlyControl, haruta1987SubstrateOnlyControl,
+      EvidenceSourceKind.isKnown]
+  · simp [PaperCaseStudy.controlRecordsComplete, haruta1987CandidateCaseStudy,
+      haruta1987Controls, haruta1987CatalystFreeControl,
+      haruta1987SupportOnlyControl, haruta1987SubstrateOnlyControl]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).controlSourcesRecorded := by
   simp [PaperCaseStudy.controlSourcesRecorded, haruta1987CandidateCaseStudy,
     haruta1987Controls, haruta1987CatalystFreeControl,
