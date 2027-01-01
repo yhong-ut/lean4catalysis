@@ -238,6 +238,9 @@ Mechanism records also require claim links, making the connection from a
 bounded model to a paper-facing claim explicit.
 All six evidence-link families now require nonempty review notes in addition
 to target and claim membership checks.
+The catalytic classification gate now depends on `reactionAuditReady`, so a
+negative blank result cannot pass when the surrounding audit records are
+incomplete.
 The CO adapter now exposes a valid forward-and-reverse surface path with
 atom-invariant preservation and state restoration. It remains a bounded
 reversible pair, not a claim that the paper's full catalytic cycle has been

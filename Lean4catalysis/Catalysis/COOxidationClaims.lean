@@ -339,7 +339,7 @@ theorem haruta1987Candidate_catalytic_gate_not_passed
     (A Rgas T : ℝ) (s : State) (h : canReact s) :
     ¬ (haruta1987CandidateCaseStudy A Rgas T s h).catalyticClassificationGate := by
   intro hgate
-  have hformal := hgate.1
+  have hformal := hgate.2.1
   simp [haruta1987CandidateCaseStudy, haruta1987ReactionAssessment] at hformal
 
 theorem conservationClaims_all_proved (s : State) (h : canReact s) :

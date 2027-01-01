@@ -96,7 +96,9 @@ Each paper adapter follows the same staged review.
 
 An `unreported` control result is a recorded absence of source information. It
 does not count as a negative control and cannot pass the catalytic
-classification gate.
+classification gate. The catalytic classification gate also requires the
+reaction audit itself to be complete before it evaluates turnover,
+non-consumption, and the negative blank result.
 
 ## Evidence discipline
 

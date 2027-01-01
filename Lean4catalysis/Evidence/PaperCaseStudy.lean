@@ -212,13 +212,6 @@ def PaperCaseStudy.controlResultRecorded
     (result : ControlResult) : Prop :=
   ∃ control ∈ study.controls, control.kind = kind ∧ control.result = result
 
-def PaperCaseStudy.catalyticClassificationGate (study : PaperCaseStudy) : Prop :=
-  study.reactionAssessment.formalNature = .catalytic ∧
-    study.reactionAssessment.catalystRole = .catalyst ∧
-    study.controlResultRecorded .catalystFree .negative ∧
-    study.reactionAssessment.catalyticEvidence.turnover.isAvailable ∧
-    study.reactionAssessment.catalyticEvidence.nonConsumption.isAvailable
-
 def PaperCaseStudy.reactionAuditRecorded (study : PaperCaseStudy) : Prop :=
   study.reactionAssessment.source ≠ "" ∧
     study.reactionAssessment.sourceKind.isKnown ∧
@@ -257,6 +250,14 @@ def PaperCaseStudy.reactionAuditReady (study : PaperCaseStudy) : Prop :=
   study.reactionAuditRecorded ∧
     study.controlSourcesRecorded ∧
     study.controlRecordsComplete
+
+def PaperCaseStudy.catalyticClassificationGate (study : PaperCaseStudy) : Prop :=
+  study.reactionAuditReady ∧
+    study.reactionAssessment.formalNature = .catalytic ∧
+    study.reactionAssessment.catalystRole = .catalyst ∧
+    study.controlResultRecorded .catalystFree .negative ∧
+    study.reactionAssessment.catalyticEvidence.turnover.isAvailable ∧
+    study.reactionAssessment.catalyticEvidence.nonConsumption.isAvailable
 
 def PaperCaseStudy.measurementSourcesRecorded (study : PaperCaseStudy) : Prop :=
   ∀ record ∈ study.measurements,

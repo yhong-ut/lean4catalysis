@@ -30,6 +30,8 @@ release yet.
 - Added the bounded mechanism state-restoration result to the paper claim
   bundle as a proved model-derived claim.
 - Required nonempty review notes on every evidence-link family.
+- Made the catalytic classification gate require a complete reaction audit
+  before evaluating turnover and non-consumption evidence.
 - Added the Apache-2.0 license, package author metadata, and project-wide
   copyright headers with the header-style linter enabled.
 - Made case-study review readiness require claim links for every recorded
