@@ -74,7 +74,8 @@ studies**, supported by the evidence work in **Phase 6**.
 - **Phase 0** is substantially implemented. Builds, CI, regression tests,
   assumption ledgers, typed claim statuses, citation fields, and AxiomAudit are
   present. The Haruta DOI citation is recorded, while broader source
-  cross-checking remains pending.
+  cross-checking remains pending. The header-style linter is disabled at the
+  project level until copyright and author metadata are finalized.
 - **Phase 1** is implemented for the current finite-dimensional scope. Units,
   isotopes, molecular graphs, weighted graph invariants, and optional H/C/O
   valence conventions are available. Broader element-specific chemistry is
