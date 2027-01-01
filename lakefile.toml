@@ -1,11 +1,11 @@
-name = "lean4chemistry"
+name = "lean4catalysis"
 version = "0.1.0"
 description = "Lean formalization tools for multiphase catalysis papers"
 license = "Apache-2.0"
 licenseFiles = ["LICENSE"]
 authors = ["yhong-ut"]
 keywords = ["math"]
-defaultTargets = ["Lean4chemistry", "Lean4chemistryTests"]
+defaultTargets = ["Lean4catalysis", "Lean4catalysisTests"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -25,12 +25,12 @@ git = "https://github.com/leanprover-community/physlib.git"
 rev = "b0285e50a1a074bc7e65040a1772118d915379a3"
 
 [[lean_lib]]
-name = "Lean4chemistry"
+name = "Lean4catalysis"
 # Keep the current non-module source layout explicit while Mathlib uses modules.
 allowNonModules = true
 
 [[lean_lib]]
-name = "Lean4chemistryTests"
+name = "Lean4catalysisTests"
 roots = ["Tests"]
 # Test modules import the same legacy source layout as the main library.
 allowNonModules = true

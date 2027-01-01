@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: yhong-ut
 -/
 
-import Lean4chemistry
+import Lean4catalysis
 
 /-!
 # Regression checks
@@ -13,32 +13,32 @@ These examples keep the public interfaces used by the roadmap's surface-model
 and paper-adapter layers typechecked together.
 -/
 
-namespace Lean4ChemistryTests
+namespace Lean4CatalysisTests
 
-open Lean4Chemistry.Catalysis.COOxidation
-open Lean4Chemistry.Catalysis.Adsorption
-open Lean4Chemistry.Catalysis.Defects
-open Lean4Chemistry.Catalysis.ElementarySteps
-open Lean4Chemistry.Catalysis.GraphDefects
-open Lean4Chemistry.Catalysis.GraphSpillover
-open Lean4Chemistry.Catalysis.MultiOccupancy
-open Lean4Chemistry.Catalysis.PhaseState
-open Lean4Chemistry.Catalysis.SurfaceGraph
-open Lean4Chemistry.Catalysis.SurfaceOccupancy
-open Lean4Chemistry.Foundations.Graphs
-open Lean4Chemistry.Foundations.MolecularStructures
-open Lean4Chemistry.Foundations.ReactionNetworks
-open Lean4Chemistry.Foundations.Stoichiometry
-open Lean4Chemistry.Foundations.Units
-open Lean4Chemistry.Evidence.Assumptions
-open Lean4Chemistry.Evidence.Characterization
-open Lean4Chemistry.Evidence.ComputationalEvidence
-open Lean4Chemistry.Evidence.Measurements
-open Lean4Chemistry.Evidence.PaperCaseStudies
-open Lean4Chemistry.Evidence.PaperClaims
-open Lean4Chemistry.Evidence.Spectroscopy
-open Lean4Chemistry.PhysicalChemistry.Microkinetics
-open Lean4Chemistry.PhysicalChemistry.RateEquations
+open Lean4Catalysis.Catalysis.COOxidation
+open Lean4Catalysis.Catalysis.Adsorption
+open Lean4Catalysis.Catalysis.Defects
+open Lean4Catalysis.Catalysis.ElementarySteps
+open Lean4Catalysis.Catalysis.GraphDefects
+open Lean4Catalysis.Catalysis.GraphSpillover
+open Lean4Catalysis.Catalysis.MultiOccupancy
+open Lean4Catalysis.Catalysis.PhaseState
+open Lean4Catalysis.Catalysis.SurfaceGraph
+open Lean4Catalysis.Catalysis.SurfaceOccupancy
+open Lean4Catalysis.Foundations.Graphs
+open Lean4Catalysis.Foundations.MolecularStructures
+open Lean4Catalysis.Foundations.ReactionNetworks
+open Lean4Catalysis.Foundations.Stoichiometry
+open Lean4Catalysis.Foundations.Units
+open Lean4Catalysis.Evidence.Assumptions
+open Lean4Catalysis.Evidence.Characterization
+open Lean4Catalysis.Evidence.ComputationalEvidence
+open Lean4Catalysis.Evidence.Measurements
+open Lean4Catalysis.Evidence.PaperCaseStudies
+open Lean4Catalysis.Evidence.PaperClaims
+open Lean4Catalysis.Evidence.Spectroscopy
+open Lean4Catalysis.PhysicalChemistry.Microkinetics
+open Lean4Catalysis.PhysicalChemistry.RateEquations
 
 variable {V T A : Type} [Fintype V] [DecidableEq V]
   [Fintype A] [DecidableEq A]
@@ -530,7 +530,7 @@ example {T : Type} (G : SiteGraph V T) (capacity : V → ℕ)
 example {T : Type} (G : SiteGraph V T) (capacity : V → ℕ)
     (h : SiteOccupancy V A) (path : List (SpeciesStep V A)) :
     runSpeciesGraphPath G capacity h path =
-      Lean4Chemistry.Catalysis.ElementarySteps.run
+      Lean4Catalysis.Catalysis.ElementarySteps.run
         (speciesPathSteps G capacity path) h := by
   exact runSpeciesGraphPath_eq_elementaryRun G capacity h path
 
@@ -542,7 +542,7 @@ example {T : Type} (G : SiteGraph V T) (capacity : V → ℕ)
 
 example {V : ℕ} (s : GasState V) (path : List (AdsStep V)) :
     runAds s path =
-      Lean4Chemistry.Catalysis.ElementarySteps.run
+      Lean4Catalysis.Catalysis.ElementarySteps.run
         (adsorptionPathSteps path) s := by
   exact runAds_eq_elementaryRun s path
 
@@ -597,4 +597,4 @@ example (A Rgas T Ea₁ Ea₂ : ℝ) (s : State)
     rate A Ea₂ Rgas T s ≤ rate A Ea₁ Rgas T s := by
   exact rate_mono_barrier_of_assumptions A Rgas T Ea₁ Ea₂ s h hEa
 
-end Lean4ChemistryTests
+end Lean4CatalysisTests

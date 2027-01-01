@@ -1,0 +1,49 @@
+/-
+Copyright (c) 2026 yhong-ut. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: yhong-ut
+-/
+
+import Lean4catalysis.Basic
+import Lean4catalysis.Foundations.Units
+import Lean4catalysis.Foundations.Graphs
+import Lean4catalysis.Foundations.ChemistryTypes
+import Lean4catalysis.Foundations.MolecularStructures
+import Lean4catalysis.Foundations.Stoichiometry
+import Lean4catalysis.Foundations.ReactionNetworks
+import Lean4catalysis.Foundations.Mechanism
+import Lean4catalysis.PhysicalChemistry.Thermodynamics
+import Lean4catalysis.PhysicalChemistry.ThermodynamicPotentials
+import Lean4catalysis.PhysicalChemistry.Kinetics
+import Lean4catalysis.PhysicalChemistry.RateEquations
+import Lean4catalysis.PhysicalChemistry.Microkinetics
+import Lean4catalysis.PhysicalChemistry.DetailedBalance
+import Lean4catalysis.PhysicalChemistry.DimensionalKinetics
+import Lean4catalysis.PhysicalChemistry.StatisticalMechanics
+import Lean4catalysis.Catalysis.Spillover
+import Lean4catalysis.Catalysis.Adsorption
+import Lean4catalysis.Catalysis.Barriers
+import Lean4catalysis.Catalysis.SurfaceSites
+import Lean4catalysis.Catalysis.Defects
+import Lean4catalysis.Catalysis.PathwayEnergy
+import Lean4catalysis.Catalysis.CaseStudies
+import Lean4catalysis.Catalysis.Occupancy
+import Lean4catalysis.Catalysis.GraphSpillover
+import Lean4catalysis.Catalysis.GraphDefects
+import Lean4catalysis.Catalysis.SurfaceGraph
+import Lean4catalysis.Catalysis.MultiOccupancy
+import Lean4catalysis.Catalysis.PhaseState
+import Lean4catalysis.Catalysis.ElementarySteps
+import Lean4catalysis.Catalysis.COOxidation
+import Lean4catalysis.Catalysis.COOxidationClaims
+import Lean4catalysis.Evidence.Measurements
+import Lean4catalysis.Evidence.Uncertainty
+import Lean4catalysis.Evidence.Assumptions
+import Lean4catalysis.Evidence.Characterization
+import Lean4catalysis.Evidence.Spectroscopy
+import Lean4catalysis.Evidence.PaperClaims
+import Lean4catalysis.Evidence.ComputationalEvidence
+import Lean4catalysis.Evidence.PaperCaseStudy
+import Lean4catalysis.MolecularHamiltonian
+import Lean4catalysis.OperatorDomains
+import Lean4catalysis.LennardJones

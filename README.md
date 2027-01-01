@@ -1,6 +1,6 @@
-# lean4chemistry
+# lean4catalysis
 
-`lean4chemistry` is a Lean 4 library for formalizing claims from
+`lean4catalysis` is a Lean 4 library for formalizing claims from
 heterogeneous and multiphase catalysis papers. It combines typed physical
 quantities, finite surface and reaction models, microkinetic interfaces, and
 source-aware evidence records.
@@ -49,20 +49,20 @@ assumptions for selected paper-facing theorems.
 Import the umbrella module in a Lean file.
 
 ```lean
-import Lean4chemistry
+import Lean4catalysis
 
-#check Lean4Chemistry.Foundations.Units.Unit
-#check Lean4Chemistry.Catalysis.COOxidation.atomInvariant_conserved
+#check Lean4Catalysis.Foundations.Units.Unit
+#check Lean4Catalysis.Catalysis.COOxidation.atomInvariant_conserved
 ```
 
 The source tree is organized by layer.
 
 | Directory | Contents |
 | --- | --- |
-| `Lean4chemistry/Foundations` | Units, chemistry types, graphs, stoichiometry, and reaction networks |
-| `Lean4chemistry/Catalysis` | Surface states, elementary steps, spillover, defects, and paper adapters |
-| `Lean4chemistry/PhysicalChemistry` | Thermodynamics, kinetics, detailed balance, and microkinetics |
-| `Lean4chemistry/Evidence` | Assumptions, claims, measurements, characterization, spectra, and provenance |
+| `Lean4catalysis/Foundations` | Units, chemistry types, graphs, stoichiometry, and reaction networks |
+| `Lean4catalysis/Catalysis` | Surface states, elementary steps, spillover, defects, and paper adapters |
+| `Lean4catalysis/PhysicalChemistry` | Thermodynamics, kinetics, detailed balance, and microkinetics |
+| `Lean4catalysis/Evidence` | Assumptions, claims, measurements, characterization, spectra, and provenance |
 | `Tests` | Regression checks and the selected-theorem AxiomAudit |
 
 ## Evidence discipline

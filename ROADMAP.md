@@ -185,13 +185,13 @@ The toolchain, locked dependencies, CI workflow, and library build are in
 place. `Tests/Regression.lean` provides a dedicated regression target, and
 `Tests/AxiomAudit.lean` keeps the current kernel assumptions visible for
 selected paper-facing theorems. Project documentation beyond the starter
-README is still needed. `Lean4chemistry/Evidence/Assumptions.lean` now
+README is still needed. `Lean4catalysis/Evidence/Assumptions.lean` now
 provides typed assumption entries with proposition, role, source, and
 description fields, together with ledger satisfaction and decomposition
-theorems. `Lean4chemistry/Evidence/PaperClaims.lean` now provides typed claim
+theorems. `Lean4catalysis/Evidence/PaperClaims.lean` now provides typed claim
 statuses and dependent evidence records, so only a `proved` claim carries a
 Lean proof of its proposition. The CO oxidation adapter now exposes a small
-claim bundle in `Lean4chemistry/Catalysis/COOxidationClaims.lean` that keeps
+claim bundle in `Lean4catalysis/Catalysis/COOxidationClaims.lean` that keeps
 proved conservation claims separate from a reported mechanism-domain claim.
 `PaperClaim` now has an optional typed `PaperReference`; the generic adapter
 leaves it empty, while the Haruta 1987 candidate adapter supplies a DOI-backed
@@ -203,7 +203,7 @@ measurement-to-claim link. Its spectral list remains empty because the
 accessible abstract does not report a spectrum.
 `ClaimSet.byStatus` and its membership theorem support automated reports of
 claims grouped by proof and evidence status.
-`Lean4chemistry/Evidence/PaperCaseStudy.lean` now provides a container for
+`Lean4catalysis/Evidence/PaperCaseStudy.lean` now provides a container for
 references, assumption ledgers, dimensional measurements, characterization
 records, spectral records, and claim bundles, including a predicate for
 checking that every claim has a citation.
@@ -251,12 +251,12 @@ Current status
 
 Stoichiometric vectors, reaction balance, reaction-network execution, and
 several conservation theorems exist. A first dimensional quantity API is in
-`Lean4chemistry/Foundations/Units.lean`, including named SI units and
+`Lean4catalysis/Foundations/Units.lean`, including named SI units and
 same-dimension conversions. Finite typed site graphs are in
-`Lean4chemistry/Foundations/Graphs.lean`. Typed phases and phase-qualified
-species are in `Lean4chemistry/Foundations/ChemistryTypes.lean`. Generic
+`Lean4catalysis/Foundations/Graphs.lean`. Typed phases and phase-qualified
+species are in `Lean4catalysis/Foundations/ChemistryTypes.lean`. Generic
 isotope records and finite molecular graphs are in
-`Lean4chemistry/Foundations/MolecularStructures.lean`. Paper-specific element
+`Lean4catalysis/Foundations/MolecularStructures.lean`. Paper-specific element
 labels for hydrogen, carbon, and oxygen are included there. The same module
 now exposes a finite catalogue of all 118 IUPAC element symbols with atomic
 numbers, bond-order values, graph valence, and a generic `ValenceBound`
@@ -294,27 +294,27 @@ Current status
 
 Hydrogen migration, gas-surface exchange, one-dimensional site
 coordination, vacancy locality, and simple energy paths exist as prototypes.
-`Lean4chemistry/Catalysis/Occupancy.lean` now provides a graph-independent
+`Lean4catalysis/Catalysis/Occupancy.lean` now provides a graph-independent
 validated occupancy transition with capacity and total-conservation
-theorems. `Lean4chemistry/Catalysis/SurfaceGraph.lean` embeds the existing
+theorems. `Lean4catalysis/Catalysis/SurfaceGraph.lean` embeds the existing
 one-dimensional chain into the general graph interface. The remaining
 prototypes should be refactored to use the general typed graph and occupancy
 state before being used for a paper case study. A two-index site/species
 occupancy and its conservation bridge are in
-`Lean4chemistry/Catalysis/MultiOccupancy.lean`. Graph-based spillover paths
+`Lean4catalysis/Catalysis/MultiOccupancy.lean`. Graph-based spillover paths
 with legality, total conservation, and capacity preservation are in
-`Lean4chemistry/Catalysis/GraphSpillover.lean`, including a multispecies path
+`Lean4catalysis/Catalysis/GraphSpillover.lean`, including a multispecies path
 engine. The same module now adapts multispecies spillover steps to the generic
 `ElementaryStep` path engine and proves equality of both path executors.
 Vacancy removal on typed
 site graphs, including incident-edge locality, is in
-`Lean4chemistry/Catalysis/GraphDefects.lean`. Typed gas-surface states,
+`Lean4catalysis/Catalysis/GraphDefects.lean`. Typed gas-surface states,
 capacity-aware adsorption, desorption, and total-material conservation are
-in `Lean4chemistry/Catalysis/PhaseState.lean`, which also exposes graph
+in `Lean4catalysis/Catalysis/PhaseState.lean`, which also exposes graph
 diffusion through the same legal species-move predicate and preserves the
 global site-capacity bound. A generic elementary-step
 path engine and typed adsorption/desorption steps are in
-`Lean4chemistry/Catalysis/ElementarySteps.lean`, which now also includes
+`Lean4catalysis/Catalysis/ElementarySteps.lean`, which now also includes
 one-site surface exchange steps, graph diffusion steps, and arbitrary
 structured invariants. The diffusion step reuses the phase-state legality
 predicate and its capacity-preserving conservation theorem.
@@ -324,17 +324,17 @@ global capacity bound.
 `GraphDefects` now combines graph vacancy removal with that occupancy update
 in `SurfaceDefectState`, and `ElementarySteps.vacancyStep` exposes the
 combined defect event with incident-edge locality.
-The legacy gas-plus-surface events in `Lean4chemistry/Catalysis/Adsorption.lean`
+The legacy gas-plus-surface events in `Lean4catalysis/Catalysis/Adsorption.lean`
 now also adapt to the generic elementary-step runner, with equivalent path
 execution and validity theorems.
 Evidence records with dimensional intervals, provenance, and evidence kinds
 are in
-`Lean4chemistry/Evidence/Measurements.lean`.
+`Lean4catalysis/Evidence/Measurements.lean`.
 Interval overlap and dimensional tolerance comparisons are in
-`Lean4chemistry/Evidence/Uncertainty.lean`.
+`Lean4catalysis/Evidence/Uncertainty.lean`.
 
 A first bounded CO oxidation paper adapter is in
-`Lean4chemistry/Catalysis/COOxidation.lean`, proving carbon and oxygen
+`Lean4catalysis/Catalysis/COOxidation.lean`, proving carbon and oxygen
 conservation for `CO* + O* -> CO₂*`, a joint carbon/oxygen invariant, and
 barrier-dependent Arrhenius rate properties. The adapter now also includes
 the reverse surface step and its conservation proofs.
@@ -343,7 +343,7 @@ detailed-balance stationarity theorem. Its carbon and oxygen rate invariants
 are proved independently of detailed balance.
 The CO rate factor also has a dimension-aware API backed by
 `DimensionalKinetics`.
-`Lean4chemistry/Catalysis/COOxidationClaims.lean` packages the proved carbon,
+`Lean4catalysis/Catalysis/COOxidationClaims.lean` packages the proved carbon,
 oxygen, and joint-invariant results as typed paper claims, while keeping a
 paper-reported reaction-domain statement explicitly unproved.
 
@@ -407,13 +407,13 @@ barrier lemmas, and a rate-equation prototype exist. The legacy rate equation
 uses discrete step extents together with rates and remains as a compatibility
 layer while state-dependent rate laws and continuous-time vector fields are
 developed separately.
-`Lean4chemistry/PhysicalChemistry/Microkinetics.lean` now provides a
+`Lean4catalysis/PhysicalChemistry/Microkinetics.lean` now provides a
 state-dependent rate-law structure, stoichiometric vector field, and linear
 conservation theorem. Reversible rate laws, detailed-balance stationarity, and positive mass-action
-monomials are in `Lean4chemistry/PhysicalChemistry/DetailedBalance.lean`.
+monomials are in `Lean4catalysis/PhysicalChemistry/DetailedBalance.lean`.
 Dimension-aware Arrhenius wrappers are in
-`Lean4chemistry/PhysicalChemistry/DimensionalKinetics.lean`.
-`Lean4chemistry/PhysicalChemistry/RateEquations.lean` now provides an
+`Lean4catalysis/PhysicalChemistry/DimensionalKinetics.lean`.
+`Lean4catalysis/PhysicalChemistry/RateEquations.lean` now provides an
 explicit `stepRateLaw` adapter and proves that its vector field agrees with
 the legacy `speciesRate`. Balanced legacy steps also produce a microkinetic
 `IsConserved` weight through this adapter. The adapter deliberately ignores
@@ -531,23 +531,23 @@ Acceptance criteria
 
 Current status
 
-`Lean4chemistry/Evidence/Characterization.lean` now provides typed
+`Lean4catalysis/Evidence/Characterization.lean` now provides typed
 characterization methods, targets, provenance, processing notes, and
-interpretation confidence. `Lean4chemistry/Evidence/Spectroscopy.lean`
+interpretation confidence. `Lean4catalysis/Evidence/Spectroscopy.lean`
 provides calibrated spectral axes, typed samples, spectra, peak windows, and
 spectral records that require a spectroscopic method. Full instrument models,
 peak-fitting algorithms, and validated chemical assignments remain outside
-this first evidence layer. `Lean4chemistry/Evidence/PaperClaims.lean` records
+this first evidence layer. `Lean4catalysis/Evidence/PaperClaims.lean` records
 whether a paper-facing statement is proved, assumed, reported, fitted,
 hypothetical, or outside the formal scope, while retaining source and notes.
 Peak assignments now also expose an explicit sample-window predicate and a
 record-level coverage predicate. Chemical peak interpretation remains an
 evidence claim with confidence and basis rather than an automatic theorem.
-`Lean4chemistry/Evidence/PaperCaseStudy.lean` now stores characterization and
+`Lean4catalysis/Evidence/PaperCaseStudy.lean` now stores characterization and
 spectral records alongside measurements. The Haruta candidate demonstrates an
 abstract-level temperature record and characterization observation, and links
 the latter to a reported preparation claim. Its spectral list and spectral-
-link list remain empty. `Lean4chemistry/Evidence/ComputationalEvidence.lean`
+link list remain empty. `Lean4catalysis/Evidence/ComputationalEvidence.lean`
 now adds provenance-checked records for computational results and fitted
 parameters on top of the dimensional measurement intervals. Fitted records
 also retain the fitting method and software version. `PaperCaseStudy` now has
@@ -566,7 +566,7 @@ energy inputs but is not required for the first catalytic paper studies.
 ## Repository structure
 
 ```text
-Lean4chemistry/
+Lean4catalysis/
 ├── Tests.lean
 ├── Tests/
 │   ├── Regression.lean
@@ -618,9 +618,9 @@ Lean4chemistry/
     └── Hamiltonian.lean
 ```
 
-The current package name is `Lean4chemistry`. The package name and the
-directory conventions should be kept consistent instead of mixing the older
-`LeanChem` name with the current repository layout.
+The current package name is `lean4catalysis`, with the Lean root namespace
+`Lean4Catalysis`. The package name, module imports, and directory conventions
+should stay consistent across the repository.
 
 ## Definition of done for the first paper
 
