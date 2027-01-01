@@ -372,6 +372,17 @@ example :
   rfl
 
 example :
+    (computationalRecord (exactInterval (joule.measure 1)) "DFT output" "adsorption energy"
+      { method := .dft
+        software := "Quantum Espresso"
+        version := "7"
+        settings := "PBE slab calculation"
+        source := "simulation dataset"
+        inputDescription := "relaxed surface geometry"
+        notes := "cutoff and k-point settings recorded" }).evidence.sourceKind = .computation := by
+  rfl
+
+example :
     (fittedParameter
       (exactInterval (kelvin.measure 300))
       "rate fit"
@@ -383,6 +394,20 @@ example :
       "SciPy"
       "1.13"
       "confidence interval retained").evidence.kind = .fitted := by
+  rfl
+
+example :
+    (fittedParameter
+      (exactInterval (kelvin.measure 300))
+      "rate fit"
+      "temperature estimate"
+      "Arrhenius model"
+      "least-squares"
+      "temperature sweep"
+      "bounded nonlinear least squares"
+      "SciPy"
+      "1.13"
+      "confidence interval retained").evidence.sourceKind = .derived := by
   rfl
 
 example (protonNumber : E → ℕ) (x : Isotope E)
