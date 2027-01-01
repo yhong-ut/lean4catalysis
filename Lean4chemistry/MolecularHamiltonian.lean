@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 hongfamily. All rights reserved.
+Copyright (c) 2026 yhong-ut. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: hongfamily
+Authors: yhong-ut
 -/
 
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist

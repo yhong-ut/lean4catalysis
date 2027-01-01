@@ -122,7 +122,7 @@ records, and the bounded CO-oxidation adapter. Its gates are as follows.
 | Typed units, transitions, claims, and evidence APIs | met for the current scope | Broader chemistry and richer instrument models remain future work |
 | Reproducible CI configuration | met | Keep the locked toolchain and dependency revisions unchanged for the release |
 | User-facing documentation | met for current scope | `README.md` now contains setup, module map, examples, evidence rules, and known limitations |
-| License and author metadata | met for current scope | `LICENSE` uses Apache-2.0, package metadata names `hongfamily`, and the header linter is enabled |
+| License and author metadata | met for current scope | `LICENSE` uses Apache-2.0, package metadata names `yhong-ut`, and the header linter is enabled |
 | Release notes and version tag | partial | `README.md` and `CHANGELOG.md` record the supported scope and known gaps; create the version tag after final maintainer review |
 
 This puts the foundation release close to a publishable state. The remaining

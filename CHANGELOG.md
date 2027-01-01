@@ -23,5 +23,5 @@ release yet.
 The first tagged foundation release will include the pinned Lean and
 dependency revisions, the tested reusable library, the evidence layer, and a
 release note that lists the supported scope and known limitations. The package
-uses Apache-2.0 and records `hongfamily` as its author metadata. A final
+uses Apache-2.0 and records `yhong-ut` as its author metadata. A final
 maintainer review is required before that tag is created.

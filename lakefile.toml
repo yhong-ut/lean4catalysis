@@ -3,7 +3,7 @@ version = "0.1.0"
 description = "Lean formalization tools for multiphase catalysis papers"
 license = "Apache-2.0"
 licenseFiles = ["LICENSE"]
-authors = ["hongfamily"]
+authors = ["yhong-ut"]
 keywords = ["math"]
 defaultTargets = ["Lean4chemistry", "Lean4chemistryTests"]
 
