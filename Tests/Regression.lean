@@ -81,6 +81,11 @@ example (s : State) (h : canReact s) :
 
 example (capacity : ℕ) (s : State) (hcapacity : capacityBound capacity s)
     (h : canReact s) :
+    capacityBound capacity (runInvariant boundedSurfaceMechanism s) := by
+  exact boundedSurfaceMechanism_capacity_preserved capacity s hcapacity h
+
+example (capacity : ℕ) (s : State) (hcapacity : capacityBound capacity s)
+    (h : canReact s) :
     capacityBound capacity (react s) := by
   exact react_capacity_preserved capacity s hcapacity h
 

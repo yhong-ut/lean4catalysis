@@ -174,6 +174,13 @@ theorem boundedSurfaceMechanism_restores_state (s : State) (h : canReact s) :
   change reverse (react s) = s
   exact reverse_react s h
 
+theorem boundedSurfaceMechanism_capacity_preserved
+    (capacity : ℕ) (s : State) (hcapacity : capacityBound capacity s)
+    (h : canReact s) :
+    capacityBound capacity (runInvariant boundedSurfaceMechanism s) := by
+  rw [boundedSurfaceMechanism_restores_state s h]
+  exact hcapacity
+
 noncomputable def coForwardRate (A Ea Rgas T : ℝ) (c : Concentration 3) : ℝ :=
   arrheniusRate A Ea Rgas T * c ⟨0, by omega⟩ * c ⟨1, by omega⟩
 

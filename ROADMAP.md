@@ -243,6 +243,8 @@ formalized.
 The adapter also exposes a finite surface-capacity bound. Forward reaction
 preserves that bound, while reverse reaction requires an explicit capacity
 precondition.
+The full bounded reversible path therefore restores the initial capacity
+bound as well as the atom invariant.
 
 ## Phase 1 — Reusable chemical and physical core
 
