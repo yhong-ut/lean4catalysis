@@ -169,7 +169,7 @@ confused with new generic Lean infrastructure.
 | --- | --- | --- | --- |
 | 5A | Reaction audit closure | The typed audit, core-control checks, and catalytic gate are implemented | The selected source set records catalyst identity and role, all required controls, turnover, stability, and non-consumption as sourced results or explicit `unreported` entries |
 | 5B | Mechanism traceability | Haruta has a surface-only bounded mechanism, claim links, invariant proofs, and capacity bounds | The paper adapter lists phases, site assumptions, elementary steps, domains, omitted physics, and model-derived claims side by side |
-| 5C | Multiphase model integration | Generic gas-surface, graph occupancy, diffusion, spillover, and defect transitions exist separately from the CO adapter | The selected adapter uses the typed phase-state and site-graph APIs for adsorption, surface reaction, and product release without losing conservation proofs |
+| 5C | Multiphase model integration | `COPhaseAdapter` now exposes typed CO/O/CO₂ gas-surface adsorption and desorption steps on a one-site bridge | The selected adapter uses the typed phase-state and site-graph APIs for adsorption, surface reaction, and product release without losing conservation proofs |
 | 6A | Characterization and spectroscopy | Typed records, calibrated axes, peak windows, processing metadata, and claim links exist | Every reported method is transcribed, or the source contains an explicit no-spectrum or no-characterization record |
 | 6B | Quantitative evidence | Dimensional intervals, provenance, computational records, and fitted parameters exist | Conversion, temperature, particle-size or dispersion, conditions, and fitted values have source locators, intervals, and claim links |
 | 4A | Microkinetic analysis | Rate laws, detailed balance, Euler positivity, and supplied `ODESolution` results exist | State-dependent paper laws have explicit domains, conservation invariants, positivity assumptions, and sensitivity results |
@@ -274,6 +274,9 @@ The CO adapter now exposes a valid forward-and-reverse surface path with
 atom-invariant preservation and state restoration. It remains a bounded
 reversible pair, not a claim that the paper's full catalytic cycle has been
 formalized.
+`COPhaseAdapter.lean` connects typed CO, O, and CO₂ species to the generic
+gas-surface state and proves total-material conservation for adsorption and
+desorption, while keeping the one-site bridge explicitly provisional.
 The adapter also exposes a finite surface-capacity bound. Forward reaction
 preserves that bound, while reverse reaction requires an explicit capacity
 precondition.

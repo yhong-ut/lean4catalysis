@@ -32,6 +32,8 @@ release yet.
 - Required nonempty review notes on every evidence-link family.
 - Made the catalytic classification gate require a complete reaction audit
   before evaluating turnover and non-consumption evidence.
+- Added a typed one-site CO/O/CO₂ gas-surface adapter with adsorption and
+  desorption conservation theorems.
 - Added the Apache-2.0 license, package author metadata, and project-wide
   copyright headers with the header-style linter enabled.
 - Made case-study review readiness require claim links for every recorded

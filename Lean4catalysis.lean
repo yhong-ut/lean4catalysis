@@ -34,6 +34,7 @@ import Lean4catalysis.Catalysis.SurfaceGraph
 import Lean4catalysis.Catalysis.MultiOccupancy
 import Lean4catalysis.Catalysis.PhaseState
 import Lean4catalysis.Catalysis.ElementarySteps
+import Lean4catalysis.Catalysis.COPhaseAdapter
 import Lean4catalysis.Catalysis.COOxidation
 import Lean4catalysis.Catalysis.COOxidationClaims
 import Lean4catalysis.Evidence.Measurements

@@ -103,6 +103,25 @@ example (capacity : ℕ) (s : State)
     capacityBound capacity (reverse s) := by
   exact reverse_capacity_preserved capacity s h
 
+example (s : Lean4Catalysis.Catalysis.COPhaseAdapter.State)
+    (h : Lean4Catalysis.Catalysis.COPhaseAdapter.canAdsorbCO s) :
+    totalMaterial (Lean4Catalysis.Catalysis.COPhaseAdapter.adsorbCO s) =
+      totalMaterial s := by
+  exact Lean4Catalysis.Catalysis.COPhaseAdapter.adsorbCO_conserves s h
+
+example (s : Lean4Catalysis.Catalysis.COPhaseAdapter.State)
+    (h : Lean4Catalysis.Catalysis.COPhaseAdapter.canAdsorbCO s) :
+    siteLoad (Lean4Catalysis.Catalysis.COPhaseAdapter.adsorbCO s).surface
+        Lean4Catalysis.Catalysis.COPhaseAdapter.coSite ≤
+      s.capacity Lean4Catalysis.Catalysis.COPhaseAdapter.coSite := by
+  exact Lean4Catalysis.Catalysis.COPhaseAdapter.adsorbCO_site_capacity s h
+
+example (s : Lean4Catalysis.Catalysis.COPhaseAdapter.State)
+    (h : Lean4Catalysis.Catalysis.COPhaseAdapter.canDesorbCO s) :
+    totalMaterial (Lean4Catalysis.Catalysis.COPhaseAdapter.desorbCO s) =
+      totalMaterial s := by
+  exact Lean4Catalysis.Catalysis.COPhaseAdapter.desorbCO_conserves s h
+
 example (x : ℝ) :
     Unit.convert nanometer meter x = x / 1_000_000_000 := by
   exact nanometer_to_meter x

@@ -23,6 +23,7 @@ The current implementation covers the following areas.
   spillover, and vacancy transitions
 - Elementary-step paths, bounded CO oxidation, and finite surface-capacity
   bounds
+- A typed one-site CO/O/CO₂ gas-surface adapter for adsorption and desorption
 - Rate laws, detailed balance, dimensional Arrhenius wrappers, and supplied
   differentiable ODE trajectories
 - Reaction-audit records for catalyst identity, catalyst role, and core
