@@ -160,6 +160,35 @@ An abstract-level temperature record and a preparation observation are useful
 test data, but they do not stand in for the paper's conversion table,
 particle-size data, spectra, or catalyst-consumption evidence.
 
+## Expanded delivery tracks
+
+The next work is divided into tracks so that source transcription does not get
+confused with new generic Lean infrastructure.
+
+| Track | Focus | Current position | Exit criterion |
+| --- | --- | --- | --- |
+| 5A | Reaction audit closure | The typed audit, core-control checks, and catalytic gate are implemented | The selected source set records catalyst identity and role, all required controls, turnover, stability, and non-consumption as sourced results or explicit `unreported` entries |
+| 5B | Mechanism traceability | Haruta has a surface-only bounded mechanism, claim links, invariant proofs, and capacity bounds | The paper adapter lists phases, site assumptions, elementary steps, domains, omitted physics, and model-derived claims side by side |
+| 5C | Multiphase model integration | Generic gas-surface, graph occupancy, diffusion, spillover, and defect transitions exist separately from the CO adapter | The selected adapter uses the typed phase-state and site-graph APIs for adsorption, surface reaction, and product release without losing conservation proofs |
+| 6A | Characterization and spectroscopy | Typed records, calibrated axes, peak windows, processing metadata, and claim links exist | Every reported method is transcribed, or the source contains an explicit no-spectrum or no-characterization record |
+| 6B | Quantitative evidence | Dimensional intervals, provenance, computational records, and fitted parameters exist | Conversion, temperature, particle-size or dispersion, conditions, and fitted values have source locators, intervals, and claim links |
+| 4A | Microkinetic analysis | Rate laws, detailed balance, Euler positivity, and supplied `ODESolution` results exist | State-dependent paper laws have explicit domains, conservation invariants, positivity assumptions, and sensitivity results |
+| R1 | Foundation release | The reusable library and evidence APIs build with locked dependencies | Release notes, metadata review, tag, and reproducible CI are complete |
+| R2 | First paper release | Haruta remains a provisional anchor with abstract-level evidence | The source set is frozen and the paper-specific reaction audit, model, evidence, theorem, and final review gates are all complete |
+
+The recommended order is 5A, 5B, 5C, 6A, 6B, and 4A. R1 can be tagged before
+R2. Phase 7 quantum chemistry remains optional and must not block the first
+paper release.
+
+### Source acquisition order
+
+Source work follows a fixed order. The primary paper is preferred, followed by
+an explicitly cited paper, a theory source, or a computation source when the
+primary paper does not contain the needed input. Every fallback keeps its
+source kind and locator in the record. A missing result stays `unreported`.
+The adapter must never infer a negative control, turnover, non-consumption, or
+spectral assignment from the word *catalyst* alone.
+
 ## Phase 0 — Infrastructure and conventions
 
 Deliverables
@@ -670,18 +699,17 @@ The first paper formalization is complete when:
 
 ## Immediate next steps
 
-1. Decide whether to promote the Haruta 1987 candidate to the first selected
-   paper, then transcribe its mechanism, measured inputs, and main claims into
-   the CO-oxidation-style adapter workflow.
-2. Add element-specific valence semantics and weighted atom invariants where a
-   selected paper needs them.
-3. Review the transition bridges so adsorption, diffusion, spillover, and
-   defects share the validated graph-based occupancy transitions without
-   breaking their legacy path APIs.
-4. Use the `ODESolution` interface to separate supplied continuous-time
-   trajectories from existence and uniqueness theorems, then develop
-   positivity and invariant results under explicit analytic assumptions.
-5. Expand the assumption ledger and review the axiom audit for each paper
-   adapter.
-6. Populate the selected paper's spectral and computational claim links,
-   including fitted-parameter intervals and source references.
+1. Freeze the Haruta source set and write down which full-paper inputs are
+   accessible, which come from citations, and which remain unavailable.
+2. Complete the reaction audit from that source set without changing the
+   formal classification until the required controls and turnover evidence are
+   sourced.
+3. Connect the bounded CO adapter to the typed gas-surface and graph-site
+   transitions, keeping the surface-only limitations explicit.
+4. Transcribe the paper's measured conditions, characterization methods, and
+   spectra, or add explicit no-spectrum and no-characterization records.
+5. Add source-located conversion, particle-size or dispersion, and rate data
+   as dimensional intervals, then link them to paper claims.
+6. Prove the selected model's conservation, path, capacity, equilibrium, and
+   rate conclusions under an assumption ledger, and review `#print axioms`.
+7. Close the foundation release gates before creating the first paper tag.
