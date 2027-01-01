@@ -90,7 +90,8 @@ studies**, supported by the evidence work in **Phase 6**.
 - **Phase 5** has the CO oxidation claim bundle and a paper case-study
   container. A verified shortlist of classic papers is documented below, and
   the Haruta 1987 candidate now has a DOI-backed citation, one abstract-derived
-  measurement, one characterization record, and one evidence link in code.
+measurement, one characterization record, and measurement and characterization
+claim links in code.
   Full-paper measured inputs and spectral evidence remain to be transcribed.
 - **Phase 6** has measurement, characterization, spectroscopy, computational,
   fitted-parameter, and claim-status records. Instrument models, peak fitting,
