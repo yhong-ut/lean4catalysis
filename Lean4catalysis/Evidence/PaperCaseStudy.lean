@@ -205,6 +205,10 @@ def PaperCaseStudy.controlSourcesRecorded (study : PaperCaseStudy) : Prop :=
   ∀ control ∈ study.controls,
     control.source ≠ "" ∧ control.sourceKind.isKnown
 
+def PaperCaseStudy.controlRecordsComplete (study : PaperCaseStudy) : Prop :=
+  ∀ control ∈ study.controls,
+    control.observation ≠ "" ∧ control.notes ≠ ""
+
 def PaperCaseStudy.measurementSourcesRecorded (study : PaperCaseStudy) : Prop :=
   ∀ record ∈ study.measurements,
     record.2.source ≠ "" ∧ record.2.sourceKind.isKnown
@@ -289,7 +293,8 @@ def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
     study.spectraHaveClaimLinks ∧
     study.computationsHaveClaimLinks ∧
     study.fittedParametersHaveClaimLinks ∧
-    study.controlSourcesRecorded ∧ study.measurementSourcesRecorded ∧
+    study.controlSourcesRecorded ∧ study.controlRecordsComplete ∧
+    study.measurementSourcesRecorded ∧
     study.characterizationSourcesRecorded ∧
     study.characterizationRecordsComplete ∧
     study.spectralSourcesRecorded ∧ study.spectralRecordsComplete ∧

@@ -558,7 +558,8 @@ or fit is transcribed. Review readiness now also requires every recorded
 measurement, characterization, spectrum, computation, and fitted parameter to
 have a claim link, so an unlinked evidence record cannot silently pass review.
 It also requires nonempty processing metadata for characterization and spectra,
-and requires every spectral assignment window to contain a sampled point.
+requires every spectral assignment window to contain a sampled point, and
+requires each recorded control experiment to retain an observation and notes.
 
 ## Optional Phase 7 — Quantum chemistry backend
 

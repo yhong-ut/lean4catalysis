@@ -323,6 +323,12 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     EvidenceSourceKind.isKnown]
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).controlRecordsComplete := by
+  simp [PaperCaseStudy.controlRecordsComplete, haruta1987CandidateCaseStudy,
+    haruta1987Controls, haruta1987CatalystFreeControl,
+    haruta1987SupportOnlyControl, haruta1987SubstrateOnlyControl]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).measurementSourcesRecorded := by
   simp [PaperCaseStudy.measurementSourcesRecorded, haruta1987CandidateCaseStudy,
     haruta1987TemperatureMeasurement, exactEvidenceWithSourceKind,

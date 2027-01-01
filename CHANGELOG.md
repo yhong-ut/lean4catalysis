@@ -21,6 +21,8 @@ release yet.
   reject assumptions without a known source locator.
 - Added spectroscopy and characterization completeness gates for processing
   metadata and sampled peak-assignment windows.
+- Added control-experiment completeness checks for observations and audit
+  notes.
 - Kept the Haruta 1987 case study as a candidate with abstract-level evidence
   only. Missing source data remain explicitly unreported or empty.
 
