@@ -19,6 +19,8 @@ release yet.
   measurement, characterization, spectrum, computation, and fitted parameter.
 - Added source-kind provenance to assumption entries and made review readiness
   reject assumptions without a known source locator.
+- Added spectroscopy and characterization completeness gates for processing
+  metadata and sampled peak-assignment windows.
 - Kept the Haruta 1987 case study as a candidate with abstract-level evidence
   only. Missing source data remain explicitly unreported or empty.
 

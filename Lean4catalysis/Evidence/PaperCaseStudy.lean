@@ -213,11 +213,21 @@ def PaperCaseStudy.characterizationSourcesRecorded (study : PaperCaseStudy) : Pr
   ∀ record ∈ study.characterizations,
     record.source ≠ "" ∧ record.sourceKind.isKnown
 
+def PaperCaseStudy.characterizationRecordsComplete (study : PaperCaseStudy) : Prop :=
+  ∀ record ∈ study.characterizations,
+    record.observation ≠ "" ∧ record.processing ≠ ""
+
 def PaperCaseStudy.spectralSourcesRecorded (study : PaperCaseStudy) : Prop :=
   ∀ record ∈ study.spectra,
     record.2.spectrum.source ≠ "" ∧
       record.2.characterization.source ≠ "" ∧
       record.2.characterization.sourceKind.isKnown
+
+def PaperCaseStudy.spectralRecordsComplete (study : PaperCaseStudy) : Prop :=
+  ∀ record ∈ study.spectra,
+    record.2.assignmentsHaveSamples ∧
+      record.2.spectrum.processing ≠ "" ∧
+      record.2.characterization.processing ≠ ""
 
 def PaperCaseStudy.computationalSourcesRecorded (study : PaperCaseStudy) : Prop :=
   ∀ record ∈ study.computations,
@@ -280,7 +290,9 @@ def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
     study.computationsHaveClaimLinks ∧
     study.fittedParametersHaveClaimLinks ∧
     study.controlSourcesRecorded ∧ study.measurementSourcesRecorded ∧
-    study.characterizationSourcesRecorded ∧ study.spectralSourcesRecorded ∧
+    study.characterizationSourcesRecorded ∧
+    study.characterizationRecordsComplete ∧
+    study.spectralSourcesRecorded ∧ study.spectralRecordsComplete ∧
     study.computationalSourcesRecorded ∧
     study.fittedParameterSourcesRecorded ∧ study.claimSourcesRecorded
 
