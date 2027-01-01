@@ -178,6 +178,17 @@ def PaperCaseStudy.controlKindRecorded
     (study : PaperCaseStudy) (kind : ControlExperimentKind) : Prop :=
   ∃ control ∈ study.controls, control.kind = kind
 
+def PaperCaseStudy.controlsRecordKinds
+    (study : PaperCaseStudy) (kinds : List ControlExperimentKind) : Prop :=
+  ∀ kind ∈ kinds, study.controlKindRecorded kind
+
+/-- The baseline controls required for the first reaction-audit pass. -/
+def PaperCaseStudy.coreControlKinds : List ControlExperimentKind :=
+  [.catalystFree, .supportOnly, .substrateOnly]
+
+def PaperCaseStudy.coreControlsRecorded (study : PaperCaseStudy) : Prop :=
+  study.controlsRecordKinds PaperCaseStudy.coreControlKinds
+
 def PaperCaseStudy.controlResultRecorded
     (study : PaperCaseStudy) (kind : ControlExperimentKind)
     (result : ControlResult) : Prop :=
@@ -199,7 +210,7 @@ def PaperCaseStudy.reactionAuditRecorded (study : PaperCaseStudy) : Prop :=
     study.reactionAssessment.catalyticEvidence.source ≠ "" ∧
     study.reactionAssessment.catalyticEvidence.sourceKind.isKnown ∧
     study.reactionAssessment.catalyticEvidence.notes ≠ "" ∧
-    study.controlKindRecorded .catalystFree
+    study.coreControlsRecorded
 
 def PaperCaseStudy.controlSourcesRecorded (study : PaperCaseStudy) : Prop :=
   ∀ control ∈ study.controls,

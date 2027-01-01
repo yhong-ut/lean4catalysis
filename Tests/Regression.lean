@@ -296,6 +296,14 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
   exact haruta1987Candidate_records_support_only_control A Rgas T s h
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).coreControlsRecorded := by
+  simp [PaperCaseStudy.coreControlsRecorded, PaperCaseStudy.controlsRecordKinds,
+    PaperCaseStudy.coreControlKinds, PaperCaseStudy.controlKindRecorded,
+    haruta1987CandidateCaseStudy, haruta1987Controls,
+    haruta1987CatalystFreeControl, haruta1987SupportOnlyControl,
+    haruta1987SubstrateOnlyControl]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).controlResultRecorded
       .catalystFree .unreported := by
   simp [PaperCaseStudy.controlResultRecorded, haruta1987CandidateCaseStudy,
@@ -310,7 +318,9 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).reactionAuditRecorded := by
   simp [PaperCaseStudy.reactionAuditRecorded, haruta1987CandidateCaseStudy,
-    PaperCaseStudy.controlKindRecorded, haruta1987ReactionAssessment,
+    PaperCaseStudy.coreControlsRecorded, PaperCaseStudy.controlsRecordKinds,
+    PaperCaseStudy.coreControlKinds, PaperCaseStudy.controlKindRecorded,
+    haruta1987ReactionAssessment,
     haruta1987Controls, haruta1987CatalystFreeControl,
     haruta1987SupportOnlyControl, haruta1987SubstrateOnlyControl,
     EvidenceSourceKind.isKnown]
