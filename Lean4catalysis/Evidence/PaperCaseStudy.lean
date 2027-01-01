@@ -28,6 +28,7 @@ open Lean4Catalysis.Evidence.ComputationalEvidence
 open Lean4Catalysis.Evidence.Measurements
 open Lean4Catalysis.Evidence.PaperClaims
 open Lean4Catalysis.Evidence.Spectroscopy
+open Lean4Catalysis.Foundations.ChemistryTypes
 open Lean4Catalysis.Foundations.Units
 
 abbrev AnyEvidenceRecord := Σ d : Dimension, EvidenceRecord d
@@ -106,6 +107,15 @@ structure ControlExperiment where
   source : String
   notes : String
 
+structure MechanismRecord where
+  label : String
+  phases : List Phase
+  siteAssumptions : List String
+  domain : String
+  sourceKind : EvidenceSourceKind
+  source : String
+  notes : String
+
 inductive EvidenceRelation
   | supports
   | reports
@@ -149,6 +159,7 @@ structure PaperCaseStudy where
   assumptions : AssumptionLedger
   reactionAssessment : ReactionAssessment
   controls : List ControlExperiment
+  mechanisms : List MechanismRecord
   measurements : List AnyEvidenceRecord
   characterizations : List AnyCharacterizationRecord
   spectra : List AnySpectralRecord
@@ -219,6 +230,16 @@ def PaperCaseStudy.controlSourcesRecorded (study : PaperCaseStudy) : Prop :=
 def PaperCaseStudy.controlRecordsComplete (study : PaperCaseStudy) : Prop :=
   ∀ control ∈ study.controls,
     control.observation ≠ "" ∧ control.notes ≠ ""
+
+def PaperCaseStudy.mechanismSourcesRecorded (study : PaperCaseStudy) : Prop :=
+  ∀ mechanism ∈ study.mechanisms,
+    mechanism.source ≠ "" ∧ mechanism.sourceKind.isKnown
+
+def PaperCaseStudy.mechanismRecordsComplete (study : PaperCaseStudy) : Prop :=
+  ∀ mechanism ∈ study.mechanisms,
+    mechanism.label ≠ "" ∧ mechanism.phases ≠ [] ∧
+      mechanism.siteAssumptions ≠ [] ∧ mechanism.domain ≠ "" ∧
+      mechanism.notes ≠ ""
 
 /- The reaction-audit stage can be complete even when the formal catalytic
    classification remains undetermined. -/
@@ -314,6 +335,8 @@ def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
     study.measurementSourcesRecorded ∧
     study.characterizationSourcesRecorded ∧
     study.characterizationRecordsComplete ∧
+    study.mechanismSourcesRecorded ∧
+    study.mechanismRecordsComplete ∧
     study.spectralSourcesRecorded ∧ study.spectralRecordsComplete ∧
     study.computationalSourcesRecorded ∧
     study.fittedParameterSourcesRecorded ∧ study.claimSourcesRecorded

@@ -162,6 +162,19 @@ def haruta1987SubstrateOnlyControl : ControlExperiment :=
     source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
     notes := "The full paper must be checked for the feed-only experiment." }
 
+def haruta1987BoundedMechanism : MechanismRecord :=
+  { label := "bounded surface CO oxidation adapter"
+    phases := [.surface]
+    siteAssumptions :=
+      [ "CO* and O* are represented by nonnegative surface counts"
+      , "CO₂* is represented as a surface product count"
+      , "the adapter does not model gas-phase exchange or site geometry" ]
+    domain := "CO* + O* ↔ CO₂*"
+    sourceKind := .derived
+    source := "CO oxidation adapter"
+    notes := "This is a bounded formal adapter for the paper candidate, not a \
+      complete transcription of the Haruta mechanism." }
+
 def haruta1987Controls : List ControlExperiment :=
   [ haruta1987CatalystFreeControl
   , haruta1987SupportOnlyControl
@@ -179,6 +192,7 @@ def haruta1987CandidateCaseStudy
     assumptions := rateAssumptions A Rgas T
     reactionAssessment := haruta1987ReactionAssessment
     controls := haruta1987Controls
+    mechanisms := [haruta1987BoundedMechanism]
     measurements := [haruta1987TemperatureMeasurement]
     characterizations := [haruta1987PreparationCharacterization]
     spectra := []
@@ -319,6 +333,7 @@ def paperCaseStudy (A Rgas T : ℝ) (s : State) (h : canReact s) : PaperCaseStud
         source := "CO oxidation adapter"
         confidence := .unreported }
     controls := []
+    mechanisms := []
     measurements := []
     characterizations := []
     spectra := []
