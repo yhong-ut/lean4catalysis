@@ -22,6 +22,8 @@ release yet.
 - Required review-ready paper cases to contain at least one mechanism record.
 - Added claim links for mechanism records and required those links in review
   readiness.
+- Added a valid forward-and-reverse bounded CO surface path with invariant and
+  state-restoration theorems.
 - Added the Apache-2.0 license, package author metadata, and project-wide
   copyright headers with the header-style linter enabled.
 - Made case-study review readiness require claim links for every recorded

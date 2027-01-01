@@ -67,6 +67,18 @@ example (s : State) (h : canReact s) :
     atomInvariant (react s) = atomInvariant s := by
   exact atomInvariant_conserved s h
 
+example (s : State) (h : canReact s) :
+    ValidInvariantPath s boundedSurfaceMechanism := by
+  exact boundedSurfaceMechanism_valid s h
+
+example (s : State) (h : canReact s) :
+    atomInvariant (runInvariant boundedSurfaceMechanism s) = atomInvariant s := by
+  exact boundedSurfaceMechanism_preserves_atomInvariant s h
+
+example (s : State) (h : canReact s) :
+    runInvariant boundedSurfaceMechanism s = s := by
+  exact boundedSurfaceMechanism_restores_state s h
+
 example (x : ℝ) :
     Unit.convert nanometer meter x = x / 1_000_000_000 := by
   exact nanometer_to_meter x

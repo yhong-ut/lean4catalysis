@@ -236,6 +236,10 @@ limitations directly. Review readiness now requires at least one mechanism
 record, so an empty mechanism cannot pass by vacuous list checks.
 Mechanism records also require claim links, making the connection from a
 bounded model to a paper-facing claim explicit.
+The CO adapter now exposes a valid forward-and-reverse surface path with
+atom-invariant preservation and state restoration. It remains a bounded
+reversible pair, not a claim that the paper's full catalytic cycle has been
+formalized.
 
 ## Phase 1 — Reusable chemical and physical core
 

@@ -131,6 +131,36 @@ def reverseReactionStep : InvariantStep State AtomInvariant atomInvariant where
   next := reverse
   preserve := reverse_atomInvariant_conserved
 
+def boundedSurfaceMechanism :
+    List (InvariantStep State AtomInvariant atomInvariant) :=
+  [reactionStep, reverseReactionStep]
+
+theorem reverse_react (s : State) (h : canReact s) :
+    reverse (react s) = s := by
+  unfold reverse react canReact at *
+  have hco : 1 ≤ s.co := by omega
+  have ho : 1 ≤ s.oxygen := by omega
+  simp [Nat.sub_add_cancel hco, Nat.sub_add_cancel ho]
+
+theorem boundedSurfaceMechanism_valid (s : State) (h : canReact s) :
+    ValidInvariantPath s boundedSurfaceMechanism := by
+  apply ValidInvariantPath.cons s reactionStep [reverseReactionStep]
+    h
+  apply ValidInvariantPath.cons (react s) reverseReactionStep []
+  · exact Nat.zero_lt_succ s.co2
+  · exact ValidInvariantPath.nil _
+
+theorem boundedSurfaceMechanism_preserves_atomInvariant
+    (s : State) (h : canReact s) :
+    atomInvariant (runInvariant boundedSurfaceMechanism s) = atomInvariant s := by
+  exact runInvariant_preserves s boundedSurfaceMechanism
+    (boundedSurfaceMechanism_valid s h)
+
+theorem boundedSurfaceMechanism_restores_state (s : State) (h : canReact s) :
+    runInvariant boundedSurfaceMechanism s = s := by
+  change reverse (react s) = s
+  exact reverse_react s h
+
 noncomputable def coForwardRate (A Ea Rgas T : ℝ) (c : Concentration 3) : ℝ :=
   arrheniusRate A Ea Rgas T * c ⟨0, by omega⟩ * c ⟨1, by omega⟩
 
