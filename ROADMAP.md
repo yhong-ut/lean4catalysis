@@ -492,7 +492,10 @@ the latter to a reported preparation claim. Its spectral list and spectral-
 link list remain empty. `Lean4chemistry/Evidence/ComputationalEvidence.lean`
 now adds provenance-checked records for computational results and fitted
 parameters on top of the dimensional measurement intervals. Fitted records
-also retain the fitting method and software version.
+also retain the fitting method and software version. `PaperCaseStudy` now has
+typed computational and fitted-parameter records and claim links with source
+checks. The Haruta candidate keeps those lists empty until a cited computation
+or fit is transcribed.
 
 ## Optional Phase 7 — Quantum chemistry backend
 
@@ -588,5 +591,5 @@ The first paper formalization is complete when:
    positivity and invariant results under explicit analytic assumptions.
 5. Expand the assumption ledger and review the axiom audit for each paper
    adapter.
-6. Connect spectral and computational evidence records to the selected paper's
-   claim bundle, including fitted-parameter intervals and source references.
+6. Populate the selected paper's spectral and computational claim links,
+   including fitted-parameter intervals and source references.

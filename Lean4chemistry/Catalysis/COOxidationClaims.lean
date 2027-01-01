@@ -178,6 +178,8 @@ def haruta1987CandidateCaseStudy
     measurements := [haruta1987TemperatureMeasurement]
     characterizations := [haruta1987PreparationCharacterization]
     spectra := []
+    computations := []
+    fittedParameters := []
     claims := haruta1987CandidateClaims s h
     measurementLinks :=
       [{ claim := attachHaruta1987Reference (reportedReactionDomainClaim s)
@@ -191,7 +193,9 @@ def haruta1987CandidateCaseStudy
          relation := .reports
          notes := "The abstract-level preparation observation is linked to its \
            reported characterization claim." }]
-    spectralLinks := [] }
+    spectralLinks := []
+    computationalLinks := []
+    fittedParameterLinks := [] }
 
 theorem haruta1987Candidate_claimReferencesComplete
     (A Rgas T : ℝ) (s : State) (h : canReact s) :
@@ -282,10 +286,14 @@ def paperCaseStudy (A Rgas T : ℝ) (s : State) (h : canReact s) : PaperCaseStud
     measurements := []
     characterizations := []
     spectra := []
+    computations := []
+    fittedParameters := []
     claims := conservationClaims s h ++ [reportedReactionDomainClaim s]
     measurementLinks := []
     characterizationLinks := []
-    spectralLinks := [] }
+    spectralLinks := []
+    computationalLinks := []
+    fittedParameterLinks := [] }
 
 theorem paperCaseStudy_has_missing_reference
     (A Rgas T : ℝ) (s : State) (h : canReact s) :

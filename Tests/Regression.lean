@@ -189,10 +189,14 @@ example (claim : PaperClaim) :
        measurements := []
        characterizations := []
        spectra := []
+       computations := []
+       fittedParameters := []
        claims := [claim]
        measurementLinks := []
        characterizationLinks := []
-       spectralLinks := [] } : PaperCaseStudy).claims = [claim] := by
+       spectralLinks := []
+       computationalLinks := []
+       fittedParameterLinks := [] } : PaperCaseStudy).claims = [claim] := by
   rfl
 
 example (s : State) (h : canReact s) :

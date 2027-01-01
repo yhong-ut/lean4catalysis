@@ -1,5 +1,6 @@
 import Lean4chemistry.Evidence.Assumptions
 import Lean4chemistry.Evidence.Characterization
+import Lean4chemistry.Evidence.ComputationalEvidence
 import Lean4chemistry.Evidence.Measurements
 import Lean4chemistry.Evidence.PaperClaims
 import Lean4chemistry.Evidence.Spectroscopy
@@ -19,6 +20,7 @@ namespace Lean4Chemistry.Evidence.PaperCaseStudies
 
 open Lean4Chemistry.Evidence.Assumptions
 open Lean4Chemistry.Evidence.Characterization
+open Lean4Chemistry.Evidence.ComputationalEvidence
 open Lean4Chemistry.Evidence.Measurements
 open Lean4Chemistry.Evidence.PaperClaims
 open Lean4Chemistry.Evidence.Spectroscopy
@@ -27,6 +29,8 @@ open Lean4Chemistry.Foundations.Units
 abbrev AnyEvidenceRecord := Σ d : Dimension, EvidenceRecord d
 abbrev AnyCharacterizationRecord := CharacterizationRecord String String
 abbrev AnySpectralRecord := Σ d : Dimension, SpectralRecord String String d
+abbrev AnyComputationalRecord := Σ d : Dimension, ComputationalRecord d
+abbrev AnyFittedParameter := Σ d : Dimension, FittedParameter d
 
 inductive ReactionNature
   | catalytic
@@ -123,6 +127,18 @@ structure SpectralClaimLink where
   relation : EvidenceRelation
   notes : String
 
+structure ComputationalClaimLink where
+  claim : PaperClaim
+  evidence : AnyComputationalRecord
+  relation : EvidenceRelation
+  notes : String
+
+structure FittedParameterClaimLink where
+  claim : PaperClaim
+  evidence : AnyFittedParameter
+  relation : EvidenceRelation
+  notes : String
+
 structure PaperCaseStudy where
   label : String
   references : List PaperReference
@@ -132,10 +148,14 @@ structure PaperCaseStudy where
   measurements : List AnyEvidenceRecord
   characterizations : List AnyCharacterizationRecord
   spectra : List AnySpectralRecord
+  computations : List AnyComputationalRecord
+  fittedParameters : List AnyFittedParameter
   claims : ClaimSet
   measurementLinks : List MeasurementClaimLink
   characterizationLinks : List CharacterizationClaimLink
   spectralLinks : List SpectralClaimLink
+  computationalLinks : List ComputationalClaimLink
+  fittedParameterLinks : List FittedParameterClaimLink
 
 def PaperCaseStudy.claimsByStatus
     (study : PaperCaseStudy) (status : ClaimStatus) : ClaimSet :=
@@ -192,6 +212,16 @@ def PaperCaseStudy.spectralSourcesRecorded (study : PaperCaseStudy) : Prop :=
       record.2.characterization.source ≠ "" ∧
       record.2.characterization.sourceKind.isKnown
 
+def PaperCaseStudy.computationalSourcesRecorded (study : PaperCaseStudy) : Prop :=
+  ∀ record ∈ study.computations,
+    record.2.evidence.source ≠ "" ∧
+      record.2.evidence.sourceKind.isKnown ∧
+      record.2.provenance.source ≠ ""
+
+def PaperCaseStudy.fittedParameterSourcesRecorded (study : PaperCaseStudy) : Prop :=
+  ∀ record ∈ study.fittedParameters,
+    record.2.evidence.source ≠ "" ∧ record.2.evidence.sourceKind.isKnown
+
 def PaperCaseStudy.claimSourcesRecorded (study : PaperCaseStudy) : Prop :=
   ∀ claim ∈ study.claims,
     claim.source ≠ "" ∧ claim.sourceKind.isKnown
@@ -205,13 +235,21 @@ def PaperCaseStudy.linksReferenceCharacterizations (study : PaperCaseStudy) : Pr
 def PaperCaseStudy.linksReferenceSpectra (study : PaperCaseStudy) : Prop :=
   ∀ link ∈ study.spectralLinks, link.claim ∈ study.claims
 
+def PaperCaseStudy.linksReferenceComputations (study : PaperCaseStudy) : Prop :=
+  ∀ link ∈ study.computationalLinks, link.claim ∈ study.claims
+
+def PaperCaseStudy.linksReferenceFittedParameters (study : PaperCaseStudy) : Prop :=
+  ∀ link ∈ study.fittedParameterLinks, link.claim ∈ study.claims
+
 def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
   study.assumptionsSatisfied ∧ study.claimReferencesComplete ∧
     study.reactionAuditRecorded ∧ study.linksReferenceClaims ∧
     study.linksReferenceCharacterizations ∧ study.linksReferenceSpectra ∧
+    study.linksReferenceComputations ∧ study.linksReferenceFittedParameters ∧
     study.controlSourcesRecorded ∧ study.measurementSourcesRecorded ∧
     study.characterizationSourcesRecorded ∧ study.spectralSourcesRecorded ∧
-    study.claimSourcesRecorded
+    study.computationalSourcesRecorded ∧
+    study.fittedParameterSourcesRecorded ∧ study.claimSourcesRecorded
 
 theorem PaperCaseStudy.claimsByStatus_mem_iff
     (study : PaperCaseStudy) (status : ClaimStatus) (claim : PaperClaim) :
