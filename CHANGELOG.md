@@ -15,6 +15,8 @@ release yet.
   experiments, turnover, stability, and non-consumption evidence.
 - Added the Apache-2.0 license, package author metadata, and project-wide
   copyright headers with the header-style linter enabled.
+- Made case-study review readiness require claim links for every recorded
+  measurement, characterization, spectrum, computation, and fitted parameter.
 - Kept the Haruta 1987 case study as a candidate with abstract-level evidence
   only. Missing source data remain explicitly unreported or empty.
 

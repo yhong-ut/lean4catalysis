@@ -553,7 +553,9 @@ parameters on top of the dimensional measurement intervals. Fitted records
 also retain the fitting method and software version. `PaperCaseStudy` now has
 typed computational and fitted-parameter records and claim links with source
 checks. The Haruta candidate keeps those lists empty until a cited computation
-or fit is transcribed.
+or fit is transcribed. Review readiness now also requires every recorded
+measurement, characterization, spectrum, computation, and fitted parameter to
+have a claim link, so an unlinked evidence record cannot silently pass review.
 
 ## Optional Phase 7 — Quantum chemistry backend
 

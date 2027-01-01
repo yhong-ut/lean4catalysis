@@ -236,6 +236,38 @@ theorem haruta1987Candidate_links_reference_characterizations
   subst link
   simp [haruta1987CandidateCaseStudy, haruta1987CandidateClaims]
 
+theorem haruta1987Candidate_measurement_links_cover_records
+    (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).measurementsHaveClaimLinks := by
+  intro record hrecord
+  have hrecord' : record = haruta1987TemperatureMeasurement := by
+    simpa only [haruta1987CandidateCaseStudy, List.mem_singleton] using hrecord
+  subst record
+  simp only [haruta1987CandidateCaseStudy, List.mem_singleton]
+  exact ⟨
+    { claim := attachHaruta1987Reference (reportedReactionDomainClaim s)
+      evidence := haruta1987TemperatureMeasurement
+      relation := .reports
+      notes := "The abstract-level low-temperature record is linked to the \
+        reported CO oxidation domain." },
+    rfl, rfl⟩
+
+theorem haruta1987Candidate_characterization_links_cover_records
+    (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).characterizationsHaveClaimLinks := by
+  intro record hrecord
+  have hrecord' : record = haruta1987PreparationCharacterization := by
+    simpa only [haruta1987CandidateCaseStudy, List.mem_singleton] using hrecord
+  subst record
+  simp only [haruta1987CandidateCaseStudy, List.mem_singleton]
+  exact ⟨
+    { claim := attachHaruta1987Reference haruta1987PreparationClaim
+      evidence := haruta1987PreparationCharacterization
+      relation := .reports
+      notes := "The abstract-level preparation observation is linked to its \
+        reported characterization claim." },
+    rfl, rfl⟩
+
 theorem haruta1987Candidate_records_catalyst_free_control
     (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).controlKindRecorded .catalystFree := by

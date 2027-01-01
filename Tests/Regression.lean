@@ -280,6 +280,14 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
   exact haruta1987Candidate_links_reference_characterizations A Rgas T s h
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).measurementsHaveClaimLinks := by
+  exact haruta1987Candidate_measurement_links_cover_records A Rgas T s h
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).characterizationsHaveClaimLinks := by
+  exact haruta1987Candidate_characterization_links_cover_records A Rgas T s h
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).controlKindRecorded .catalystFree := by
   exact haruta1987Candidate_records_catalyst_free_control A Rgas T s h
 

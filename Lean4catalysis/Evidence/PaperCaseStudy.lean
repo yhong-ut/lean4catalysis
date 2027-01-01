@@ -245,11 +245,36 @@ def PaperCaseStudy.linksReferenceComputations (study : PaperCaseStudy) : Prop :=
 def PaperCaseStudy.linksReferenceFittedParameters (study : PaperCaseStudy) : Prop :=
   ∀ link ∈ study.fittedParameterLinks, link.claim ∈ study.claims
 
+def PaperCaseStudy.measurementsHaveClaimLinks (study : PaperCaseStudy) : Prop :=
+  ∀ record ∈ study.measurements,
+    ∃ link ∈ study.measurementLinks, link.evidence = record
+
+def PaperCaseStudy.characterizationsHaveClaimLinks (study : PaperCaseStudy) : Prop :=
+  ∀ record ∈ study.characterizations,
+    ∃ link ∈ study.characterizationLinks, link.evidence = record
+
+def PaperCaseStudy.spectraHaveClaimLinks (study : PaperCaseStudy) : Prop :=
+  ∀ record ∈ study.spectra,
+    ∃ link ∈ study.spectralLinks, link.evidence = record
+
+def PaperCaseStudy.computationsHaveClaimLinks (study : PaperCaseStudy) : Prop :=
+  ∀ record ∈ study.computations,
+    ∃ link ∈ study.computationalLinks, link.evidence = record
+
+def PaperCaseStudy.fittedParametersHaveClaimLinks (study : PaperCaseStudy) : Prop :=
+  ∀ record ∈ study.fittedParameters,
+    ∃ link ∈ study.fittedParameterLinks, link.evidence = record
+
 def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
   study.assumptionsSatisfied ∧ study.claimReferencesComplete ∧
     study.reactionAuditRecorded ∧ study.linksReferenceClaims ∧
     study.linksReferenceCharacterizations ∧ study.linksReferenceSpectra ∧
     study.linksReferenceComputations ∧ study.linksReferenceFittedParameters ∧
+    study.measurementsHaveClaimLinks ∧
+    study.characterizationsHaveClaimLinks ∧
+    study.spectraHaveClaimLinks ∧
+    study.computationsHaveClaimLinks ∧
+    study.fittedParametersHaveClaimLinks ∧
     study.controlSourcesRecorded ∧ study.measurementSourcesRecorded ∧
     study.characterizationSourcesRecorded ∧ study.spectralSourcesRecorded ∧
     study.computationalSourcesRecorded ∧
