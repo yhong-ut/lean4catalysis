@@ -92,6 +92,7 @@ Each paper adapter follows the same staged review.
    valid paths, capacity bounds, and state restoration.
 5. Link each model and evidence record to the relevant paper claim, then keep
    reported, fitted, assumed, hypothetical, and proved statuses distinct.
+   Every link also retains a nonempty review note.
 
 An `unreported` control result is a recorded absence of source information. It
 does not count as a negative control and cannot pass the catalytic

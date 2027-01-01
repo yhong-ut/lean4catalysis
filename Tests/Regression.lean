@@ -349,6 +349,15 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
   exact haruta1987Candidate_mechanism_links_cover_records A Rgas T s h
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).measurementLinksComplete := by
+  simp [PaperCaseStudy.measurementLinksComplete, haruta1987CandidateCaseStudy]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).mechanismLinksComplete := by
+  simp [PaperCaseStudy.mechanismLinksComplete, haruta1987CandidateCaseStudy,
+    haruta1987MechanismClaimLink]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).hasMechanismRecord := by
   simp [PaperCaseStudy.hasMechanismRecord, haruta1987CandidateCaseStudy,
     haruta1987BoundedMechanism]

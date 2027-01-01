@@ -315,6 +315,24 @@ def PaperCaseStudy.linksReferenceComputations (study : PaperCaseStudy) : Prop :=
 def PaperCaseStudy.linksReferenceFittedParameters (study : PaperCaseStudy) : Prop :=
   ∀ link ∈ study.fittedParameterLinks, link.claim ∈ study.claims
 
+def PaperCaseStudy.measurementLinksComplete (study : PaperCaseStudy) : Prop :=
+  ∀ link ∈ study.measurementLinks, link.notes ≠ ""
+
+def PaperCaseStudy.characterizationLinksComplete (study : PaperCaseStudy) : Prop :=
+  ∀ link ∈ study.characterizationLinks, link.notes ≠ ""
+
+def PaperCaseStudy.mechanismLinksComplete (study : PaperCaseStudy) : Prop :=
+  ∀ link ∈ study.mechanismLinks, link.notes ≠ ""
+
+def PaperCaseStudy.spectralLinksComplete (study : PaperCaseStudy) : Prop :=
+  ∀ link ∈ study.spectralLinks, link.notes ≠ ""
+
+def PaperCaseStudy.computationalLinksComplete (study : PaperCaseStudy) : Prop :=
+  ∀ link ∈ study.computationalLinks, link.notes ≠ ""
+
+def PaperCaseStudy.fittedParameterLinksComplete (study : PaperCaseStudy) : Prop :=
+  ∀ link ∈ study.fittedParameterLinks, link.notes ≠ ""
+
 def PaperCaseStudy.measurementsHaveClaimLinks (study : PaperCaseStudy) : Prop :=
   ∀ record ∈ study.measurements,
     ∃ link ∈ study.measurementLinks, link.evidence = record
@@ -346,6 +364,12 @@ def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
     study.linksReferenceCharacterizations ∧ study.linksReferenceSpectra ∧
     study.linksReferenceMechanisms ∧
     study.linksReferenceComputations ∧ study.linksReferenceFittedParameters ∧
+    study.measurementLinksComplete ∧
+    study.characterizationLinksComplete ∧
+    study.mechanismLinksComplete ∧
+    study.spectralLinksComplete ∧
+    study.computationalLinksComplete ∧
+    study.fittedParameterLinksComplete ∧
     study.measurementsHaveClaimLinks ∧
     study.characterizationsHaveClaimLinks ∧
     study.mechanismsHaveClaimLinks ∧
