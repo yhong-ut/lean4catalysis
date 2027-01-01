@@ -121,7 +121,7 @@ records, and the bounded CO-oxidation adapter. Its gates are as follows.
 | Regression tests and AxiomAudit | met | The remaining output is the expected kernel-axiom report |
 | Typed units, transitions, claims, and evidence APIs | met for the current scope | Broader chemistry and richer instrument models remain future work |
 | Reproducible CI configuration | met | Keep the locked toolchain and dependency revisions unchanged for the release |
-| User-facing documentation | open | Replace the starter README text with setup, module map, examples, and known limitations |
+| User-facing documentation | met for current scope | `README.md` now contains setup, module map, examples, evidence rules, and known limitations |
 | License and author metadata | open | Add the chosen license and project metadata, then re-enable the header-style linter |
 | Release notes and version tag | partial | `README.md` and `CHANGELOG.md` now record the supported scope and known gaps; create the version tag only after license and author metadata are finalized |
 
