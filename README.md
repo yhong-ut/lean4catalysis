@@ -90,13 +90,15 @@ The following items are intentionally outside the current foundation scope.
   assignments are represented as evidence metadata rather than proved models.
 - Broader element-specific valence rules and richer lateral-interaction models
   remain future work.
-- License and author metadata have not yet been finalized for publication.
+- The package metadata names `hongfamily` as the author and uses the
+  Apache-2.0 license. A publication tag still requires a final maintainer
+  review of those metadata.
 
 ## Project status
 
 The current implementation position is Phase 5, with the evidence
 infrastructure from Phase 6 in place. A foundation release can be made after
-the documentation, license, metadata, and release-note gates are closed. A
+the final metadata review and release-note gates are closed. A
 first paper formalization release additionally requires a selected anchor
 paper, a complete reaction audit, source-grounded measurements and
 characterization, linked spectra or an explicit no-spectrum record, and a

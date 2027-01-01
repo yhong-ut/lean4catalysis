@@ -1,5 +1,9 @@
 name = "lean4chemistry"
 version = "0.1.0"
+description = "Lean formalization tools for multiphase catalysis papers"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+authors = ["hongfamily"]
 keywords = ["math"]
 defaultTargets = ["Lean4chemistry", "Lean4chemistryTests"]
 
@@ -8,9 +12,7 @@ pp.unicode.fun = true # pretty-prints `fun a ↦ b`
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
-# Project copyright and author metadata will be added when the repository
-# license is finalized.
-weak.linter.style.header = false
+weak.linter.style.header = true
 
 [[require]]
 name = "mathlib"

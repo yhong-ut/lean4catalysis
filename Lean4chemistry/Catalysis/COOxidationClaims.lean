@@ -1,9 +1,13 @@
+/-
+Copyright (c) 2026 hongfamily. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: hongfamily
+-/
+
 import Lean4chemistry.Catalysis.COOxidation
 import Lean4chemistry.Evidence.Characterization
 import Lean4chemistry.Evidence.PaperClaims
 import Lean4chemistry.Evidence.PaperCaseStudy
-
-set_option linter.style.header false
 
 /-!
 # Typed claims for the CO oxidation adapter

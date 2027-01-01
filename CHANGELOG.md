@@ -13,6 +13,8 @@ release yet.
   fitted-parameter records with claim-link checks.
 - Added reaction-audit records for catalyst identity, catalyst role, control
   experiments, turnover, stability, and non-consumption evidence.
+- Added the Apache-2.0 license, package author metadata, and project-wide
+  copyright headers with the header-style linter enabled.
 - Kept the Haruta 1987 case study as a candidate with abstract-level evidence
   only. Missing source data remain explicitly unreported or empty.
 
@@ -20,5 +22,6 @@ release yet.
 
 The first tagged foundation release will include the pinned Lean and
 dependency revisions, the tested reusable library, the evidence layer, and a
-release note that lists the supported scope and known limitations. A license
-and author metadata must be selected before that tag is created.
+release note that lists the supported scope and known limitations. The package
+uses Apache-2.0 and records `hongfamily` as its author metadata. A final
+maintainer review is required before that tag is created.

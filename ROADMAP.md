@@ -74,8 +74,8 @@ studies**, supported by the evidence work in **Phase 6**.
 - **Phase 0** is substantially implemented. Builds, CI, regression tests,
   assumption ledgers, typed claim statuses, citation fields, and AxiomAudit are
   present. The Haruta DOI citation is recorded, while broader source
-  cross-checking remains pending. The header-style linter is disabled at the
-  project level until copyright and author metadata are finalized.
+  cross-checking remains pending. Copyright, author metadata, and the
+  header-style linter are now configured for the Apache-2.0 foundation release.
 - **Phase 1** is implemented for the current finite-dimensional scope. Units,
   isotopes, molecular graphs, weighted graph invariants, and optional H/C/O
   valence conventions are available. Broader element-specific chemistry is
@@ -122,8 +122,8 @@ records, and the bounded CO-oxidation adapter. Its gates are as follows.
 | Typed units, transitions, claims, and evidence APIs | met for the current scope | Broader chemistry and richer instrument models remain future work |
 | Reproducible CI configuration | met | Keep the locked toolchain and dependency revisions unchanged for the release |
 | User-facing documentation | met for current scope | `README.md` now contains setup, module map, examples, evidence rules, and known limitations |
-| License and author metadata | open | Add the chosen license and project metadata, then re-enable the header-style linter |
-| Release notes and version tag | partial | `README.md` and `CHANGELOG.md` now record the supported scope and known gaps; create the version tag only after license and author metadata are finalized |
+| License and author metadata | met for current scope | `LICENSE` uses Apache-2.0, package metadata names `hongfamily`, and the header linter is enabled |
+| Release notes and version tag | partial | `README.md` and `CHANGELOG.md` record the supported scope and known gaps; create the version tag after final maintainer review |
 
 This puts the foundation release close to a publishable state. The remaining
 work is release hygiene and documentation rather than a new chemistry theorem.
