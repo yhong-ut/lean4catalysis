@@ -171,6 +171,9 @@ def PaperCaseStudy.claimReferencesComplete (study : PaperCaseStudy) : Prop :=
 def PaperCaseStudy.assumptionsSatisfied (study : PaperCaseStudy) : Prop :=
   AssumptionLedger.Satisfies study.assumptions
 
+def PaperCaseStudy.assumptionSourcesRecorded (study : PaperCaseStudy) : Prop :=
+  AssumptionLedger.sourcesRecorded study.assumptions
+
 def PaperCaseStudy.controlKindRecorded
     (study : PaperCaseStudy) (kind : ControlExperimentKind) : Prop :=
   ∃ control ∈ study.controls, control.kind = kind
@@ -266,7 +269,8 @@ def PaperCaseStudy.fittedParametersHaveClaimLinks (study : PaperCaseStudy) : Pro
     ∃ link ∈ study.fittedParameterLinks, link.evidence = record
 
 def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
-  study.assumptionsSatisfied ∧ study.claimReferencesComplete ∧
+  study.assumptionsSatisfied ∧ study.assumptionSourcesRecorded ∧
+    study.claimReferencesComplete ∧
     study.reactionAuditRecorded ∧ study.linksReferenceClaims ∧
     study.linksReferenceCharacterizations ∧ study.linksReferenceSpectra ∧
     study.linksReferenceComputations ∧ study.linksReferenceFittedParameters ∧

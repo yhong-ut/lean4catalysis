@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: yhong-ut
 -/
 
+import Lean4catalysis.Evidence.Measurements
+
 /-!
 # Formal assumption ledgers
 
@@ -14,6 +16,8 @@ explicit satisfaction hypothesis.
 -/
 
 namespace Lean4Catalysis.Evidence.Assumptions
+
+open Lean4Catalysis.Evidence.Measurements
 
 inductive AssumptionKind
   | physical
@@ -27,6 +31,7 @@ structure AssumptionEntry where
   label : String
   statement : Prop
   kind : AssumptionKind
+  sourceKind : EvidenceSourceKind
   source : String
   description : String
 
@@ -37,6 +42,9 @@ namespace AssumptionLedger
 /-- Every formal proposition recorded in a ledger holds. -/
 def Satisfies (ledger : AssumptionLedger) : Prop :=
   ∀ entry, entry ∈ ledger → entry.statement
+
+def sourcesRecorded (ledger : AssumptionLedger) : Prop :=
+  ∀ entry ∈ ledger, entry.source ≠ "" ∧ entry.sourceKind.isKnown
 
 theorem satisfies_nil : Satisfies [] := by
   intro entry hmem

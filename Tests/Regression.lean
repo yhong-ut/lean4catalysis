@@ -333,6 +333,10 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
   simp [PaperCaseStudy.characterizationSourcesRecorded, haruta1987CandidateCaseStudy,
     haruta1987PreparationCharacterization, EvidenceSourceKind.isKnown]
 
+example (A Rgas T : ℝ) :
+    AssumptionLedger.sourcesRecorded (rateAssumptions A Rgas T) := by
+  simp [AssumptionLedger.sourcesRecorded, rateAssumptions, EvidenceSourceKind.isKnown]
+
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).reactionAssessment.catalyticEvidence.stability =
       .reported := by

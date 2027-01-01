@@ -17,6 +17,8 @@ release yet.
   copyright headers with the header-style linter enabled.
 - Made case-study review readiness require claim links for every recorded
   measurement, characterization, spectrum, computation, and fitted parameter.
+- Added source-kind provenance to assumption entries and made review readiness
+  reject assumptions without a known source locator.
 - Kept the Haruta 1987 case study as a candidate with abstract-level evidence
   only. Missing source data remain explicitly unreported or empty.
 

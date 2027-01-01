@@ -184,11 +184,11 @@ Current status
 The toolchain, locked dependencies, CI workflow, and library build are in
 place. `Tests/Regression.lean` provides a dedicated regression target, and
 `Tests/AxiomAudit.lean` keeps the current kernel assumptions visible for
-selected paper-facing theorems. Project documentation beyond the starter
-README is still needed. `Lean4catalysis/Evidence/Assumptions.lean` now
-provides typed assumption entries with proposition, role, source, and
-description fields, together with ledger satisfaction and decomposition
-theorems. `Lean4catalysis/Evidence/PaperClaims.lean` now provides typed claim
+  selected paper-facing theorems. The README and roadmap document the current
+  supported scope and release gates. `Lean4catalysis/Evidence/Assumptions.lean`
+  provides typed assumption entries with proposition, role, source kind,
+  source locator, and description fields, together with ledger satisfaction and
+  decomposition theorems. `Lean4catalysis/Evidence/PaperClaims.lean` now provides typed claim
 statuses and dependent evidence records, so only a `proved` claim carries a
 Lean proof of its proposition. The CO oxidation adapter now exposes a small
 claim bundle in `Lean4catalysis/Catalysis/COOxidationClaims.lean` that keeps
@@ -207,11 +207,12 @@ claims grouped by proof and evidence status.
 references, assumption ledgers, dimensional measurements, characterization
 records, spectral records, and claim bundles, including a predicate for
 checking that every claim has a citation.
-Case-study review predicates now also expose assumption-ledger satisfaction and
-the list of claims missing references. Review readiness now also checks that
+Case-study review predicates now also expose assumption-ledger satisfaction,
+assumption-source provenance, and the list of claims missing references.
+Review readiness now also checks that
 measurement, characterization, and spectral links point to claims in the same
 case study, and that all recorded evidence has a known source kind and locator.
-This source check includes paper claims themselves.
+This source check includes paper claims and assumption entries themselves.
 Measurement records can now be linked to typed claims with an explicit
 supports/reports/calibrates/contradicts relation, and case studies can check
 that every link points to one of their claims. `PaperCaseStudy` also records a
