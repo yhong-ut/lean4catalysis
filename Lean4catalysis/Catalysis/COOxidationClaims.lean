@@ -19,6 +19,7 @@ while a reported mechanism statement remains explicitly unproved.
 
 namespace Lean4Catalysis.Catalysis.COOxidation
 
+open Lean4Catalysis.Catalysis.ElementarySteps
 open Lean4Catalysis.Evidence.Characterization
 open Lean4Catalysis.Evidence.Measurements
 open Lean4Catalysis.Evidence.PaperClaims
@@ -65,6 +66,16 @@ def conservationClaims (s : State) (h : canReact s) : ClaimSet :=
   [ carbonConservationClaim s h
   , oxygenConservationClaim s h
   , atomInvariantClaim s h ]
+
+def boundedMechanismRestorationClaim (s : State) (h : canReact s) : PaperClaim :=
+  { label := "bounded reversible surface path restores the state"
+    statement := runInvariant boundedSurfaceMechanism s = s
+    evidence := .proved (boundedSurfaceMechanism_restores_state s h)
+    sourceKind := .derived
+    source := "CO oxidation bounded surface mechanism"
+    notes := "The forward and reverse surface steps restore the adapter state. \
+      This is a model-derived result and is not evidence of a complete paper cycle."
+    reference := none }
 
 /-- Bibliographic record for the first supported-gold CO oxidation candidate.
 
@@ -190,7 +201,8 @@ def haruta1987Controls : List ControlExperiment :=
 def haruta1987CandidateClaims (s : State) (h : canReact s) : ClaimSet :=
   (conservationClaims s h).map attachHaruta1987Reference ++
     [ attachHaruta1987Reference (reportedReactionDomainClaim s)
-    , attachHaruta1987Reference haruta1987PreparationClaim ]
+    , attachHaruta1987Reference haruta1987PreparationClaim
+    , attachHaruta1987Reference (boundedMechanismRestorationClaim s h) ]
 
 def haruta1987CandidateCaseStudy
     (A Rgas T : ℝ) (s : State) (h : canReact s) : PaperCaseStudy :=
@@ -232,7 +244,8 @@ theorem haruta1987Candidate_claimReferencesComplete
     List.mem_cons, List.not_mem_nil, or_false] at hclaim
   rcases hclaim with ⟨original, horiginal, rfl⟩ | hclaim
   · rfl
-  · rcases hclaim with rfl | rfl
+  · rcases hclaim with rfl | rfl | rfl
+    · rfl
     · rfl
     · rfl
 

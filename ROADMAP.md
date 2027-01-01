@@ -245,6 +245,9 @@ preserves that bound, while reverse reaction requires an explicit capacity
 precondition.
 The full bounded reversible path therefore restores the initial capacity
 bound as well as the atom invariant.
+Its state-restoration theorem is now exposed as a proved, model-derived claim
+in the Haruta candidate claim bundle, with the paper reference kept separate
+from the derivation source.
 
 ## Phase 1 — Reusable chemical and physical core
 

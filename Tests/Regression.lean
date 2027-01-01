@@ -68,6 +68,15 @@ example (s : State) (h : canReact s) :
   exact atomInvariant_conserved s h
 
 example (s : State) (h : canReact s) :
+    (boundedMechanismRestorationClaim s h).status = .proved := by
+  rfl
+
+example (s : State) (h : canReact s) :
+    attachHaruta1987Reference (boundedMechanismRestorationClaim s h) ∈
+      haruta1987CandidateClaims s h := by
+  simp [haruta1987CandidateClaims]
+
+example (s : State) (h : canReact s) :
     ValidInvariantPath s boundedSurfaceMechanism := by
   exact boundedSurfaceMechanism_valid s h
 
