@@ -151,7 +151,7 @@ checking that every claim has a citation.
 Case-study review predicates now also expose assumption-ledger satisfaction and
 the list of claims missing references. Review readiness now also checks that
 measurement, characterization, and spectral links point to claims in the same
-case study.
+case study, and that all recorded evidence has a known source kind and locator.
 Measurement records can now be linked to typed claims with an explicit
 supports/reports/calibrates/contradicts relation, and case studies can check
 that every link points to one of their claims. `PaperCaseStudy` also records a

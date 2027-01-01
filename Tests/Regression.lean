@@ -296,7 +296,26 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
   simp [PaperCaseStudy.reactionAuditRecorded, haruta1987CandidateCaseStudy,
     PaperCaseStudy.controlKindRecorded, haruta1987ReactionAssessment,
     haruta1987Controls, haruta1987CatalystFreeControl,
-    haruta1987SupportOnlyControl, haruta1987SubstrateOnlyControl]
+    haruta1987SupportOnlyControl, haruta1987SubstrateOnlyControl,
+    EvidenceSourceKind.isKnown]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).controlSourcesRecorded := by
+  simp [PaperCaseStudy.controlSourcesRecorded, haruta1987CandidateCaseStudy,
+    haruta1987Controls, haruta1987CatalystFreeControl,
+    haruta1987SupportOnlyControl, haruta1987SubstrateOnlyControl,
+    EvidenceSourceKind.isKnown]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).measurementSourcesRecorded := by
+  simp [PaperCaseStudy.measurementSourcesRecorded, haruta1987CandidateCaseStudy,
+    haruta1987TemperatureMeasurement, exactEvidenceWithSourceKind,
+    EvidenceSourceKind.isKnown]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).characterizationSourcesRecorded := by
+  simp [PaperCaseStudy.characterizationSourcesRecorded, haruta1987CandidateCaseStudy,
+    haruta1987PreparationCharacterization, EvidenceSourceKind.isKnown]
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).reactionAssessment.catalyticEvidence.stability =

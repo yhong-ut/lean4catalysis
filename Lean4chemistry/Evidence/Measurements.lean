@@ -29,6 +29,10 @@ inductive EvidenceSourceKind
   | unknown
   deriving DecidableEq, Repr
 
+def EvidenceSourceKind.isKnown : EvidenceSourceKind → Prop
+  | .unknown => False
+  | _ => True
+
 structure Interval (d : Dimension) where
   lower : Quantity d
   upper : Quantity d

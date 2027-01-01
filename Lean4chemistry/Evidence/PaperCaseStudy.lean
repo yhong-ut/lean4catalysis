@@ -165,12 +165,32 @@ def PaperCaseStudy.catalyticClassificationGate (study : PaperCaseStudy) : Prop :
 
 def PaperCaseStudy.reactionAuditRecorded (study : PaperCaseStudy) : Prop :=
   study.reactionAssessment.source ≠ "" ∧
+    study.reactionAssessment.sourceKind.isKnown ∧
     study.reactionAssessment.basis ≠ "" ∧
     study.reactionAssessment.catalystIdentity ≠ "" ∧
     study.reactionAssessment.catalystRole ≠ .undetermined ∧
     study.reactionAssessment.catalyticEvidence.source ≠ "" ∧
+    study.reactionAssessment.catalyticEvidence.sourceKind.isKnown ∧
     study.reactionAssessment.catalyticEvidence.notes ≠ "" ∧
     study.controlKindRecorded .catalystFree
+
+def PaperCaseStudy.controlSourcesRecorded (study : PaperCaseStudy) : Prop :=
+  ∀ control ∈ study.controls,
+    control.source ≠ "" ∧ control.sourceKind.isKnown
+
+def PaperCaseStudy.measurementSourcesRecorded (study : PaperCaseStudy) : Prop :=
+  ∀ record ∈ study.measurements,
+    record.2.source ≠ "" ∧ record.2.sourceKind.isKnown
+
+def PaperCaseStudy.characterizationSourcesRecorded (study : PaperCaseStudy) : Prop :=
+  ∀ record ∈ study.characterizations,
+    record.source ≠ "" ∧ record.sourceKind.isKnown
+
+def PaperCaseStudy.spectralSourcesRecorded (study : PaperCaseStudy) : Prop :=
+  ∀ record ∈ study.spectra,
+    record.2.spectrum.source ≠ "" ∧
+      record.2.characterization.source ≠ "" ∧
+      record.2.characterization.sourceKind.isKnown
 
 def PaperCaseStudy.linksReferenceClaims (study : PaperCaseStudy) : Prop :=
   ∀ link ∈ study.measurementLinks, link.claim ∈ study.claims
@@ -184,7 +204,9 @@ def PaperCaseStudy.linksReferenceSpectra (study : PaperCaseStudy) : Prop :=
 def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
   study.assumptionsSatisfied ∧ study.claimReferencesComplete ∧
     study.reactionAuditRecorded ∧ study.linksReferenceClaims ∧
-    study.linksReferenceCharacterizations ∧ study.linksReferenceSpectra
+    study.linksReferenceCharacterizations ∧ study.linksReferenceSpectra ∧
+    study.controlSourcesRecorded ∧ study.measurementSourcesRecorded ∧
+    study.characterizationSourcesRecorded ∧ study.spectralSourcesRecorded
 
 theorem PaperCaseStudy.claimsByStatus_mem_iff
     (study : PaperCaseStudy) (status : ClaimStatus) (claim : PaperClaim) :
