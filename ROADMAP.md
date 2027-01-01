@@ -223,9 +223,10 @@ candidate records catalyst-free, support-only, and substrate-only controls as
 remains undetermined and the initial catalytic gate does not pass. Its abstract
 reports stability in a moistened gas atmosphere, but turnover and non-
 consumption evidence remain `unreported`. The reaction-audit predicate now
-also requires a recorded catalyst identity and role, evidence provenance, and
-evidence notes, together with a recorded catalyst-free control, before the
-audit is considered complete.
+also requires a recorded catalyst identity and role, evidence provenance,
+evidence notes, and all three core controls catalyst-free, support-only, and
+substrate-only before the audit is considered complete. Each control can still
+be recorded as `unreported`.
 
 ## Phase 1 — Reusable chemical and physical core
 

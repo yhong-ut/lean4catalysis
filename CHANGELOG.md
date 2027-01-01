@@ -13,6 +13,8 @@ release yet.
   fitted-parameter records with claim-link checks.
 - Added reaction-audit records for catalyst identity, catalyst role, control
   experiments, turnover, stability, and non-consumption evidence.
+- Made a complete reaction audit require recorded catalyst-free, support-only,
+  and substrate-only controls while preserving `unreported` results.
 - Added the Apache-2.0 license, package author metadata, and project-wide
   copyright headers with the header-style linter enabled.
 - Made case-study review readiness require claim links for every recorded
