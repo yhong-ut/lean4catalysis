@@ -275,8 +275,10 @@ atom-invariant preservation and state restoration. It remains a bounded
 reversible pair, not a claim that the paper's full catalytic cycle has been
 formalized.
 `COPhaseAdapter.lean` connects typed CO, O, and CO₂ species to the generic
-gas-surface state and proves total-material conservation for adsorption and
-desorption, while keeping the one-site bridge explicitly provisional.
+gas-surface state. It proves total-material conservation for adsorption and
+desorption, and maps the bounded surface reaction to the existing CO state
+adapter with atom-invariant preservation and a one-adsorbate occupancy drop.
+The one-site bridge remains explicitly provisional.
 The adapter also exposes a finite surface-capacity bound. Forward reaction
 preserves that bound, while reverse reaction requires an explicit capacity
 precondition.

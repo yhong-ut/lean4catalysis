@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: yhong-ut
 -/
 
+import Lean4catalysis.Catalysis.COOxidation
 import Lean4catalysis.Catalysis.ElementarySteps
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Typed gas-surface entry points for CO oxidation
@@ -20,6 +22,7 @@ namespace Lean4Catalysis.Catalysis.COPhaseAdapter
 open Lean4Catalysis.Catalysis.ElementarySteps
 open Lean4Catalysis.Catalysis.MultiOccupancy
 open Lean4Catalysis.Catalysis.PhaseState
+open Lean4Catalysis.Catalysis.COOxidation
 
 inductive Species
   | co
@@ -43,6 +46,69 @@ def canDesorbCO (s : State) : Prop :=
 
 def desorbCO (s : State) : State :=
   desorb s coSite Species.co
+
+def surfaceOxidize (h : SiteOccupancy Site Species) :
+    SiteOccupancy Site Species :=
+  surfaceAdd
+    (surfaceRemove (surfaceRemove h coSite Species.co) coSite Species.oxygen)
+    coSite Species.co2
+
+def canOxidizeCO (s : State) : Prop :=
+  0 < s.surface (coSite, Species.co) ∧
+    0 < s.surface (coSite, Species.oxygen)
+
+def oxidizeCO (s : State) : State :=
+  { s with surface := surfaceOxidize s.surface }
+
+def toCOState (s : State) : Lean4Catalysis.Catalysis.COOxidation.State :=
+  { co := s.surface (coSite, Species.co)
+    oxygen := s.surface (coSite, Species.oxygen)
+    co2 := s.surface (coSite, Species.co2) }
+
+def phaseAtomInvariant (s : State) : AtomInvariant :=
+  atomInvariant (toCOState s)
+
+theorem coState_ext {a b : Lean4Catalysis.Catalysis.COOxidation.State}
+    (hco : a.co = b.co) (hoxygen : a.oxygen = b.oxygen)
+    (hco2 : a.co2 = b.co2) : a = b := by
+  cases a
+  cases b
+  simp_all
+
+theorem oxidizeCO_toCOState (s : State) (_h : canOxidizeCO s) :
+    toCOState (oxidizeCO s) = react (toCOState s) := by
+  unfold toCOState oxidizeCO surfaceOxidize canOxidizeCO at *
+  apply coState_ext <;> simp [react, surfaceAdd, surfaceRemove, coSite]
+
+theorem oxidizeCO_atomInvariant_conserved (s : State) (h : canOxidizeCO s) :
+    phaseAtomInvariant (oxidizeCO s) = phaseAtomInvariant s := by
+  rw [show phaseAtomInvariant (oxidizeCO s) =
+      atomInvariant (react (toCOState s)) by
+        unfold phaseAtomInvariant
+        rw [oxidizeCO_toCOState s h]]
+  exact atomInvariant_conserved (toCOState s) ⟨h.1, h.2⟩
+
+theorem oxidizeCO_occupied_decreases (s : State) (h : canOxidizeCO s) :
+    totalSpecies (oxidizeCO s).surface + 1 = totalSpecies s.surface := by
+  unfold oxidizeCO surfaceOxidize
+  have hco : 0 < s.surface (coSite, Species.co) := h.1
+  have hoxygen : 0 < s.surface (coSite, Species.oxygen) := h.2
+  have ho : 0 < (surfaceRemove s.surface coSite Species.co)
+      (coSite, Species.oxygen) := by
+    simpa [surfaceRemove] using h.2
+  rw [surfaceAdd_total,
+    surfaceRemove_total (surfaceRemove s.surface coSite Species.co)
+      coSite Species.oxygen ho,
+    surfaceRemove_total s.surface coSite Species.co hco]
+  have htotal : s.surface (coSite, Species.co) +
+      s.surface (coSite, Species.oxygen) ≤ totalSpecies s.surface := by
+    have hsum := Finset.sum_le_sum_of_subset
+      (s := ({(coSite, Species.co), (coSite, Species.oxygen)} :
+        Finset (Site × Species))) (t := Finset.univ)
+      (f := fun p => s.surface p) (Finset.subset_univ _)
+    simpa [totalSpecies, coSite, Species] using hsum
+  have htotal_ge : 2 ≤ totalSpecies s.surface := by omega
+  omega
 
 def coAdsorptionStep :
     ElementaryStep State (totalMaterial (V := Site) (A := Species)) :=

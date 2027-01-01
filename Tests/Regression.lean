@@ -122,6 +122,28 @@ example (s : Lean4Catalysis.Catalysis.COPhaseAdapter.State)
       totalMaterial s := by
   exact Lean4Catalysis.Catalysis.COPhaseAdapter.desorbCO_conserves s h
 
+example (s : Lean4Catalysis.Catalysis.COPhaseAdapter.State)
+    (h : Lean4Catalysis.Catalysis.COPhaseAdapter.canOxidizeCO s) :
+    Lean4Catalysis.Catalysis.COPhaseAdapter.toCOState
+        (Lean4Catalysis.Catalysis.COPhaseAdapter.oxidizeCO s) =
+      Lean4Catalysis.Catalysis.COOxidation.react
+        (Lean4Catalysis.Catalysis.COPhaseAdapter.toCOState s) := by
+  exact Lean4Catalysis.Catalysis.COPhaseAdapter.oxidizeCO_toCOState s h
+
+example (s : Lean4Catalysis.Catalysis.COPhaseAdapter.State)
+    (h : Lean4Catalysis.Catalysis.COPhaseAdapter.canOxidizeCO s) :
+    Lean4Catalysis.Catalysis.COPhaseAdapter.phaseAtomInvariant
+        (Lean4Catalysis.Catalysis.COPhaseAdapter.oxidizeCO s) =
+      Lean4Catalysis.Catalysis.COPhaseAdapter.phaseAtomInvariant s := by
+  exact Lean4Catalysis.Catalysis.COPhaseAdapter.oxidizeCO_atomInvariant_conserved s h
+
+example (s : Lean4Catalysis.Catalysis.COPhaseAdapter.State)
+    (h : Lean4Catalysis.Catalysis.COPhaseAdapter.canOxidizeCO s) :
+    totalSpecies
+          (Lean4Catalysis.Catalysis.COPhaseAdapter.oxidizeCO s).surface + 1 =
+      totalSpecies s.surface := by
+  exact Lean4Catalysis.Catalysis.COPhaseAdapter.oxidizeCO_occupied_decreases s h
+
 example (x : ℝ) :
     Unit.convert nanometer meter x = x / 1_000_000_000 := by
   exact nanometer_to_meter x
