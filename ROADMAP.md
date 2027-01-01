@@ -130,12 +130,12 @@ work is release hygiene and documentation rather than a new chemistry theorem.
 
 ### First paper formalization release
 
-The first paper release starts only after an anchor paper is selected and its
+The first paper release starts after an anchor paper is selected and its
 source set is frozen. The following gates are required for that release.
 
 | Gate | Current state | Blocking item |
 | --- | --- | --- |
-| Anchor paper and source set | Haruta 1987 is a candidate | Explicitly select the paper and record the primary source, citations, and any theory or computation sources used |
+| Anchor paper and source set | Haruta 1987 is the provisional anchor | Freeze the full source set and record the primary source, citations, and any theory or computation sources used |
 | Reaction audit | Partially recorded | Complete catalyst-free, support-only, substrate-only, turnover, stability, and non-consumption controls, preserving `unreported` where the sources provide no result |
 | Mechanism and phase model | Bounded CO oxidation adapter exists | Transcribe the paper's relevant mechanism, phases, site assumptions, and domains into the paper adapter |
 | Main measured inputs | One abstract-derived temperature and one preparation observation | Add source-located conversion, particle-size or dispersion, conditions, and other numbers used by the formal claims |
@@ -464,10 +464,9 @@ Each paper is formalized through the same sequence.
 8. Mark claims that remain hypotheses, numerical fits, or outside the
    formal model.
 
-The first case study should be a bounded mechanism such as CO oxidation,
-water-gas shift, ammonia synthesis, or hydrogen spillover. A case study is
-complete only when the formal assumptions and the paper's main derived
-claims can be read side by side.
+The first case study is provisionally the Haruta 1987 supported-gold CO
+oxidation paper. A case study is complete only when the formal assumptions and
+the paper's main derived claims can be read side by side.
 
 ## Suggested classic paper case studies
 
@@ -476,7 +475,8 @@ They cover adsorption, non-ideal kinetics, supported metals, structure
 sensitivity, spillover, and characterization or spectroscopy. The entries with
 DOIs were checked against Crossref metadata. The Temkin--Pyzhev entry keeps the
 printed volume and page range but is marked as a translation-sensitive record.
-No paper has been selected as the project anchor yet.
+Haruta 1987 is the provisional project anchor. The full source set still must
+be frozen before a paper formalization release.
 
 | Candidate | Bibliographic record | Formalization target | Evidence and spectroscopy focus |
 | --- | --- | --- | --- |
@@ -490,13 +490,14 @@ No paper has been selected as the project anchor yet.
 | Supported gold CO oxidation, 1987 | Masatake Haruta, Tetsuhiko Kobayashi, Hiroshi Sano, and Nobumasa Yamada, “Novel Gold Catalysts for the Oxidation of Carbon Monoxide at a Temperature far Below 0 °C,” *Chemistry Letters* **16**(2) (1987), 405--408. [DOI 10.1246/cl.1987.405](https://doi.org/10.1246/cl.1987.405) | The existing bounded CO oxidation adapter, supported-metal interfaces, and particle-size or support effects | CO conversion and temperature records, catalyst preparation metadata, and only the characterization methods reported by the selected source |
 | Spillover review, 1995 | W. Curtis Conner Jr. and John L. Falconer, “Spillover in Heterogeneous Catalysis,” *Chemical Reviews* **95**(3) (1995), 759--788. [DOI 10.1021/cr00035a014](https://doi.org/10.1021/cr00035a014) | Graph-based spillover transitions, support boundaries, and the distinction between mechanism evidence and hypothesis | Isotope exchange, adsorption or desorption measurements, and support characterization as reported |
 
-The best first candidate for the current code is the Haruta paper because the
-repository already contains a bounded CO oxidation adapter. Its candidate
-record now contains the abstract-reported temperature point, a preparation and
-composition observation, and a link to the reported reaction-domain claim.
-The record still has no spectrum and does not include the full paper's
-particle-size or conversion table. The Eischens and Delgass--Boudart papers are
-useful companion examples for testing the Phase 6 spectroscopy layer.
+The Haruta 1987 paper is the provisional anchor for the first full case study
+because the repository already contains a bounded CO oxidation adapter. Its
+candidate record now contains the abstract-reported temperature point, a
+preparation and composition observation, and a link to the reported
+reaction-domain claim. The record still has no spectrum and does not include
+the full paper's particle-size or conversion table. The Eischens and
+Delgass--Boudart papers are useful companion examples for testing the Phase 6
+spectroscopy layer, but they are not anchor papers for the first release.
 
 ## Phase 6 — Evidence and uncertainty
 

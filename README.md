@@ -10,6 +10,9 @@ foundation release, while the first complete paper formalization is still in
 progress. See [`ROADMAP.md`](ROADMAP.md) for the release gates and current
 paper-case-study status.
 
+Generated API documentation is published at the
+[lean4catalysis documentation site](https://yhong-ut.github.io/lean4catalysis/docs/).
+
 ## Scope
 
 The current implementation covers the following areas.
