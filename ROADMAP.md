@@ -278,7 +278,9 @@ formalized.
 gas-surface state. It proves total-material conservation for adsorption and
 desorption, and maps the bounded surface reaction to the existing CO state
 adapter with atom-invariant preservation and a one-adsorbate occupancy drop.
-The one-site bridge remains explicitly provisional.
+It also exposes typed CO diffusion over arbitrary finite site graphs with
+material and capacity preservation. The one-site reaction bridge remains
+explicitly provisional.
 The adapter also exposes a finite surface-capacity bound. Forward reaction
 preserves that bound, while reverse reaction requires an explicit capacity
 precondition.

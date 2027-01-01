@@ -144,6 +144,24 @@ example (s : Lean4Catalysis.Catalysis.COPhaseAdapter.State)
       totalSpecies s.surface := by
   exact Lean4Catalysis.Catalysis.COPhaseAdapter.oxidizeCO_occupied_decreases s h
 
+example {T : Type} (G : SiteGraph V T)
+    (s : Lean4Catalysis.Catalysis.COPhaseAdapter.GraphState V)
+    (u v : V)
+    (h : Lean4Catalysis.Catalysis.COPhaseAdapter.canDiffuseCO G s u v) :
+    totalMaterial
+        (Lean4Catalysis.Catalysis.COPhaseAdapter.diffuseCO s u v) =
+      totalMaterial s := by
+  exact Lean4Catalysis.Catalysis.COPhaseAdapter.diffuseCO_conserves G s u v h
+
+example {T : Type} (G : SiteGraph V T)
+    (s : Lean4Catalysis.Catalysis.COPhaseAdapter.GraphState V)
+    (u v : V) (hbounded : SiteBounded s.capacity s.surface)
+    (h : Lean4Catalysis.Catalysis.COPhaseAdapter.canDiffuseCO G s u v) :
+    SiteBounded s.capacity
+      (Lean4Catalysis.Catalysis.COPhaseAdapter.diffuseCO s u v).surface := by
+  exact Lean4Catalysis.Catalysis.COPhaseAdapter.diffuseCO_preserves_capacity
+    G s u v hbounded h
+
 example (x : ℝ) :
     Unit.convert nanometer meter x = x / 1_000_000_000 := by
   exact nanometer_to_meter x

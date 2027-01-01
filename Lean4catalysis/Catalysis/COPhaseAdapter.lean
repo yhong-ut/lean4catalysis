@@ -23,6 +23,7 @@ open Lean4Catalysis.Catalysis.ElementarySteps
 open Lean4Catalysis.Catalysis.MultiOccupancy
 open Lean4Catalysis.Catalysis.PhaseState
 open Lean4Catalysis.Catalysis.COOxidation
+open Lean4Catalysis.Foundations.Graphs
 
 inductive Species
   | co
@@ -109,6 +110,41 @@ theorem oxidizeCO_occupied_decreases (s : State) (h : canOxidizeCO s) :
     simpa [totalSpecies, coSite, Species] using hsum
   have htotal_ge : 2 ≤ totalSpecies s.surface := by omega
   omega
+
+abbrev GraphState (V : Type) := SurfaceState (V := V) (A := Species)
+
+def canDiffuseCO {V T : Type} [Fintype V] [DecidableEq V]
+    (G : SiteGraph V T) (s : GraphState V) (u v : V) : Prop :=
+  canDiffuse G s u v Species.co
+
+def diffuseCO {V : Type} [Fintype V] [DecidableEq V]
+    (s : GraphState V) (u v : V) : GraphState V :=
+  diffuse s u v Species.co
+
+def coDiffusionStep {V T : Type} [Fintype V] [DecidableEq V]
+    (G : SiteGraph V T) (u v : V) :
+    ElementaryStep (GraphState V)
+      (totalMaterial (V := V) (A := Species)) :=
+  diffusionStep G u v Species.co
+
+theorem diffuseCO_conserves {V T : Type} [Fintype V] [DecidableEq V]
+    (G : SiteGraph V T) (s : GraphState V) (u v : V)
+    (h : canDiffuseCO G s u v) :
+    totalMaterial (diffuseCO s u v) = totalMaterial s := by
+  exact diffuse_conserves G s u v Species.co h
+
+theorem diffuseCO_preserves_capacity {V T : Type} [Fintype V] [DecidableEq V]
+    (G : SiteGraph V T) (s : GraphState V) (u v : V)
+    (hbounded : SiteBounded s.capacity s.surface)
+    (h : canDiffuseCO G s u v) :
+    SiteBounded s.capacity (diffuseCO s u v).surface := by
+  exact diffuse_preserves_capacity G s u v Species.co hbounded h
+
+theorem coDiffusionStep_preserves {V T : Type} [Fintype V] [DecidableEq V]
+    (G : SiteGraph V T) (s : GraphState V) (u v : V)
+    (h : canDiffuseCO G s u v) :
+    totalMaterial ((coDiffusionStep G u v).next s) = totalMaterial s := by
+  exact (coDiffusionStep G u v).preserve s h
 
 def coAdsorptionStep :
     ElementaryStep State (totalMaterial (V := Site) (A := Species)) :=
