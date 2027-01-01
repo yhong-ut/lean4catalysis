@@ -234,6 +234,8 @@ assumptions, model domain, provenance, and notes. The Haruta adapter records
 its surface-only bounded model and states the gas-phase and site-geometry
 limitations directly. Review readiness now requires at least one mechanism
 record, so an empty mechanism cannot pass by vacuous list checks.
+Mechanism records also require claim links, making the connection from a
+bounded model to a paper-facing claim explicit.
 
 ## Phase 1 — Reusable chemical and physical core
 

@@ -135,6 +135,12 @@ structure CharacterizationClaimLink where
   relation : EvidenceRelation
   notes : String
 
+structure MechanismClaimLink where
+  claim : PaperClaim
+  mechanism : MechanismRecord
+  relation : EvidenceRelation
+  notes : String
+
 structure SpectralClaimLink where
   claim : PaperClaim
   evidence : AnySpectralRecord
@@ -160,6 +166,7 @@ structure PaperCaseStudy where
   reactionAssessment : ReactionAssessment
   controls : List ControlExperiment
   mechanisms : List MechanismRecord
+  mechanismLinks : List MechanismClaimLink
   measurements : List AnyEvidenceRecord
   characterizations : List AnyCharacterizationRecord
   spectra : List AnySpectralRecord
@@ -295,6 +302,10 @@ def PaperCaseStudy.linksReferenceClaims (study : PaperCaseStudy) : Prop :=
 def PaperCaseStudy.linksReferenceCharacterizations (study : PaperCaseStudy) : Prop :=
   ∀ link ∈ study.characterizationLinks, link.claim ∈ study.claims
 
+def PaperCaseStudy.linksReferenceMechanisms (study : PaperCaseStudy) : Prop :=
+  ∀ link ∈ study.mechanismLinks,
+    link.claim ∈ study.claims ∧ link.mechanism ∈ study.mechanisms
+
 def PaperCaseStudy.linksReferenceSpectra (study : PaperCaseStudy) : Prop :=
   ∀ link ∈ study.spectralLinks, link.claim ∈ study.claims
 
@@ -311,6 +322,10 @@ def PaperCaseStudy.measurementsHaveClaimLinks (study : PaperCaseStudy) : Prop :=
 def PaperCaseStudy.characterizationsHaveClaimLinks (study : PaperCaseStudy) : Prop :=
   ∀ record ∈ study.characterizations,
     ∃ link ∈ study.characterizationLinks, link.evidence = record
+
+def PaperCaseStudy.mechanismsHaveClaimLinks (study : PaperCaseStudy) : Prop :=
+  ∀ mechanism ∈ study.mechanisms,
+    ∃ link ∈ study.mechanismLinks, link.mechanism = mechanism
 
 def PaperCaseStudy.spectraHaveClaimLinks (study : PaperCaseStudy) : Prop :=
   ∀ record ∈ study.spectra,
@@ -329,9 +344,11 @@ def PaperCaseStudy.reviewReady (study : PaperCaseStudy) : Prop :=
     study.claimReferencesComplete ∧
     study.reactionAuditReady ∧ study.linksReferenceClaims ∧
     study.linksReferenceCharacterizations ∧ study.linksReferenceSpectra ∧
+    study.linksReferenceMechanisms ∧
     study.linksReferenceComputations ∧ study.linksReferenceFittedParameters ∧
     study.measurementsHaveClaimLinks ∧
     study.characterizationsHaveClaimLinks ∧
+    study.mechanismsHaveClaimLinks ∧
     study.spectraHaveClaimLinks ∧
     study.computationsHaveClaimLinks ∧
     study.fittedParametersHaveClaimLinks ∧

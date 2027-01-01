@@ -175,6 +175,13 @@ def haruta1987BoundedMechanism : MechanismRecord :=
     notes := "This is a bounded formal adapter for the paper candidate, not a \
       complete transcription of the Haruta mechanism." }
 
+def haruta1987MechanismClaimLink (s : State) : MechanismClaimLink :=
+  { claim := attachHaruta1987Reference (reportedReactionDomainClaim s)
+    mechanism := haruta1987BoundedMechanism
+    relation := .supports
+    notes := "The bounded adapter is linked to the paper-reported CO oxidation \
+      domain, while its omitted gas exchange and site geometry remain explicit." }
+
 def haruta1987Controls : List ControlExperiment :=
   [ haruta1987CatalystFreeControl
   , haruta1987SupportOnlyControl
@@ -193,6 +200,7 @@ def haruta1987CandidateCaseStudy
     reactionAssessment := haruta1987ReactionAssessment
     controls := haruta1987Controls
     mechanisms := [haruta1987BoundedMechanism]
+    mechanismLinks := [haruta1987MechanismClaimLink s]
     measurements := [haruta1987TemperatureMeasurement]
     characterizations := [haruta1987PreparationCharacterization]
     spectra := []
@@ -249,6 +257,26 @@ theorem haruta1987Candidate_links_reference_characterizations
   simp only [haruta1987CandidateCaseStudy, List.mem_singleton] at hlink
   subst link
   simp [haruta1987CandidateCaseStudy, haruta1987CandidateClaims]
+
+theorem haruta1987Candidate_links_reference_mechanisms
+    (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).linksReferenceMechanisms := by
+  intro link hlink
+  simp only [haruta1987CandidateCaseStudy, List.mem_singleton] at hlink ⊢
+  subst link
+  constructor
+  · simp [haruta1987MechanismClaimLink, haruta1987CandidateClaims]
+  · rfl
+
+theorem haruta1987Candidate_mechanism_links_cover_records
+    (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).mechanismsHaveClaimLinks := by
+  intro mechanism hmechanism
+  have hmechanism' : mechanism = haruta1987BoundedMechanism := by
+    simpa only [haruta1987CandidateCaseStudy, List.mem_singleton] using hmechanism
+  subst mechanism
+  simp only [haruta1987CandidateCaseStudy, List.mem_singleton]
+  exact ⟨haruta1987MechanismClaimLink s, rfl, rfl⟩
 
 theorem haruta1987Candidate_measurement_links_cover_records
     (A Rgas T : ℝ) (s : State) (h : canReact s) :
@@ -334,6 +362,7 @@ def paperCaseStudy (A Rgas T : ℝ) (s : State) (h : canReact s) : PaperCaseStud
         confidence := .unreported }
     controls := []
     mechanisms := []
+    mechanismLinks := []
     measurements := []
     characterizations := []
     spectra := []

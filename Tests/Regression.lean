@@ -191,6 +191,7 @@ example (claim : PaperClaim) :
            confidence := .unreported }
        controls := []
        mechanisms := []
+       mechanismLinks := []
        measurements := []
        characterizations := []
        spectra := []
@@ -302,6 +303,14 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).mechanismRecordsComplete := by
   simp [PaperCaseStudy.mechanismRecordsComplete, haruta1987CandidateCaseStudy,
     haruta1987BoundedMechanism]
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).linksReferenceMechanisms := by
+  exact haruta1987Candidate_links_reference_mechanisms A Rgas T s h
+
+example (A Rgas T : ℝ) (s : State) (h : canReact s) :
+    (haruta1987CandidateCaseStudy A Rgas T s h).mechanismsHaveClaimLinks := by
+  exact haruta1987Candidate_mechanism_links_cover_records A Rgas T s h
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).hasMechanismRecord := by
