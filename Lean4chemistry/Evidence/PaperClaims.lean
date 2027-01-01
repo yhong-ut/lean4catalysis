@@ -1,3 +1,5 @@
+import Lean4chemistry.Evidence.Measurements
+
 /-!
 # Typed paper claims
 
@@ -8,6 +10,8 @@ its provenance. Only the `proved` constructor carries a proof of the claim.
 -/
 
 namespace Lean4Chemistry.Evidence.PaperClaims
+
+open Lean4Chemistry.Evidence.Measurements
 
 inductive ClaimStatus
   | proved
@@ -53,6 +57,7 @@ structure PaperClaim where
   label : String
   statement : Prop
   evidence : ClaimEvidence statement
+  sourceKind : EvidenceSourceKind
   source : String
   notes : String
   reference : Option PaperReference

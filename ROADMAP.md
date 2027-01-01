@@ -25,8 +25,9 @@ formal model.
 The first release does not need to prove the physical correctness of DFT,
 the Schrödinger equation, or an experimental instrument. DFT outputs and
 measurements enter as explicitly labelled inputs with units, provenance, and
-uncertainty. Quantum chemistry can later provide a stronger source for those
-inputs.
+uncertainty. Provenance distinguishes a primary paper, a cited source, a
+theoretical result, a computation, and a model-derived result. Quantum
+chemistry can later provide a stronger source for those inputs.
 
 ## Formalization discipline
 
@@ -42,8 +43,8 @@ Theorems must not silently use empirical claims. Numerical quantities must
 carry units and a source. Approximate values should be represented by an
 interval or an explicitly documented tolerance instead of an exact equality.
 Spectral peaks, phase assignments, and other characterization interpretations
-must remain linked to their source, processing assumptions, uncertainty, and
-confidence level.
+must remain linked to their source kind, locator, processing assumptions,
+uncertainty, and confidence level.
 
 ## Architecture
 
@@ -72,7 +73,8 @@ studies**, supported by the evidence work in **Phase 6**.
 
 - **Phase 0** is substantially implemented. Builds, CI, regression tests,
   assumption ledgers, typed claim statuses, citation fields, and AxiomAudit are
-  present. A concrete paper citation is still pending.
+  present. The Haruta DOI citation is recorded, while broader source
+  cross-checking remains pending.
 - **Phase 1** is implemented for the current finite-dimensional scope. Units,
   isotopes, molecular graphs, weighted graph invariants, and optional H/C/O
   valence conventions are available. Broader element-specific chemistry is
@@ -91,7 +93,8 @@ studies**, supported by the evidence work in **Phase 6**.
   container. A verified shortlist of classic papers is documented below, and
   the Haruta 1987 candidate now has a DOI-backed citation, one abstract-derived
 measurement, one characterization record, and measurement and characterization
-claim links in code.
+  claim links in code. Paper, citation, theoretical, computational, and
+  model-derived source kinds are now explicit in evidence records and claims.
   Full-paper measured inputs and spectral evidence remain to be transcribed.
 - **Phase 6** has measurement, characterization, spectroscopy, computational,
   fitted-parameter, and claim-status records. Instrument models, peak fitting,
@@ -456,6 +459,8 @@ Deliverables
 Acceptance criteria
 
 - No measured or simulated number is treated as an unconditional theorem
+- Every evidence record identifies whether its source is a paper, citation,
+  theory, computation, or model derivation
 - A numerical conclusion records its tolerance or interval
 - A spectrum carries a calibrated axis, intensity units, source, and
   processing provenance

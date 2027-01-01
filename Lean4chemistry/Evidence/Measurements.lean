@@ -20,6 +20,15 @@ inductive EvidenceKind
   | hypothesis
   deriving DecidableEq, Repr
 
+inductive EvidenceSourceKind
+  | paper
+  | citation
+  | theory
+  | computation
+  | derived
+  | unknown
+  deriving DecidableEq, Repr
+
 structure Interval (d : Dimension) where
   lower : Quantity d
   upper : Quantity d
@@ -39,6 +48,7 @@ theorem Interval.upper_contains (I : Interval d) :
 structure EvidenceRecord (d : Dimension) where
   interval : Interval d
   kind : EvidenceKind
+  sourceKind : EvidenceSourceKind
   source : String
   description : String
 
@@ -50,12 +60,22 @@ def exactInterval (x : Quantity d) : Interval d :=
     upper := x
     ordered := le_rfl }
 
-def exactEvidence (x : Quantity d) (kind : EvidenceKind)
-    (source description : String) : EvidenceRecord d :=
+def exactEvidenceWithSourceKind (x : Quantity d) (kind : EvidenceKind)
+    (sourceKind : EvidenceSourceKind) (source description : String) : EvidenceRecord d :=
   { interval := exactInterval x
     kind := kind
+    sourceKind := sourceKind
     source := source
     description := description }
+
+def exactEvidence (x : Quantity d) (kind : EvidenceKind)
+    (source description : String) : EvidenceRecord d :=
+  exactEvidenceWithSourceKind x kind .unknown source description
+
+theorem exactEvidenceWithSourceKind_contains (x : Quantity d) (kind : EvidenceKind)
+    (sourceKind : EvidenceSourceKind) (source description : String) :
+    (exactEvidenceWithSourceKind x kind sourceKind source description).contains x := by
+  exact ⟨le_rfl, le_rfl⟩
 
 theorem exactEvidence_contains (x : Quantity d) (kind : EvidenceKind)
     (source description : String) :

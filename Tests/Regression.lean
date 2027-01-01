@@ -115,6 +115,7 @@ example :
     { method := .ir
       target := .phase .surface
       kind := .experimental
+      sourceKind := .unknown
       status := .observation
       confidence := .medium
       observation := "adsorbate band"
@@ -177,8 +178,10 @@ example (claim : PaperClaim) :
              { turnover := .unreported
                stability := .unreported
                nonConsumption := .unreported
+               sourceKind := .unknown
                source := ""
                notes := "" }
+           sourceKind := .unknown
            basis := ""
            source := ""
            confidence := .unreported }
@@ -201,6 +204,7 @@ example (p : Prop) (hp : p) :
       { label := "claim"
         statement := p
         evidence := .proved hp
+        sourceKind := .unknown
         source := "adapter"
         notes := "proved from model"
         reference := none }
@@ -233,6 +237,23 @@ example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).measurements =
       [haruta1987TemperatureMeasurement] := by
   exact haruta1987Candidate_measurements_include_low_temperature A Rgas T s h
+
+example : haruta1987TemperatureMeasurement.2.sourceKind = .paper := by
+  rfl
+
+example :
+    (exactEvidenceWithSourceKind (kelvin.measure 300) .assumed .theory
+      "microkinetic theory" "theoretical temperature scale").sourceKind = .theory := by
+  rfl
+
+example :
+    (exactEvidenceWithSourceKind (kelvin.measure 300) .experimental .citation
+      "cited paper" "transcribed temperature").sourceKind = .citation := by
+  rfl
+
+example (s : State) (h : canReact s) :
+    (carbonConservationClaim s h).sourceKind = .derived := by
+  rfl
 
 example (A Rgas T : ℝ) (s : State) (h : canReact s) :
     (haruta1987CandidateCaseStudy A Rgas T s h).spectra = [] := by

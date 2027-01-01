@@ -75,6 +75,7 @@ structure CatalyticEvidence where
   turnover : CatalyticEvidenceStatus
   stability : CatalyticEvidenceStatus
   nonConsumption : CatalyticEvidenceStatus
+  sourceKind : EvidenceSourceKind
   source : String
   notes : String
 
@@ -84,6 +85,7 @@ structure ReactionAssessment where
   catalystIdentity : String
   catalystRole : CatalystRole
   catalyticEvidence : CatalyticEvidence
+  sourceKind : EvidenceSourceKind
   basis : String
   source : String
   confidence : CharacterizationConfidence
@@ -91,6 +93,7 @@ structure ReactionAssessment where
 structure ControlExperiment where
   kind : ControlExperimentKind
   result : ControlResult
+  sourceKind : EvidenceSourceKind
   observation : String
   source : String
   notes : String

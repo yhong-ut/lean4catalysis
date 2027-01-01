@@ -25,6 +25,7 @@ def carbonConservationClaim (s : State) (h : canReact s) : PaperClaim :=
   { label := "surface reaction preserves carbon"
     statement := carbonAtoms (react s) = carbonAtoms s
     evidence := .proved (carbon_conserved s h)
+    sourceKind := .derived
     source := "CO oxidation adapter"
     notes := "Derived from the explicit legality condition for CO* + O* -> CO₂*."
     reference := none }
@@ -33,6 +34,7 @@ def oxygenConservationClaim (s : State) (h : canReact s) : PaperClaim :=
   { label := "surface reaction preserves oxygen"
     statement := oxygenAtoms (react s) = oxygenAtoms s
     evidence := .proved (oxygen_conserved s h)
+    sourceKind := .derived
     source := "CO oxidation adapter"
     notes := "Derived from the explicit legality condition for CO* + O* -> CO₂*."
     reference := none }
@@ -41,6 +43,7 @@ def atomInvariantClaim (s : State) (h : canReact s) : PaperClaim :=
   { label := "surface reaction preserves the atom invariant"
     statement := atomInvariant (react s) = atomInvariant s
     evidence := .proved (atomInvariant_conserved s h)
+    sourceKind := .derived
     source := "CO oxidation adapter"
     notes := "Combines the carbon and oxygen conservation theorems."
     reference := none }
@@ -49,6 +52,7 @@ def reportedReactionDomainClaim (s : State) : PaperClaim :=
   { label := "reported surface reaction domain"
     statement := canReact s
     evidence := .reported
+    sourceKind := .paper
     source := "paper-reported CO oxidation mechanism"
     notes := "The reported mechanism is retained as evidence and is not treated as a Lean proof."
     reference := none }
@@ -81,7 +85,7 @@ def haruta1987LowTemperature : Temperature :=
 
 def haruta1987TemperatureMeasurement : AnyEvidenceRecord :=
   ⟨temperatureDim,
-    exactEvidence haruta1987LowTemperature .experimental
+    exactEvidenceWithSourceKind haruta1987LowTemperature .experimental .paper
       "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
       "The abstract reports CO oxidation at temperatures as low as -70 °C. \
       The reported point is converted to 203.15 K. The exact interval records the \
@@ -91,6 +95,7 @@ def haruta1987PreparationCharacterization : AnyCharacterizationRecord :=
   { method := .other "coprecipitation and catalyst composition"
     target := .phase .bulkSolid
     kind := .experimental
+    sourceKind := .paper
     status := .observation
     confidence := .medium
     observation := "The abstract reports coprecipitated ultra-fine gold particles with \
@@ -103,6 +108,7 @@ def haruta1987PreparationClaim : PaperClaim :=
   { label := "reported ultra-fine gold catalyst preparation"
     statement := haruta1987PreparationCharacterization.observation ≠ ""
     evidence := .reported
+    sourceKind := .paper
     source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
     notes := "The abstract reports coprecipitated ultra-fine gold particles with \
       oxides of Fe, Co, or Ni. The observation remains a paper-reported claim."
@@ -117,9 +123,11 @@ def haruta1987ReactionAssessment : ReactionAssessment :=
       { turnover := .unreported
         stability := .reported
         nonConsumption := .unreported
+        sourceKind := .paper
         source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
         notes := "The abstract reports stability in a moistened gas atmosphere, but does not \
           establish turnover or non-consumption." }
+    sourceKind := .paper
     basis := "The abstract calls the materials gold catalysts, but catalyst-free and \
       support-only controls were not available."
     source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
@@ -128,6 +136,7 @@ def haruta1987ReactionAssessment : ReactionAssessment :=
 def haruta1987CatalystFreeControl : ControlExperiment :=
   { kind := .catalystFree
     result := .unreported
+    sourceKind := .paper
     observation := "The accessible abstract does not report a catalyst-free blank experiment."
     source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
     notes := "The full paper must be checked before formally classifying the reaction as \
@@ -136,6 +145,7 @@ def haruta1987CatalystFreeControl : ControlExperiment :=
 def haruta1987SupportOnlyControl : ControlExperiment :=
   { kind := .supportOnly
     result := .unreported
+    sourceKind := .paper
     observation := "The accessible abstract does not report a support-only control."
     source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
     notes := "No support-only result is inferred from the catalyst composition statement." }
@@ -143,6 +153,7 @@ def haruta1987SupportOnlyControl : ControlExperiment :=
 def haruta1987SubstrateOnlyControl : ControlExperiment :=
   { kind := .substrateOnly
     result := .unreported
+    sourceKind := .paper
     observation := "The accessible abstract does not report a substrate-only control."
     source := "Haruta et al. 1987 abstract, DOI 10.1246/cl.1987.405"
     notes := "The full paper must be checked for the feed-only experiment." }
@@ -259,9 +270,11 @@ def paperCaseStudy (A Rgas T : ℝ) (s : State) (h : canReact s) : PaperCaseStud
           { turnover := .unreported
             stability := .unreported
             nonConsumption := .unreported
+            sourceKind := .derived
             source := "CO oxidation adapter"
             notes := "No paper-specific turnover, stability, or non-consumption evidence \
               is supplied." }
+        sourceKind := .derived
         basis := "The generic adapter has no paper-specific catalyst or control records."
         source := "CO oxidation adapter"
         confidence := .unreported }

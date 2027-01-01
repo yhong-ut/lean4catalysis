@@ -45,6 +45,7 @@ def computationalRecord (interval : Interval d) (source description : String)
   { evidence :=
       { interval := interval
         kind := .computational
+        sourceKind := .computation
         source := source
         description := description }
     provenance := provenance
@@ -71,6 +72,7 @@ def fittedParameter (interval : Interval d) (source description : String)
   { evidence :=
       { interval := interval
         kind := .fitted
+        sourceKind := .derived
         source := source
         description := description }
     model := model

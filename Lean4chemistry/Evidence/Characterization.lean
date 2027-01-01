@@ -56,6 +56,7 @@ structure CharacterizationRecord (E S : Type) where
   method : CharacterizationMethod
   target : CharacterizationTarget E S
   kind : EvidenceKind
+  sourceKind : EvidenceSourceKind
   status : InterpretationStatus
   confidence : CharacterizationConfidence
   observation : String
