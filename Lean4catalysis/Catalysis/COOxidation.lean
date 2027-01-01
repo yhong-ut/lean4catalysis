@@ -43,6 +43,9 @@ def oxygenAtoms (s : State) : ℕ :=
 def occupiedSites (s : State) : ℕ :=
   s.co + s.oxygen + s.co2
 
+def capacityBound (capacity : ℕ) (s : State) : Prop :=
+  occupiedSites s ≤ capacity
+
 structure AtomInvariant where
   carbon : ℕ
   oxygen : ℕ
@@ -120,6 +123,16 @@ theorem occupiedSites_increases (s : State) (h : canReverse s) :
   have hc : 1 ≤ s.co2 := by exact h
   have hc_eq : s.co2 - 1 + 1 = s.co2 := Nat.sub_add_cancel hc
   omega
+
+def canReverseWithCapacity (capacity : ℕ) (s : State) : Prop :=
+  canReverse s ∧ occupiedSites s + 1 ≤ capacity
+
+theorem reverse_capacity_preserved (capacity : ℕ) (s : State)
+    (h : canReverseWithCapacity capacity s) :
+    capacityBound capacity (reverse s) := by
+  unfold canReverseWithCapacity capacityBound at *
+  rw [occupiedSites_increases s h.1]
+  exact h.2
 
 def reactionStep : InvariantStep State AtomInvariant atomInvariant where
   legal := canReact
@@ -228,6 +241,13 @@ theorem occupiedSites_decreases (s : State) (h : canReact s) :
   have halg : (s.co - 1) + (s.oxygen - 1) + (s.co2 + 1) + 1 =
       (s.co - 1 + 1) + (s.oxygen - 1 + 1) + s.co2 := by ring
   rw [halg, Nat.sub_add_cancel hco, Nat.sub_add_cancel ho]
+
+theorem react_capacity_preserved (capacity : ℕ) (s : State)
+    (hcapacity : capacityBound capacity s) (h : canReact s) :
+    capacityBound capacity (react s) := by
+  unfold capacityBound at *
+  have hsites := occupiedSites_decreases s h
+  omega
 
 theorem react_co_nonnegative (s : State) (_h : canReact s) :
     (react s).co ≤ s.co := by

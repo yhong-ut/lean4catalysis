@@ -240,6 +240,9 @@ The CO adapter now exposes a valid forward-and-reverse surface path with
 atom-invariant preservation and state restoration. It remains a bounded
 reversible pair, not a claim that the paper's full catalytic cycle has been
 formalized.
+The adapter also exposes a finite surface-capacity bound. Forward reaction
+preserves that bound, while reverse reaction requires an explicit capacity
+precondition.
 
 ## Phase 1 — Reusable chemical and physical core
 

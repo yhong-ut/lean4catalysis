@@ -79,6 +79,16 @@ example (s : State) (h : canReact s) :
     runInvariant boundedSurfaceMechanism s = s := by
   exact boundedSurfaceMechanism_restores_state s h
 
+example (capacity : ℕ) (s : State) (hcapacity : capacityBound capacity s)
+    (h : canReact s) :
+    capacityBound capacity (react s) := by
+  exact react_capacity_preserved capacity s hcapacity h
+
+example (capacity : ℕ) (s : State)
+    (h : canReverseWithCapacity capacity s) :
+    capacityBound capacity (reverse s) := by
+  exact reverse_capacity_preserved capacity s h
+
 example (x : ℝ) :
     Unit.convert nanometer meter x = x / 1_000_000_000 := by
   exact nanometer_to_meter x
