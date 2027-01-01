@@ -102,6 +102,64 @@ measurement, one characterization record, and measurement and characterization
   validated chemical assignments, and sensitivity reports remain incomplete.
 - **Phase 7** is optional and has not started as a required dependency.
 
+## Release plan and current distance
+
+There are two useful release targets. The first is a reusable library release.
+The second is the first paper formalization release. The library release does
+not claim that a paper has been completely formalized, and a paper release
+must not be declared complete merely because the library builds.
+
+### Foundation release
+
+The current package version in `lakefile.toml` is `0.1.0`. A foundation
+release at that version can contain the reusable Lean core, the evidence
+records, and the bounded CO-oxidation adapter. Its gates are as follows.
+
+| Gate | Status | Remaining work |
+| --- | --- | --- |
+| Clean library and test build | met | `lake build` passes in the current checkout |
+| Regression tests and AxiomAudit | met | The remaining output is the expected kernel-axiom report |
+| Typed units, transitions, claims, and evidence APIs | met for the current scope | Broader chemistry and richer instrument models remain future work |
+| Reproducible CI configuration | met | Keep the locked toolchain and dependency revisions unchanged for the release |
+| User-facing documentation | open | Replace the starter README text with setup, module map, examples, and known limitations |
+| License and author metadata | open | Add the chosen license and project metadata, then re-enable the header-style linter |
+| Release notes and version tag | partial | `README.md` and `CHANGELOG.md` now record the supported scope and known gaps; create the version tag only after license and author metadata are finalized |
+
+This puts the foundation release close to a publishable state. The remaining
+work is release hygiene and documentation rather than a new chemistry theorem.
+
+### First paper formalization release
+
+The first paper release starts only after an anchor paper is selected and its
+source set is frozen. The following gates are required for that release.
+
+| Gate | Current state | Blocking item |
+| --- | --- | --- |
+| Anchor paper and source set | Haruta 1987 is a candidate | Explicitly select the paper and record the primary source, citations, and any theory or computation sources used |
+| Reaction audit | Partially recorded | Complete catalyst-free, support-only, substrate-only, turnover, stability, and non-consumption controls, preserving `unreported` where the sources provide no result |
+| Mechanism and phase model | Bounded CO oxidation adapter exists | Transcribe the paper's relevant mechanism, phases, site assumptions, and domains into the paper adapter |
+| Main measured inputs | One abstract-derived temperature and one preparation observation | Add source-located conversion, particle-size or dispersion, conditions, and other numbers used by the formal claims |
+| Characterization and spectroscopy | Infrastructure exists, Haruta spectra are empty | Record every reported method or explicitly document that the selected source reports no spectrum; link observations and assignments to claims |
+| Computational and fitted evidence | Infrastructure exists, Haruta records are empty | Add only cited computations or fits, including software or method metadata and uncertainty intervals |
+| Formal conclusions | Core conservation theorems compile | Prove the selected paper's main model-derived conclusions and mark empirical or out-of-scope claims explicitly |
+| Final review | Not started for a selected paper | Review the assumption ledger, provenance links, AxiomAudit output, and reproducible build together |
+
+The repository is therefore at the implementation stage of Phase 5, with the
+Phase 6 evidence infrastructure in place. It is near a foundation release,
+but it is not yet ready for a first paper release. The largest remaining work
+is source-grounded transcription and review, not adding an unbounded amount of
+generic Lean infrastructure.
+
+### Release order
+
+The recommended order is to finish the foundation release gates first, then
+select one anchor paper and create a narrowly scoped paper release. For the
+Haruta candidate, the release must keep the formal catalytic classification as
+`undetermined` until the missing controls and turnover evidence are sourced.
+An abstract-level temperature record and a preparation observation are useful
+test data, but they do not stand in for the paper's conversion table,
+particle-size data, spectra, or catalyst-consumption evidence.
+
 ## Phase 0 — Infrastructure and conventions
 
 Deliverables

@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes will be recorded here. The project has not made a tagged
+release yet.
+
+## Unreleased
+
+- Added an explicit release plan that separates the reusable foundation
+  release from the first paper formalization release.
+- Replaced the repository template README with project setup, scope, evidence
+  discipline, module layout, and known limitations.
+- Added provenance-aware characterization, spectroscopy, computational, and
+  fitted-parameter records with claim-link checks.
+- Added reaction-audit records for catalyst identity, catalyst role, control
+  experiments, turnover, stability, and non-consumption evidence.
+- Kept the Haruta 1987 case study as a candidate with abstract-level evidence
+  only. Missing source data remain explicitly unreported or empty.
+
+## Planned foundation release
+
+The first tagged foundation release will include the pinned Lean and
+dependency revisions, the tested reusable library, the evidence layer, and a
+release note that lists the supported scope and known limitations. A license
+and author metadata must be selected before that tag is created.
